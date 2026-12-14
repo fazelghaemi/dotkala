@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DOTKALA_VERSION', '1.0.0' );
+define( 'DOTKALA_VERSION', '1.2.0' );
 define( 'DOTKALA_DIR', get_template_directory() );
 define( 'DOTKALA_URI', get_template_directory_uri() );
 
@@ -23,7 +23,11 @@ $dotkala_includes = array(
 	'inc/customizer.php',
 	'inc/walker-nav.php',
 	'inc/woocommerce.php',
+	'inc/product-extras.php',
 	'inc/rest.php',
+	'inc/modules.php',
+	'inc/admin-options.php',
+	'inc/admin-dashboard.php',
 );
 
 foreach ( $dotkala_includes as $dotkala_file ) {

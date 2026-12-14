@@ -1,0 +1,57 @@
+@font-face {
+    font-family: 'ReadySMS YekanBakh';
+    src: url('../fonts/YekanBakh-VF.woff') format('woff');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+.readysms-form-wrapper,
+.readysms-form-wrapper input,
+.readysms-form-wrapper button,
+.readysms-form-wrapper a,
+.readysms-popup-overlay,
+.readysms-popup-overlay input,
+.readysms-popup-overlay button,
+.readysms-logged-in-message {
+    font-family: 'ReadySMS YekanBakh', Tahoma, sans-serif !important;
+}
+
+body.wp-admin,
+body.wp-admin #adminmenu .wp-menu-name,
+body.wp-admin #adminmenu .wp-submenu a,
+body.wp-admin #collapse-menu,
+body.wp-admin #collapse-button .collapse-button-label,
+body.wp-admin #wpadminbar .ab-item,
+body.wp-admin #wpadminbar .ab-label,
+body.wp-admin #wpbody-content,
+body.wp-admin #wpbody-content input,
+body.wp-admin #wpbody-content select,
+body.wp-admin #wpbody-content textarea,
+body.wp-admin #wpbody-content button,
+body.wp-admin #wpbody-content .button,
+body.wp-admin #wpbody-content code,
+body.wp-admin #wpbody-content pre {
+    font-family: 'ReadySMS YekanBakh', Tahoma, sans-serif !important;
+}
+
+body.wp-admin #adminmenu #toplevel_page_readysms-settings .wp-menu-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding-block: 8px;
+}
+
+body.wp-admin #adminmenu #toplevel_page_readysms-settings .wp-submenu a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+body.wp-admin #adminmenu .wp-menu-name,
+body.wp-admin #adminmenu .wp-submenu a {
+    line-height: 1.6;
+}
+
+body.wp-admin #adminmenu .wp-has-current-submenu .wp-submenu a,
+body.wp-admin #adminmenu .wp-not-current-submenu .wp-submenu a {
+    padding-block: 5px;
+}

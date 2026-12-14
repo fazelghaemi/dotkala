@@ -1,0 +1,645 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Dotkala 1.2.0\n"
+"Language: fa_IR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%s products"
+msgstr "%s محصول"
+
+msgid "-%d%%"
+msgstr "-%d%%"
+
+msgid "1 product"
+msgstr "۱ محصول"
+
+msgid "30-day easy returns"
+msgstr "بازگشت آسان تا ۳۰ روز"
+
+msgid "A modern WooCommerce theme built for speed, clarity and conversion."
+msgstr "قالب مدرن ووکامرس با تمرکز بر سرعت و سادگی خرید."
+
+msgid "Accent color"
+msgstr "رنگ اصلی"
+
+msgid "Accent hover color"
+msgstr "رنگ اصلی هنگام اشاره"
+
+msgid "Accepted payment methods"
+msgstr "روش‌های پرداخت پذیرفته‌شده"
+
+msgid "Access control"
+msgstr "مدیریت دسترسی دات کالا"
+
+msgid "Add measurements or sizing advice for this product."
+msgstr "اندازه‌ها یا راهنمای انتخاب سایز این محصول را وارد کنید."
+
+msgid "Add products to compare them side by side."
+msgstr "محصولات را برای مقایسه کنار هم اضافه کنید."
+
+msgid "Add to cart"
+msgstr "به سبد خرید اضافه کنید"
+
+msgid "Add to compare"
+msgstr "برای مقایسه اضافه کنید"
+
+msgid "Add to wishlist"
+msgstr "علاقه‌مندم"
+
+msgid "Added to cart"
+msgstr "به سبد خرید اضافه شد"
+
+msgid "Added to compare"
+msgstr "به فهرست مقایسه اضافه شد"
+
+msgid "Added to wishlist"
+msgstr "به علاقه‌مندی‌ها اضافه شد"
+
+msgid "Apply filters"
+msgstr "اعمال فیلترها"
+
+msgid "Articles"
+msgstr "مقاله‌ها"
+
+msgid "Availability"
+msgstr "در دسترس بودن"
+
+msgid "Back to home"
+msgstr "بازگشت به خانه"
+
+msgid "Back to top"
+msgstr "بازگشت به بالا"
+
+msgid "Back to top button"
+msgstr "دکمهٔ بازگشت به بالا"
+
+msgid "Blog"
+msgstr "وبلاگ"
+
+msgid "Blog layout"
+msgstr "طرح وبلاگ"
+
+msgid "Blog sidebar"
+msgstr "ستون کناری وبلاگ"
+
+msgid "Body text color"
+msgstr "رنگ متن متن"
+
+msgid "Breadcrumb"
+msgstr "مسیر راهنما"
+
+msgid "Built-in features"
+msgstr "امکانات داخلی"
+
+msgid "Bulk product manager"
+msgstr "مدیریت گروهی محصولات دات کالا"
+
+msgid "Categories"
+msgstr "دسته بندی ها"
+
+msgid "Categories:"
+msgstr "دسته‌ها:"
+
+msgid "Centered — logo centered, menu below"
+msgstr "وسط‌چین — لوگو در وسط، فهرست در پایین"
+
+msgid "Choose options"
+msgstr "انتخاب گزینه‌ها"
+
+msgid "Classic — logo left, menu center"
+msgstr "کلاسیک — لوگو در چپ، فهرست در وسط"
+
+msgid "Close"
+msgstr "بستن"
+
+msgid "Close cart"
+msgstr "بستن سبد خرید"
+
+msgid "Close filters"
+msgstr "بستن فیلترها"
+
+msgid "Close menu"
+msgstr "بستن فهرست"
+
+msgid "Close search"
+msgstr "بستن جست‌وجو"
+
+msgid "Comments are closed."
+msgstr "نظرات بسته است"
+
+msgid "Compare"
+msgstr "مقایسه"
+
+msgid "Compare products"
+msgstr "مقایسه محصولات"
+
+msgid "Container width (px)"
+msgstr "عرض محتوا (پیکسل)"
+
+msgid "Copyright text"
+msgstr "متن حق نشر"
+
+msgid "Corner radius (px)"
+msgstr "گردی گوشه‌ها (پیکسل)"
+
+msgid "Courses"
+msgstr "دوره‌ها"
+
+msgid "Default sorting"
+msgstr "مرتب سازی پیش فرض"
+
+msgid "Design and colors"
+msgstr "طراحی و رنگ‌ها"
+
+msgid "Dotkala"
+msgstr "دات کالا"
+
+msgid "Dotkala settings"
+msgstr "تنظیمات دات کالا"
+
+msgid "Dotkala. All rights reserved."
+msgstr "دات‌کالا، محصول ردی استودیو. همهٔ حقوق محفوظ است."
+
+msgid "Dotkala: Blog"
+msgstr "دات‌کالا: وبلاگ"
+
+msgid "Dotkala: Design"
+msgstr "دات‌کالا: طراحی"
+
+msgid "Dotkala: Footer"
+msgstr "دات‌کالا: پابرگ"
+
+msgid "Dotkala: Header"
+msgstr "دات‌کالا: سربرگ"
+
+msgid "Dotkala: Shop"
+msgstr "دات‌کالا: فروشگاه"
+
+msgid "Email address"
+msgstr "آدرس ایمیل"
+
+msgid "Fade overlay"
+msgstr "لایهٔ محو"
+
+msgid "Featured"
+msgstr "برجسته"
+
+msgid "Filters"
+msgstr "فیلترها"
+
+msgid "Footer"
+msgstr "فوتر"
+
+msgid "Footer column %d"
+msgstr "ستون %d پابرگ"
+
+msgid "Footer columns"
+msgstr "ستون‌های پابرگ"
+
+msgid "Footer intro text"
+msgstr "متن معرفی پابرگ"
+
+msgid "Footer menu"
+msgstr "فهرست پابرگ"
+
+msgid "Footer newsletter form"
+msgstr "فرم خبرنامهٔ پابرگ"
+
+msgid "Footer widget column."
+msgstr "ستون ابزارک پابرگ."
+
+msgid "Free shipping on orders over $75"
+msgstr "ارسال رایگان برای سفارش‌های بالای ۷۵ دلار"
+
+msgid "Free shipping over $75"
+msgstr "ارسال رایگان بالای ۷۵ دلار"
+
+msgid "Grid"
+msgstr "شبکه"
+
+msgid "Grid view"
+msgstr "نمای شبکه‌ای"
+
+msgid "Header"
+msgstr "سربرگ"
+
+msgid "Header layout"
+msgstr "طرح هدر"
+
+msgid "Home"
+msgstr "صفحه اصلی"
+
+msgid "In stock"
+msgstr "موجود است"
+
+msgid "Invalid settings section."
+msgstr "بخش تنظیمات نامعتبر است."
+
+msgid "It looks like nothing was found here. Maybe try a search?"
+msgstr "موردی پیدا نشد. جست‌وجو را امتحان کنید."
+
+msgid "Latest articles"
+msgstr "تازه‌ترین مقاله‌ها"
+
+msgid "Leave a comment"
+msgstr "دیدگاه بگذارید"
+
+msgid "List"
+msgstr "فهرست کنید"
+
+msgid "List view"
+msgstr "نمای فهرستی"
+
+msgid "Loading the comparison…"
+msgstr "در حال بارگذاری مقایسه…"
+
+msgid "Loading your wishlist…"
+msgstr "در حال بارگذاری علاقه‌مندی‌ها…"
+
+msgid "Loading…"
+msgstr "در حال بارگذاری…"
+
+msgid "Manage your storefront and its built-in tools from one place."
+msgstr "فروشگاه و ابزارهای داخلی آن را از یکجا مدیریت کنید."
+
+msgid "Max"
+msgstr "بیشینه"
+
+msgid "Maximum price"
+msgstr "بیشترین قیمت"
+
+msgid "Mega menu"
+msgstr "مگامنو"
+
+msgid "Menu"
+msgstr "منو"
+
+msgid "Min"
+msgstr "کمینه"
+
+msgid "Minimal — logo left, menu right"
+msgstr "ساده — لوگو در چپ، فهرست در راست"
+
+msgid "Minimum price"
+msgstr "کمترین قیمت"
+
+msgid "Mobile menu"
+msgstr "منوی موبایل"
+
+msgid "More settings"
+msgstr "تنظیمات بیشتر"
+
+msgid "My account"
+msgstr "حساب کاربری من"
+
+msgid "Navigation studio"
+msgstr "مدیریت ناوبری دات کالا"
+
+msgid "New"
+msgstr "جدید"
+
+msgid "Next"
+msgstr "بعدی"
+
+msgid "Next comments"
+msgstr "دیدگاه‌های بعدی"
+
+msgid "Next page"
+msgstr "صفحهٔ بعد"
+
+msgid "No matches found."
+msgstr "موردی پیدا نشد."
+
+msgid "No products found. Try a different filter combination."
+msgstr "محصولی پیدا نشد. فیلترها را تغییر دهید."
+
+msgid "No results matched your search. Try different keywords."
+msgstr "نتیجه‌ای برای جست‌وجوی شما پیدا نشد. واژه‌های دیگری را امتحان کنید."
+
+msgid "None"
+msgstr "هیچ کدام"
+
+msgid "Nothing found"
+msgstr "موردی پیدا نشد"
+
+msgid "On sale"
+msgstr "در فروش"
+
+msgid "Open cart"
+msgstr "باز کردن سبد خرید"
+
+msgid "Open menu"
+msgstr "باز کردن فهرست"
+
+msgid "Open search"
+msgstr "باز کردن جست‌وجو"
+
+msgid "Open submenu"
+msgstr "باز کردن زیرفهرست"
+
+msgid "Optional promotional column inside mega menu dropdowns."
+msgstr "ستون تبلیغاتی اختیاری در مگامنو."
+
+msgid "Optional. Overrides the color with a texture image."
+msgstr "اختیاری؛ تصویر را جایگزین رنگ می‌کند."
+
+msgid "Out of stock"
+msgstr "موجود نیست"
+
+msgid "Paste a video URL supported by WordPress embeds."
+msgstr "نشانی ویدیویی را وارد کنید که وردپرس از آن پشتیبانی می‌کند."
+
+msgid "Phone number"
+msgstr "شمارهٔ تلفن"
+
+msgid "Please enter a valid email address."
+msgstr "نشانی ایمیل معتبر وارد کنید."
+
+msgid "Previous"
+msgstr "قبلی"
+
+msgid "Previous comments"
+msgstr "دیدگاه‌های قبلی"
+
+msgid "Previous page"
+msgstr "صفحهٔ قبل"
+
+msgid "Price"
+msgstr "قیمت"
+
+msgid "Primary menu"
+msgstr "فهرست اصلی"
+
+msgid "Product"
+msgstr "محصول"
+
+msgid "Product badges"
+msgstr "نشان‌های محصول"
+
+msgid "Product image hover"
+msgstr "تصویر محصول هنگام اشاره"
+
+msgid "Product not found."
+msgstr "محصول پیدا نشد."
+
+msgid "Product video"
+msgstr "ویدیوی محصول"
+
+msgid "Product video URL"
+msgstr "نشانی ویدیوی محصول"
+
+msgid "Product view"
+msgstr "نمای محصول"
+
+msgid "Products"
+msgstr "محصولات"
+
+msgid "Products per page"
+msgstr "محصولات در هر صفحه"
+
+msgid "Products per row"
+msgstr "تعداد محصولات در هر ردیف"
+
+msgid "Quick view"
+msgstr "نمای سریع"
+
+msgid "Rated %s out of 5"
+msgstr "امتیاز %s از 5"
+
+msgid "Rating"
+msgstr "رتبه بندی"
+
+msgid "Read more"
+msgstr "ادامه مطلب"
+
+msgid "Remove"
+msgstr "حذف کنید"
+
+msgid "Remove from compare"
+msgstr "حذف از مقایسه"
+
+msgid "Reset"
+msgstr "بازنشانی کنید"
+
+msgid "Reset filters"
+msgstr "پاک کردن فیلترها"
+
+msgid "SMS and login"
+msgstr "پیامک و ورود دات کالا"
+
+msgid "Sale"
+msgstr "فروش"
+
+msgid "Sale ends in"
+msgstr "پایان تخفیف تا"
+
+msgid "Save settings"
+msgstr "ذخیرهٔ تنظیمات"
+
+msgid "Search"
+msgstr "جستجو کنید"
+
+msgid "Search for:"
+msgstr "جست‌وجو برای:"
+
+msgid "Search products…"
+msgstr "جست‌وجوی محصولات…"
+
+msgid "Search results for “%s”"
+msgstr "نتایج جست‌وجو برای «%s»"
+
+msgid "Search settings"
+msgstr "جست‌وجوی تنظیمات"
+
+msgid "Search…"
+msgstr "جست‌وجو…"
+
+msgid "Secure checkout"
+msgstr "پرداخت امن"
+
+msgid "Security and local fonts"
+msgstr "امنیت و فونت‌های محلی دات کالا"
+
+msgid "Settings saved."
+msgstr "تنظیمات ذخیره شد."
+
+msgid "Shop"
+msgstr "فروشگاه"
+
+msgid "Shop filters"
+msgstr "فیلترهای فروشگاهی"
+
+msgid "Shop filters sidebar"
+msgstr "ستون فیلترهای فروشگاه"
+
+msgid "Shop order"
+msgstr "سفارش خرید"
+
+msgid "Shop pagination"
+msgstr "صفحه‌بندی فروشگاه"
+
+msgid "Shop sidebar"
+msgstr "ستون کناری فروشگاه"
+
+msgid "Shopping cart"
+msgstr "سبد خرید"
+
+msgid "Show dark mode toggle"
+msgstr "نمایش دکمهٔ حالت تاریک"
+
+msgid "Show top bar"
+msgstr "نمایش نوار بالا"
+
+msgid "Shown next to blog posts and archives."
+msgstr "کنار نوشته‌ها و بایگانی‌های وبلاگ نمایش داده می‌شود."
+
+msgid "Shown next to the product grid."
+msgstr "کنار شبکهٔ محصولات نمایش داده می‌شود."
+
+msgid "Sign in to save your wishlist."
+msgstr "برای ذخیرهٔ علاقه‌مندی‌ها وارد شوید."
+
+msgid "Size guide"
+msgstr "راهنمای سایز"
+
+msgid "Skip to content"
+msgstr "رفتن به محتوا"
+
+msgid "Something went wrong. Please try again."
+msgstr "خطایی رخ داد. دوباره تلاش کنید."
+
+msgid "Sort by average rating"
+msgstr "مرتب سازی بر اساس رتبه بندی متوسط"
+
+msgid "Sort by latest"
+msgstr "مرتب سازی بر اساس آخرین"
+
+msgid "Sort by popularity"
+msgstr "مرتب سازی بر اساس محبوبیت"
+
+msgid "Sort by price: high to low"
+msgstr "مرتب سازی بر اساس قیمت: زیاد به پایین"
+
+msgid "Sort by price: low to high"
+msgstr "مرتب سازی بر اساس قیمت: کم به زیاد"
+
+msgid "Sticky add to cart bar"
+msgstr "نوار ثابت افزودن به سبد خرید"
+
+msgid "Sticky header"
+msgstr "هدر چسبنده"
+
+msgid "Store features"
+msgstr "امکانات فروشگاه دات کالا"
+
+msgid "Stories"
+msgstr "استوری ها"
+
+msgid "Subscribe"
+msgstr "عضویت"
+
+msgid "Swap to gallery image"
+msgstr "نمایش تصویر گالری"
+
+msgid "Swatch color"
+msgstr "رنگ نمونه"
+
+msgid "Swatch image URL"
+msgstr "نشانی تصویر نمونه"
+
+msgid "Tags:"
+msgstr "برچسب‌ها:"
+
+msgid "Thanks, you are subscribed."
+msgstr "سپاس، عضو خبرنامه شدید."
+
+msgid ""
+"The link may be broken or the page may have moved. Try a search instead."
+msgstr "ممکن است پیوند خراب باشد یا صفحه جابه‌جا شده باشد. جست‌وجو کنید."
+
+msgid "The request could not be verified. Reload the page and try again."
+msgstr "درخواست تأیید نشد. صفحه را تازه‌سازی و دوباره تلاش کنید."
+
+msgid "Theme settings"
+msgstr "تنظیمات قالب"
+
+msgid "Theme settings and features"
+msgstr "تنظیمات و امکانات قالب"
+
+msgid "Toggle dark mode"
+msgstr "تغییر حالت تاریک"
+
+msgid "Too many attempts. Please try again later."
+msgstr "تلاش‌های زیادی انجام شد. بعداً دوباره امتحان کنید."
+
+msgid "Top bar menu"
+msgstr "فهرست نوار بالا"
+
+msgid "Top bar message"
+msgstr "پیام نوار بالا"
+
+msgid "Used by variation swatches on the product page."
+msgstr "برای نمونه‌های تنوع در صفحهٔ محصول استفاده می‌شود."
+
+msgid "View cart"
+msgstr "مشاهده سبد خرید"
+
+msgid "View full details"
+msgstr "مشاهدهٔ جزئیات کامل"
+
+msgid "View site"
+msgstr "نمایش سایت"
+
+msgid "Watch product video"
+msgstr "تماشای ویدیوی محصول"
+
+msgid "We could not find that page"
+msgstr "صفحه پیدا نشد"
+
+msgid "Welcome to Dotkala"
+msgstr "به دات کالا خوش آمدید"
+
+msgid "Wishlist"
+msgstr "لیست علاقه مندی ها"
+
+msgid "You are not allowed to manage these settings."
+msgstr "شما اجازهٔ مدیریت این تنظیمات را ندارید."
+
+msgid "You can compare up to 4 products."
+msgstr "می‌توانید تا ۴ محصول را مقایسه کنید."
+
+msgid "Your cart"
+msgstr "سبد خرید شما"
+
+msgid "Your email address"
+msgstr "نشانی ایمیل شما"
+
+msgid "Your wishlist is empty."
+msgstr "فهرست علاقه‌مندی‌های شما خالی است."
+
+msgid "Zoom image"
+msgstr "بزرگنمایی تصویر"
+
+msgid "d"
+msgstr "روز"
+
+msgid "h"
+msgstr "ساعت"
+
+msgid "m"
+msgstr "دقیقه"
+
+msgid "s"
+msgstr "ثانیه"
+
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] "%s دیدگاه"
+msgstr[1] "%s دیدگاه"
+
+msgid "%s product"
+msgid_plural "%s products"
+msgstr[0] "%s محصول"
+msgstr[1] "%s محصول"

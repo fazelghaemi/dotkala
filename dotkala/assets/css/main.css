@@ -1,3 +1,7 @@
+@font-face{font-family:"Dotkala Yekan Bakh";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/iranyekan-bakh/woff2/YekanBakhFaNum-Regular.woff2") format("woff2"),url("../fonts/iranyekan-bakh/woff/YekanBakhFaNum-Regular.woff") format("woff")}
+@font-face{font-family:"Dotkala Yekan Bakh";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/iranyekan-bakh/woff2/YekanBakhFaNum-SemiBold.woff2") format("woff2"),url("../fonts/iranyekan-bakh/woff/YekanBakhFaNum-SemiBold.woff") format("woff")}
+@font-face{font-family:"Dotkala Yekan Bakh";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/iranyekan-bakh/woff2/YekanBakhFaNum-Bold.woff2") format("woff2"),url("../fonts/iranyekan-bakh/woff/YekanBakhFaNum-Bold.woff") format("woff")}
+html[dir="rtl"]{--dk-font:"Dotkala Yekan Bakh",Tahoma,sans-serif}
 /* ---------------------------------------------------------------
    Dotkala — Design tokens
    --------------------------------------------------------------- */

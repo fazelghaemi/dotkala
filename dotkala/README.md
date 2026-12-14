@@ -6,8 +6,8 @@ variation swatches, sticky add-to-cart, a cart drawer and a dark mode toggle.
 
 ![Dotkala shop archive](screenshot.png)
 
-- **Version:** 1.0.0
-- **Requires:** WordPress 6.2+, WooCommerce 7.4+, PHP 7.4+
+- **Version:** 1.2.0
+- **Requires:** WordPress 6.2+, WooCommerce 7.4+, PHP 8.1+
 - **Tested with:** WordPress 7.3-alpha (trunk) + WooCommerce 11.3.2 on PHP 8.6; all templates
   and REST routes exercised on a live install (see [Testing](#testing)).
 - **License:** GPL-2.0-or-later
@@ -29,12 +29,17 @@ variation swatches, sticky add-to-cart, a cart drawer and a dark mode toggle.
 - **Wishlist and Compare pages** — create two pages and assign the **Wishlist** and
   **Compare** page templates. The theme's header icons link to them.
 - **Logo** — Customizer → Site Identity, or leave empty to use the site title.
-- **Colors, header, shop** — Customizer → **Dotkala: Design / Header / Shop / Blog / Footer**.
+- **Colors, header, shop**: Dashboard > **Dotkala**. Design, header, shop, blog and footer settings save directly in the theme panel.
 - **Color swatches** — edit a product attribute term (Products → Attributes → configure terms);
   the term screen has a color and an image field (`dk_color` / `dk_image` term meta). Terms
   with a color render as swatches on the product page and in the filter sidebar.
 
 ## Testing
+
+The 1.1 integration was checked with a PHP syntax parser across all theme/module PHP files,
+translation catalog coverage, and ZIP integrity. A live WordPress installation was not
+available for end-to-end testing of the bundled modules. The checks below describe the
+original 1.0 storefront validation.
 
 Checked on a live install (WordPress + WooCommerce, SQLite) with sample products, categories,
 a sale and a featured product:
@@ -70,6 +75,7 @@ Cart/Checkout pages) were checked at the API and markup level, not clicked throu
   quick view, wishlist and compare buttons.
 - Quick view modal, sticky add-to-cart bar on product pages, countdown for scheduled sales,
   trust badges under the add-to-cart button, related products.
+- Product video and size guide tabs, configured per product in WooCommerce's General product data.
 
 **Cart and checkout**
 - Slide-out cart drawer with quantity, subtotal and free-shipping progress.
@@ -173,9 +179,20 @@ parameters, new response fields); breaking changes ship under a new namespace pa
 - `dotkala_newsletter_subscribed` (action) fires after a successful signup.
 - Wishlist/compare lists re-render on the `dk:list-changed` DOM event.
 
-## Not included
+## Bundled modules
 
-Dotkala is an original theme, not a Woodmart clone. It does not ship Woodmart's demo importer,
-page-builder element sets or its 60+ prebuilt layouts, a visual header builder UI (header
-variants are Customizer selects), or the marketplace add-ons some shops expect
-(size charts, product video, Instagram feeds). Those are out of scope for 1.0.
+Dotkala 1.2 embeds eight features under `inc/modules`: Courses, Product Manager,
+Access Control, SMS and Login, Store, Security and Fonts, Navigation, and Stories. All feature
+settings are registered under the single **Dotkala** admin menu. On the first admin visit,
+matching standalone copies are deactivated while their saved options and database data remain.
+Internal legacy identifiers are retained where needed to read existing settings and content.
+
+The theme loads bundled features during `init` and runs the required data setup once
+per theme version. WooCommerce is required for the store and product manager features; Elementor
+is optional for the integrations that use it. The theme requires PHP 8.1 because the Stories
+module does.
+
+The core theme has an English source catalog and a complete Persian `fa_IR` catalog in
+`languages/`. Run `python scripts/build-translations.py` from the repository root to regenerate
+the catalogs (requires `polib`). Existing modules retain their original text domains and
+settings storage for compatibility.

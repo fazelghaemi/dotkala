@@ -1,0 +1,643 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Dotkala 1.2.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%s products"
+msgstr ""
+
+msgid "-%d%%"
+msgstr ""
+
+msgid "1 product"
+msgstr ""
+
+msgid "30-day easy returns"
+msgstr ""
+
+msgid "A modern WooCommerce theme built for speed, clarity and conversion."
+msgstr ""
+
+msgid "Accent color"
+msgstr ""
+
+msgid "Accent hover color"
+msgstr ""
+
+msgid "Accepted payment methods"
+msgstr ""
+
+msgid "Access control"
+msgstr ""
+
+msgid "Add measurements or sizing advice for this product."
+msgstr ""
+
+msgid "Add products to compare them side by side."
+msgstr ""
+
+msgid "Add to cart"
+msgstr ""
+
+msgid "Add to compare"
+msgstr ""
+
+msgid "Add to wishlist"
+msgstr ""
+
+msgid "Added to cart"
+msgstr ""
+
+msgid "Added to compare"
+msgstr ""
+
+msgid "Added to wishlist"
+msgstr ""
+
+msgid "Apply filters"
+msgstr ""
+
+msgid "Articles"
+msgstr ""
+
+msgid "Availability"
+msgstr ""
+
+msgid "Back to home"
+msgstr ""
+
+msgid "Back to top"
+msgstr ""
+
+msgid "Back to top button"
+msgstr ""
+
+msgid "Blog"
+msgstr ""
+
+msgid "Blog layout"
+msgstr ""
+
+msgid "Blog sidebar"
+msgstr ""
+
+msgid "Body text color"
+msgstr ""
+
+msgid "Breadcrumb"
+msgstr ""
+
+msgid "Built-in features"
+msgstr ""
+
+msgid "Bulk product manager"
+msgstr ""
+
+msgid "Categories"
+msgstr ""
+
+msgid "Categories:"
+msgstr ""
+
+msgid "Centered — logo centered, menu below"
+msgstr ""
+
+msgid "Choose options"
+msgstr ""
+
+msgid "Classic — logo left, menu center"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Close cart"
+msgstr ""
+
+msgid "Close filters"
+msgstr ""
+
+msgid "Close menu"
+msgstr ""
+
+msgid "Close search"
+msgstr ""
+
+msgid "Comments are closed."
+msgstr ""
+
+msgid "Compare"
+msgstr ""
+
+msgid "Compare products"
+msgstr ""
+
+msgid "Container width (px)"
+msgstr ""
+
+msgid "Copyright text"
+msgstr ""
+
+msgid "Corner radius (px)"
+msgstr ""
+
+msgid "Courses"
+msgstr ""
+
+msgid "Default sorting"
+msgstr ""
+
+msgid "Design and colors"
+msgstr ""
+
+msgid "Dotkala"
+msgstr ""
+
+msgid "Dotkala settings"
+msgstr ""
+
+msgid "Dotkala. All rights reserved."
+msgstr ""
+
+msgid "Dotkala: Blog"
+msgstr ""
+
+msgid "Dotkala: Design"
+msgstr ""
+
+msgid "Dotkala: Footer"
+msgstr ""
+
+msgid "Dotkala: Header"
+msgstr ""
+
+msgid "Dotkala: Shop"
+msgstr ""
+
+msgid "Email address"
+msgstr ""
+
+msgid "Fade overlay"
+msgstr ""
+
+msgid "Featured"
+msgstr ""
+
+msgid "Filters"
+msgstr ""
+
+msgid "Footer"
+msgstr ""
+
+msgid "Footer column %d"
+msgstr ""
+
+msgid "Footer columns"
+msgstr ""
+
+msgid "Footer intro text"
+msgstr ""
+
+msgid "Footer menu"
+msgstr ""
+
+msgid "Footer newsletter form"
+msgstr ""
+
+msgid "Footer widget column."
+msgstr ""
+
+msgid "Free shipping on orders over $75"
+msgstr ""
+
+msgid "Free shipping over $75"
+msgstr ""
+
+msgid "Grid"
+msgstr ""
+
+msgid "Grid view"
+msgstr ""
+
+msgid "Header"
+msgstr ""
+
+msgid "Header layout"
+msgstr ""
+
+msgid "Home"
+msgstr ""
+
+msgid "In stock"
+msgstr ""
+
+msgid "Invalid settings section."
+msgstr ""
+
+msgid "It looks like nothing was found here. Maybe try a search?"
+msgstr ""
+
+msgid "Latest articles"
+msgstr ""
+
+msgid "Leave a comment"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "List view"
+msgstr ""
+
+msgid "Loading the comparison…"
+msgstr ""
+
+msgid "Loading your wishlist…"
+msgstr ""
+
+msgid "Loading…"
+msgstr ""
+
+msgid "Manage your storefront and its built-in tools from one place."
+msgstr ""
+
+msgid "Max"
+msgstr ""
+
+msgid "Maximum price"
+msgstr ""
+
+msgid "Mega menu"
+msgstr ""
+
+msgid "Menu"
+msgstr ""
+
+msgid "Min"
+msgstr ""
+
+msgid "Minimal — logo left, menu right"
+msgstr ""
+
+msgid "Minimum price"
+msgstr ""
+
+msgid "Mobile menu"
+msgstr ""
+
+msgid "More settings"
+msgstr ""
+
+msgid "My account"
+msgstr ""
+
+msgid "Navigation studio"
+msgstr ""
+
+msgid "New"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Next comments"
+msgstr ""
+
+msgid "Next page"
+msgstr ""
+
+msgid "No matches found."
+msgstr ""
+
+msgid "No products found. Try a different filter combination."
+msgstr ""
+
+msgid "No results matched your search. Try different keywords."
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Nothing found"
+msgstr ""
+
+msgid "On sale"
+msgstr ""
+
+msgid "Open cart"
+msgstr ""
+
+msgid "Open menu"
+msgstr ""
+
+msgid "Open search"
+msgstr ""
+
+msgid "Open submenu"
+msgstr ""
+
+msgid "Optional promotional column inside mega menu dropdowns."
+msgstr ""
+
+msgid "Optional. Overrides the color with a texture image."
+msgstr ""
+
+msgid "Out of stock"
+msgstr ""
+
+msgid "Paste a video URL supported by WordPress embeds."
+msgstr ""
+
+msgid "Phone number"
+msgstr ""
+
+msgid "Please enter a valid email address."
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Previous comments"
+msgstr ""
+
+msgid "Previous page"
+msgstr ""
+
+msgid "Price"
+msgstr ""
+
+msgid "Primary menu"
+msgstr ""
+
+msgid "Product"
+msgstr ""
+
+msgid "Product badges"
+msgstr ""
+
+msgid "Product image hover"
+msgstr ""
+
+msgid "Product not found."
+msgstr ""
+
+msgid "Product video"
+msgstr ""
+
+msgid "Product video URL"
+msgstr ""
+
+msgid "Product view"
+msgstr ""
+
+msgid "Products"
+msgstr ""
+
+msgid "Products per page"
+msgstr ""
+
+msgid "Products per row"
+msgstr ""
+
+msgid "Quick view"
+msgstr ""
+
+msgid "Rated %s out of 5"
+msgstr ""
+
+msgid "Rating"
+msgstr ""
+
+msgid "Read more"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Remove from compare"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Reset filters"
+msgstr ""
+
+msgid "SMS and login"
+msgstr ""
+
+msgid "Sale"
+msgstr ""
+
+msgid "Sale ends in"
+msgstr ""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Search for:"
+msgstr ""
+
+msgid "Search products…"
+msgstr ""
+
+msgid "Search results for “%s”"
+msgstr ""
+
+msgid "Search settings"
+msgstr ""
+
+msgid "Search…"
+msgstr ""
+
+msgid "Secure checkout"
+msgstr ""
+
+msgid "Security and local fonts"
+msgstr ""
+
+msgid "Settings saved."
+msgstr ""
+
+msgid "Shop"
+msgstr ""
+
+msgid "Shop filters"
+msgstr ""
+
+msgid "Shop filters sidebar"
+msgstr ""
+
+msgid "Shop order"
+msgstr ""
+
+msgid "Shop pagination"
+msgstr ""
+
+msgid "Shop sidebar"
+msgstr ""
+
+msgid "Shopping cart"
+msgstr ""
+
+msgid "Show dark mode toggle"
+msgstr ""
+
+msgid "Show top bar"
+msgstr ""
+
+msgid "Shown next to blog posts and archives."
+msgstr ""
+
+msgid "Shown next to the product grid."
+msgstr ""
+
+msgid "Sign in to save your wishlist."
+msgstr ""
+
+msgid "Size guide"
+msgstr ""
+
+msgid "Skip to content"
+msgstr ""
+
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+msgid "Sort by average rating"
+msgstr ""
+
+msgid "Sort by latest"
+msgstr ""
+
+msgid "Sort by popularity"
+msgstr ""
+
+msgid "Sort by price: high to low"
+msgstr ""
+
+msgid "Sort by price: low to high"
+msgstr ""
+
+msgid "Sticky add to cart bar"
+msgstr ""
+
+msgid "Sticky header"
+msgstr ""
+
+msgid "Store features"
+msgstr ""
+
+msgid "Stories"
+msgstr ""
+
+msgid "Subscribe"
+msgstr ""
+
+msgid "Swap to gallery image"
+msgstr ""
+
+msgid "Swatch color"
+msgstr ""
+
+msgid "Swatch image URL"
+msgstr ""
+
+msgid "Tags:"
+msgstr ""
+
+msgid "Thanks, you are subscribed."
+msgstr ""
+
+msgid ""
+"The link may be broken or the page may have moved. Try a search instead."
+msgstr ""
+
+msgid "The request could not be verified. Reload the page and try again."
+msgstr ""
+
+msgid "Theme settings"
+msgstr ""
+
+msgid "Theme settings and features"
+msgstr ""
+
+msgid "Toggle dark mode"
+msgstr ""
+
+msgid "Too many attempts. Please try again later."
+msgstr ""
+
+msgid "Top bar menu"
+msgstr ""
+
+msgid "Top bar message"
+msgstr ""
+
+msgid "Used by variation swatches on the product page."
+msgstr ""
+
+msgid "View cart"
+msgstr ""
+
+msgid "View full details"
+msgstr ""
+
+msgid "View site"
+msgstr ""
+
+msgid "Watch product video"
+msgstr ""
+
+msgid "We could not find that page"
+msgstr ""
+
+msgid "Welcome to Dotkala"
+msgstr ""
+
+msgid "Wishlist"
+msgstr ""
+
+msgid "You are not allowed to manage these settings."
+msgstr ""
+
+msgid "You can compare up to 4 products."
+msgstr ""
+
+msgid "Your cart"
+msgstr ""
+
+msgid "Your email address"
+msgstr ""
+
+msgid "Your wishlist is empty."
+msgstr ""
+
+msgid "Zoom image"
+msgstr ""
+
+msgid "d"
+msgstr ""
+
+msgid "h"
+msgstr ""
+
+msgid "m"
+msgstr ""
+
+msgid "s"
+msgstr ""
+
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%s product"
+msgid_plural "%s products"
+msgstr[0] ""
+msgstr[1] ""

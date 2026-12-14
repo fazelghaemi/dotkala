@@ -57,6 +57,13 @@ function dotkala_setup() {
 	add_theme_support( 'wc-product-gallery-lightbox' );
 	add_theme_support( 'wc-product-gallery-slider' );
 
+	add_image_size( 'dotkala-blog', 860, 540, true );
+	add_image_size( 'dotkala-card', 600, 750, true );
+}
+add_action( 'after_setup_theme', 'dotkala_setup' );
+
+/** Register translated menu labels after WordPress initializes translations. */
+function dotkala_register_menus() {
 	register_nav_menus(
 		array(
 			'primary' => __( 'Primary menu', 'dotkala' ),
@@ -65,11 +72,8 @@ function dotkala_setup() {
 			'mobile'  => __( 'Mobile menu', 'dotkala' ),
 		)
 	);
-
-	add_image_size( 'dotkala-blog', 860, 540, true );
-	add_image_size( 'dotkala-card', 600, 750, true );
 }
-add_action( 'after_setup_theme', 'dotkala_setup' );
+add_action( 'init', 'dotkala_register_menus' );
 
 /**
  * Set the content width in pixels.

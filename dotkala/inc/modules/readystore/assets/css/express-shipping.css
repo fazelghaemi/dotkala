@@ -1,0 +1,82 @@
+.beban-express-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    position: relative;
+}
+
+.widget_shopping_cart_content .beban-express-badge{
+    display: none !important;
+}
+
+.woocommerce-cart .beban-express-badge {
+    padding: 4px 8px !important;
+}
+
+/* JavaScript-based tooltip */
+.beban-express-tooltip {
+    position: fixed;
+    background: #333;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transform: translate(-50%, -100%) translateY(-2px);
+    min-width: 0;
+    max-width: none;
+}
+
+.beban-express-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 4px solid transparent;
+    border-top-color: #333;
+}
+
+/* CSS-only tooltip fallback - disabled when JavaScript is available */
+.beban-express-badge:not([data-tooltip]) {
+    /* Only show CSS tooltip when no data-tooltip attribute is present */
+}
+
+.beban-express-badge:not([data-tooltip]):hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: -37px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    white-space: nowrap;
+    z-index: 10;
+    background: #333;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.elementor-widget-woocommerce-cart .beban-express-badge:not([data-tooltip]):hover::after {
+    top: -43px;
+}
+
+.beban-express-badge:not([data-tooltip]):hover::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #333;
+    z-index: 10;
+} 
