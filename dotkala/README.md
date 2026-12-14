@@ -30,6 +30,7 @@ variation swatches, sticky add-to-cart, a cart drawer and a dark mode toggle.
   **Compare** page templates. The theme's header icons link to them.
 - **Logo** — Customizer → Site Identity, or leave empty to use the site title.
 - **Colors, header, shop**: Dashboard > **Dotkala**. Design, header, shop, blog and footer settings save directly in the theme panel.
+- **Elementor** — 73 Dotkala widgets cover store/product archives (21), single-product elements (17), cart/account/checkout (11), and blog/posts/archives (18), in addition to the hero, category cards, product collection and single-product widgets. WooCommerce widgets register only when WooCommerce is active. New product/post queries are capped at 12 results and reuse theme templates; the configurable collection retains its 24-item cap. Horizontal carousels use CSS without JavaScript.
 - **Color swatches** — edit a product attribute term (Products → Attributes → configure terms);
   the term screen has a color and an image field (`dk_color` / `dk_image` term meta). Terms
   with a color render as swatches on the product page and in the filter sidebar.

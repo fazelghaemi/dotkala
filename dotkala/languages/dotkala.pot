@@ -1,8 +1,473 @@
-#
 msgid ""
 msgstr ""
-"Project-Id-Version: Dotkala 1.2.0\n"
+"Project-Id-Version: Dotkala\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Dotkala Shop"
+msgstr ""
+
+msgid "Dotkala Product"
+msgstr ""
+
+msgid "Dotkala Account"
+msgstr ""
+
+msgid "Dotkala Content"
+msgstr ""
+
+msgid "Product Grid"
+msgstr ""
+
+msgid "Product Carousel"
+msgstr ""
+
+msgid "Featured Products"
+msgstr ""
+
+msgid "Sale Products"
+msgstr ""
+
+msgid "Best Sellers"
+msgstr ""
+
+msgid "Top Rated Products"
+msgstr ""
+
+msgid "Products by Category"
+msgstr ""
+
+msgid "Related Products"
+msgstr ""
+
+msgid "Product Upsells"
+msgstr ""
+
+msgid "Product Cross-Sells"
+msgstr ""
+
+msgid "Product Category Grid"
+msgstr ""
+
+msgid "Product Category Carousel"
+msgstr ""
+
+msgid "Product Search"
+msgstr ""
+
+msgid "Product Result Count"
+msgstr ""
+
+msgid "Product Sorting"
+msgstr ""
+
+msgid "Product Archive Title"
+msgstr ""
+
+msgid "Product Archive Description"
+msgstr ""
+
+msgid "Product Archive Grid"
+msgstr ""
+
+msgid "Product Archive Pagination"
+msgstr ""
+
+msgid "Product Category Filter"
+msgstr ""
+
+msgid "Product Price Filter"
+msgstr ""
+
+msgid "Product Breadcrumbs"
+msgstr ""
+
+msgid "Product Title"
+msgstr ""
+
+msgid "Product Image"
+msgstr ""
+
+msgid "Product Price"
+msgstr ""
+
+msgid "Product Rating"
+msgstr ""
+
+msgid "Product Add to Cart"
+msgstr ""
+
+msgid "Product Short Description"
+msgstr ""
+
+msgid "Product Description"
+msgstr ""
+
+msgid "Product SKU"
+msgstr ""
+
+msgid "SKU:"
+msgstr ""
+
+msgid "Product Stock Status"
+msgstr ""
+
+msgid "Product Meta"
+msgstr ""
+
+msgid "Product Reviews"
+msgstr ""
+
+msgid "Product Attributes"
+msgstr ""
+
+msgid "Product Sale Badge"
+msgstr ""
+
+msgid "Product Wishlist Button"
+msgstr ""
+
+msgid "Product Compare Button"
+msgstr ""
+
+msgid "Product Trust Badges"
+msgstr ""
+
+msgid "Account Navigation"
+msgstr ""
+
+msgid "Account Dashboard"
+msgstr ""
+
+msgid "Account Content"
+msgstr ""
+
+msgid "Account Login Form"
+msgstr ""
+
+msgid "Account Orders"
+msgstr ""
+
+msgid "Account Downloads"
+msgstr ""
+
+msgid "Account Addresses"
+msgstr ""
+
+msgid "Account Details"
+msgstr ""
+
+msgid "Cart"
+msgstr ""
+
+msgid "Mini Cart"
+msgstr ""
+
+msgid "Checkout"
+msgstr ""
+
+msgid "Blog Posts Grid"
+msgstr ""
+
+msgid "Blog Posts List"
+msgstr ""
+
+msgid "Latest Posts"
+msgstr ""
+
+msgid "Featured Posts"
+msgstr ""
+
+msgid "Related Posts"
+msgstr ""
+
+msgid "Blog Categories"
+msgstr ""
+
+msgid "Blog Archive Title"
+msgstr ""
+
+msgid "Blog Archive Description"
+msgstr ""
+
+msgid "Post Title"
+msgstr ""
+
+msgid "Post Featured Image"
+msgstr ""
+
+msgid "Post Content"
+msgstr ""
+
+msgid "Post Excerpt"
+msgstr ""
+
+msgid "Post Meta"
+msgstr ""
+
+msgid "Post Author Bio"
+msgstr ""
+
+msgid "Post Navigation"
+msgstr ""
+
+msgid "Post Comments"
+msgstr ""
+
+msgid "Blog Search Form"
+msgstr ""
+
+msgid "Blog Pagination"
+msgstr ""
+
+msgid "Items to show"
+msgstr ""
+
+msgid "Post category"
+msgstr ""
+
+msgid "Last modified"
+msgstr ""
+
+msgid "Comment count"
+msgstr ""
+
+msgid "No posts were found."
+msgstr ""
+
+msgid "No featured posts were found."
+msgstr ""
+
+msgid "Hero Banner"
+msgstr ""
+
+msgid "Eyebrow"
+msgstr ""
+
+msgid "A little something special"
+msgstr ""
+
+msgid "Heading"
+msgstr ""
+
+msgid "Find your next favorite"
+msgstr ""
+
+msgid "Heading HTML tag"
+msgstr ""
+
+msgid "Paragraph"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Image alternative text"
+msgstr ""
+
+msgid "Primary button text"
+msgstr ""
+
+msgid "Primary button link"
+msgstr ""
+
+msgid "Secondary button text"
+msgstr ""
+
+msgid "Secondary button link"
+msgstr ""
+
+msgid "Hero layout"
+msgstr ""
+
+msgid "Split"
+msgstr ""
+
+msgid "Centered"
+msgstr ""
+
+msgid "Color scheme"
+msgstr ""
+
+msgid "Light"
+msgstr ""
+
+msgid "Dark"
+msgstr ""
+
+msgid "Discover thoughtfully selected products for everyday life."
+msgstr ""
+
+msgid "Minimum height"
+msgstr ""
+
+msgid "Text alignment"
+msgstr ""
+
+msgid "Start"
+msgstr ""
+
+msgid "Center"
+msgstr ""
+
+msgid "End"
+msgstr ""
+
+msgid "Background color"
+msgstr ""
+
+msgid "Text color"
+msgstr ""
+
+msgid "Heading typography"
+msgstr ""
+
+msgid "Product Categories"
+msgstr ""
+
+msgid "Shop by category"
+msgstr ""
+
+msgid "Choose categories"
+msgstr ""
+
+msgid "Leave empty to show categories automatically."
+msgstr ""
+
+msgid "Number of categories"
+msgstr ""
+
+msgid "Hide empty categories"
+msgstr ""
+
+msgid "Show product count"
+msgstr ""
+
+msgid "Show category images"
+msgstr ""
+
+msgid "Columns"
+msgstr ""
+
+msgid "Gap"
+msgstr ""
+
+msgid "Card background"
+msgstr ""
+
+msgid "Category typography"
+msgstr ""
+
+msgid "No product categories were found."
+msgstr ""
+
+msgid "Product Collection"
+msgstr ""
+
+msgid "Popular right now"
+msgstr ""
+
+msgid "Product source"
+msgstr ""
+
+msgid "Latest products"
+msgstr ""
+
+msgid "Featured products"
+msgstr ""
+
+msgid "On-sale products"
+msgstr ""
+
+msgid "Best sellers"
+msgstr ""
+
+msgid "Top rated"
+msgstr ""
+
+msgid "Products from category"
+msgstr ""
+
+msgid "Related to current product"
+msgstr ""
+
+msgid "Product category"
+msgstr ""
+
+msgid "Products to show"
+msgstr ""
+
+msgid "Order by"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Popularity"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Random"
+msgstr ""
+
+msgid "Order"
+msgstr ""
+
+msgid "Ascending"
+msgstr ""
+
+msgid "Descending"
+msgstr ""
+
+msgid "Show view-all link"
+msgstr ""
+
+msgid "View all"
+msgstr ""
+
+msgid "No products found."
+msgstr ""
+
+msgid "Heading color"
+msgstr ""
+
+msgid "Product Gallery"
+msgstr ""
+
+msgid "Product Summary"
+msgstr ""
+
+msgid "Product Tabs"
+msgstr ""
+
+msgid "This widget needs a WooCommerce product context."
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "Content"
+msgstr ""
+
+msgid "Layout"
+msgstr ""
+
+msgid "Style"
+msgstr ""
+
+msgid "Image"
+msgstr ""
+
+msgid "Shop now"
+msgstr ""
 
 msgid "%s products"
 msgstr ""
@@ -586,8 +1051,7 @@ msgstr ""
 msgid "Thanks, you are subscribed."
 msgstr ""
 
-msgid ""
-"The link may be broken or the page may have moved. Try a search instead."
+msgid "The link may be broken or the page may have moved. Try a search instead."
 msgstr ""
 
 msgid "The request could not be verified. Reload the page and try again."

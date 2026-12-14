@@ -1,18 +1,41 @@
-# Nias course (nias-course-widget)
-# This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nias course 2.0.0\n"
-"Report-Msgid-Bugs-To: https://nias.ir/\n"
-"POT-Creation-Date: 2026-11-09 14:28+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
-"MIME-Version: 1.0\n"
+"Project-Id-Version: Dotkala\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"X-Domain: nias-course-widget\n"
+
+#: admin/adminpannel.php
+msgid "Documentation and support"
+msgstr ""
+
+#: inc/instructor-approval.php
+#, php-format
+msgid "%1$s · %2$s"
+msgstr ""
+
+#: inc/modules.php
+msgid "X-Sendfile (Apache)"
+msgstr ""
+
+#: inc/modules.php
+msgid "X-Accel-Redirect (Nginx)"
+msgstr ""
+
+#: inc/modules.php
+msgid "Prevents several people from using one account. Each browser counts as one device and the account stays active only on a set number of devices. Works with all login methods (Dotkala SMS and Google login, WooCommerce and the WordPress form). Admins and shop managers are never restricted."
+msgstr ""
+
+#: inc/sms.php
+msgid "Configure the Dotkala SMS module before sending course messages."
+msgstr ""
+
+#: inc/sms.php
+msgid "Recipient number: the phone number in the user account or WooCommerce billing details. Configure the event pattern and variables here; the API key and sending line are shared with Dotkala SMS login settings. Sends run in a queue so pages do not wait for the gateway."
+msgstr ""
+
+#: inc/certificate/admin-issued.php
+msgid "PDF"
+msgstr ""
 
 #: inc/certificate-config-user.php
 #, php-format
@@ -29,12 +52,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: admin/adminpannel.php
-msgid "Nias Course Builder Settings"
+msgid "Dotkala Courses Settings"
 msgstr ""
 
 #. Plugin Name of the plugin
 #: course-management.php
-msgid "Nias Course Builder"
+msgid "Dotkala Courses"
 msgstr ""
 
 #: admin/adminpannel.php
@@ -45,11 +68,13 @@ msgstr ""
 msgid "SpotPlayer License"
 msgstr ""
 
-#: admin/adminpannel.php inc/instructor-approval.php woocommerce-course/curriculum-editor.php
+#: admin/adminpannel.php inc/instructor-approval.php
+#: woocommerce-course/curriculum-editor.php
 msgid "Choose image"
 msgstr ""
 
-#: admin/adminpannel.php inc/devices.php inc/instructor-approval.php inc/instructors.php woocommerce-course/product-meta.php
+#: admin/adminpannel.php inc/devices.php inc/instructor-approval.php
+#: inc/instructors.php woocommerce-course/product-meta.php
 msgid "Remove"
 msgstr ""
 
@@ -109,7 +134,8 @@ msgstr ""
 msgid "Reports"
 msgstr ""
 
-#: admin/adminpannel.php inc/analytics.php inc/assignments.php inc/instructor-panel.php
+#: admin/adminpannel.php inc/analytics.php inc/assignments.php
+#: inc/instructor-panel.php
 msgid "Assignments"
 msgstr ""
 
@@ -289,7 +315,8 @@ msgstr ""
 msgid "With this option, the \"Quiz builder\" section appears; there you can build quizzes (6 question types), link them to a course and show them with the shortcode <code dir=\"ltr\">[nias_quiz id=\"...\"]</code> or inside the modern course view. Passing the linked quiz can be a condition for the course certificate."
 msgstr ""
 
-#: admin/adminpannel.php inc/analytics.php inc/instructor-approval.php woocommerce-course/quiz-results.php
+#: admin/adminpannel.php inc/analytics.php inc/instructor-approval.php
+#: woocommerce-course/quiz-results.php
 msgid "Quiz"
 msgstr ""
 
@@ -542,7 +569,8 @@ msgstr ""
 msgid "ProElement — download theme"
 msgstr ""
 
-#: admin/adminpannel.php inc/instructors.php woocommerce-course/product-meta.php
+#: admin/adminpannel.php inc/instructors.php
+#: woocommerce-course/product-meta.php
 msgid "Thank you for building your site with <span style=\"color:#3858e9;font-weight:600\">WordPress</span>."
 msgstr ""
 
@@ -718,7 +746,8 @@ msgstr ""
 msgid "Menu title"
 msgstr ""
 
-#: admin/adminpannel.php inc/certificate/account.php inc/certificate/verify.php
+#: admin/adminpannel.php inc/certificate/account.php
+#: inc/certificate/verify.php
 msgid "My certificates"
 msgstr ""
 
@@ -811,7 +840,8 @@ msgstr ""
 msgid "Use the shortcode on the page you selected."
 msgstr ""
 
-#: admin/adminpannel.php inc/instructor-approval.php widgets/course-controls.php widgets/course-commerce.php
+#: admin/adminpannel.php inc/instructor-approval.php widgets/course-controls.php
+#: widgets/course-commerce.php
 msgid "Preview"
 msgstr ""
 
@@ -1164,7 +1194,8 @@ msgstr ""
 msgid "Resume from the last position"
 msgstr ""
 
-#: admin/player-settings.php woocommerce-course/curriculum-editor.php woocommerce-course/spotplayer-license.php
+#: admin/player-settings.php woocommerce-course/curriculum-editor.php
+#: woocommerce-course/spotplayer-license.php
 msgid "Automatic"
 msgstr ""
 
@@ -1430,7 +1461,7 @@ msgid "Access until %s"
 msgstr ""
 
 #: inc/access.php
-msgid "Time-limited access (Nias Course Builder)"
+msgid "Time-limited access (Dotkala Courses)"
 msgstr ""
 
 #: inc/access.php
@@ -1471,10 +1502,11 @@ msgid "Empty = same as the course period"
 msgstr ""
 
 #: inc/access.php
-msgid "Time-limited course access (Nias Course Builder)"
+msgid "Time-limited course access (Dotkala Courses)"
 msgstr ""
 
-#: inc/access.php inc/certificate/signature.php inc/devices.php inc/revenue.php woocommerce-course/qa.php
+#: inc/access.php inc/certificate/signature.php inc/devices.php
+#: inc/revenue.php woocommerce-course/qa.php
 msgid "Done."
 msgstr ""
 
@@ -1482,7 +1514,8 @@ msgstr ""
 msgid "This user has no time-limited course."
 msgstr ""
 
-#: inc/access.php inc/certificate/admin-issued.php inc/course-type.php inc/drip.php inc/revenue.php woocommerce-course/quiz-results.php
+#: inc/access.php inc/certificate/admin-issued.php inc/course-type.php
+#: inc/drip.php inc/revenue.php woocommerce-course/quiz-results.php
 msgid "Course"
 msgstr ""
 
@@ -1511,7 +1544,8 @@ msgstr ""
 msgid "Recalculate"
 msgstr ""
 
-#: inc/access.php inc/assignments.php inc/devices.php inc/drip.php inc/notes.php inc/protect.php
+#: inc/access.php inc/assignments.php inc/devices.php inc/drip.php
+#: inc/notes.php inc/protect.php
 msgid "You do not have access."
 msgstr ""
 
@@ -1528,7 +1562,8 @@ msgstr ""
 msgid "Refresh"
 msgstr ""
 
-#: inc/analytics.php inc/certificate/admin-issued.php inc/drip.php inc/gamify.php inc/sms.php woocommerce-course/quiz-results.php
+#: inc/analytics.php inc/certificate/admin-issued.php inc/drip.php
+#: inc/gamify.php inc/sms.php woocommerce-course/quiz-results.php
 msgid "Student"
 msgstr ""
 
@@ -1575,7 +1610,8 @@ msgstr ""
 msgid "No video watching data has been recorded for this course yet."
 msgstr ""
 
-#: inc/analytics.php inc/instructor-panel.php woocommerce-course/quiz-builder.php woocommerce-course/quiz-results.php
+#: inc/analytics.php inc/instructor-panel.php
+#: woocommerce-course/quiz-builder.php woocommerce-course/quiz-results.php
 msgid "Quizzes"
 msgstr ""
 
@@ -1630,15 +1666,18 @@ msgstr ""
 msgid "Monthly sales (completed orders)"
 msgstr ""
 
-#: inc/assignments.php woocommerce-course/quiz-course.php woocommerce-course/quiz-results.php
+#: inc/assignments.php woocommerce-course/quiz-course.php
+#: woocommerce-course/quiz-results.php
 msgid "Awaiting grading"
 msgstr ""
 
-#: inc/assignments.php inc/sms.php woocommerce-course/quiz-course.php woocommerce-course/quiz-results.php
+#: inc/assignments.php inc/sms.php woocommerce-course/quiz-course.php
+#: woocommerce-course/quiz-results.php
 msgid "Passed"
 msgstr ""
 
-#: inc/assignments.php inc/sms.php woocommerce-course/quiz-course.php woocommerce-course/quiz-results.php
+#: inc/assignments.php inc/sms.php woocommerce-course/quiz-course.php
+#: woocommerce-course/quiz-results.php
 msgid "Failed"
 msgstr ""
 
@@ -1650,7 +1689,9 @@ msgstr ""
 msgid "File not found."
 msgstr ""
 
-#: inc/assignments.php inc/notes.php inc/reviews.php woocommerce-course/curriculum-editor.php woocommerce-course/qa.php woocommerce-course/quiz-builder.php
+#: inc/assignments.php inc/notes.php inc/reviews.php
+#: woocommerce-course/curriculum-editor.php woocommerce-course/qa.php
+#: woocommerce-course/quiz-builder.php
 msgid "Invalid request."
 msgstr ""
 
@@ -1723,7 +1764,9 @@ msgstr ""
 msgid "Resubmit"
 msgstr ""
 
-#: inc/assignments.php inc/certificate/admin-issued.php inc/certificate/verify-log.php inc/instructor-dashboard.php woocommerce-course/qa.php woocommerce-course/quiz-results.php
+#: inc/assignments.php inc/certificate/admin-issued.php
+#: inc/certificate/verify-log.php inc/instructor-dashboard.php
+#: woocommerce-course/qa.php woocommerce-course/quiz-results.php
 msgid "All"
 msgstr ""
 
@@ -1755,7 +1798,9 @@ msgstr ""
 msgid "Get certificate  with QR code"
 msgstr ""
 
-#: inc/certificate/admin-issued.php inc/certificate/designer.php inc/certificate/email.php inc/certificate/signature.php inc/instructor-approval.php inc/course-picker.php
+#: inc/certificate/admin-issued.php inc/certificate/designer.php
+#: inc/certificate/email.php inc/certificate/signature.php
+#: inc/instructor-approval.php inc/course-picker.php
 msgid "You do not have the required permission."
 msgstr ""
 
@@ -1796,7 +1841,8 @@ msgstr ""
 msgid "%d old certificates were added to the list."
 msgstr ""
 
-#: inc/certificate/admin-issued.php inc/certificate/registry.php inc/certificate/verify-log.php
+#: inc/certificate/admin-issued.php inc/certificate/registry.php
+#: inc/certificate/verify-log.php
 msgid "Valid"
 msgstr ""
 
@@ -1804,7 +1850,8 @@ msgstr ""
 msgid "Awaiting approval"
 msgstr ""
 
-#: inc/certificate/admin-issued.php inc/certificate/registry.php inc/certificate/verify-log.php
+#: inc/certificate/admin-issued.php inc/certificate/registry.php
+#: inc/certificate/verify-log.php
 msgid "Revoked"
 msgstr ""
 
@@ -1828,7 +1875,8 @@ msgstr ""
 msgid "No certificate found. Certificates are added to this list after a student meets the requirements, or with \"Sync old certificates\"."
 msgstr ""
 
-#: inc/certificate/admin-issued.php inc/certificate/renderer.php inc/certificate/verify.php inc/sms.php
+#: inc/certificate/admin-issued.php inc/certificate/renderer.php
+#: inc/certificate/verify.php inc/sms.php
 msgid "Certificate code"
 msgstr ""
 
@@ -1836,7 +1884,8 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: inc/certificate/admin-issued.php inc/certificate/signature.php inc/revenue.php inc/sms.php woocommerce-course/quiz-results.php
+#: inc/certificate/admin-issued.php inc/certificate/signature.php
+#: inc/revenue.php inc/sms.php woocommerce-course/quiz-results.php
 msgid "Status"
 msgstr ""
 
@@ -1952,7 +2001,8 @@ msgstr ""
 msgid "Enter your name to be printed on the certificate"
 msgstr ""
 
-#: inc/certificate/conditions.php inc/certificate/renderer.php woocommerce-course/spotplayer-license.php
+#: inc/certificate/conditions.php inc/certificate/renderer.php
+#: woocommerce-course/spotplayer-license.php
 msgid "First name"
 msgstr ""
 
@@ -2056,7 +2106,8 @@ msgstr ""
 msgid "Template saved."
 msgstr ""
 
-#: inc/certificate/designer.php woocommerce-course/curriculum-editor.php woocommerce-course/quiz-builder.php
+#: inc/certificate/designer.php woocommerce-course/curriculum-editor.php
+#: woocommerce-course/quiz-builder.php
 msgid " (copy)"
 msgstr ""
 
@@ -2073,19 +2124,7 @@ msgid "Certificate issued for the course \"{course_name}\""
 msgstr ""
 
 #: inc/certificate/email.php
-msgid ""
-"Hello dear {student_name},\n"
-"\n"
-"Congratulations! The completion certificate of the course \"{course_name}\" has been issued in your name.\n"
-"\n"
-"Certificate code: {code}\n"
-"Issue date: {date}\n"
-"\n"
-"Anyone (for example an employer) can check the authenticity of your certificate at this address:\n"
-"{verify_url}\n"
-"\n"
-"Wishing you success\n"
-"{site_name}"
+msgid "Hello dear {student_name},\n\nCongratulations! The completion certificate of the course \"{course_name}\" has been issued in your name.\n\nCertificate code: {code}\nIssue date: {date}\n\nAnyone (for example an employer) can check the authenticity of your certificate at this address:\n{verify_url}\n\nWishing you success\n{site_name}"
 msgstr ""
 
 #: inc/certificate/renderer.php
@@ -2475,7 +2514,8 @@ msgstr ""
 msgid "Edit course"
 msgstr ""
 
-#: inc/course-type.php inc/instructor-approval.php inc/instructor-dashboard.php inc/instructor-panel.php
+#: inc/course-type.php inc/instructor-approval.php
+#: inc/instructor-dashboard.php inc/instructor-panel.php
 msgid "New course"
 msgstr ""
 
@@ -2526,7 +2566,7 @@ msgstr ""
 
 #: inc/course-type.php
 #, php-format
-msgid "Nias Course Builder is running in <b>free mode (without WooCommerce)</b>: build courses from the <a href=\"%s\">\"Courses\"</a> menu. Public lessons are shown to everyone and \"private\" lessons to logged-in users. To sell courses, install WooCommerce."
+msgid "Dotkala Courses is running in <b>free mode (without WooCommerce)</b>: build courses from the <a href=\"%s\">\"Courses\"</a> menu. Public lessons are shown to everyone and \"private\" lessons to logged-in users. To sell courses, install WooCommerce."
 msgstr ""
 
 #: inc/devices.php
@@ -2622,7 +2662,7 @@ msgid "My devices"
 msgstr ""
 
 #: inc/devices.php
-msgid "User devices (Nias Course Builder)"
+msgid "User devices (Dotkala Courses)"
 msgstr ""
 
 #: inc/devices.php
@@ -2958,10 +2998,7 @@ msgstr ""
 
 #: inc/instructor-approval.php
 #, php-format
-msgid ""
-"%1$s %2$s.\n"
-"\n"
-"Review: %3$s"
+msgid "%1$s %2$s.\n\nReview: %3$s"
 msgstr ""
 
 #: inc/instructor-approval.php woocommerce-course/curriculum-editor.php
@@ -2990,12 +3027,7 @@ msgstr ""
 
 #: inc/instructor-approval.php
 #, php-format
-msgid ""
-"Dear %1$s,\n"
-"\n"
-"%2$s%3$s\n"
-"\n"
-"%4$s"
+msgid "Dear %1$s,\n\n%2$s%3$s\n\n%4$s"
 msgstr ""
 
 #: inc/instructor-approval.php
@@ -3151,7 +3183,8 @@ msgstr ""
 msgid "No new course is pending."
 msgstr ""
 
-#: inc/instructor-approval.php inc/instructor-panel.php inc/course-picker.php inc/revenue.php
+#: inc/instructor-approval.php inc/instructor-panel.php inc/course-picker.php
+#: inc/revenue.php
 msgid "Pending review"
 msgstr ""
 
@@ -3241,7 +3274,8 @@ msgstr ""
 msgid "User"
 msgstr ""
 
-#: inc/instructor-dashboard.php inc/instructors.php inc/revenue.php inc/sms.php woocommerce-course/qa.php
+#: inc/instructor-dashboard.php inc/instructors.php inc/revenue.php
+#: inc/sms.php woocommerce-course/qa.php
 msgid "Instructor"
 msgstr ""
 
@@ -3315,7 +3349,7 @@ msgid "out of 5"
 msgstr ""
 
 #: inc/instructor-dashboard.php
-msgid "Nias Course Builder · Instructor dashboard"
+msgid "Dotkala Courses · Instructor dashboard"
 msgstr ""
 
 #: inc/instructor-dashboard.php
@@ -4115,7 +4149,7 @@ msgid "Prerequisite for this course: %s (this course's lessons open after that).
 msgstr ""
 
 #: inc/paths.php
-msgid "Course prerequisite (Nias Course Builder)"
+msgid "Course prerequisite (Dotkala Courses)"
 msgstr ""
 
 #: inc/paths.php
@@ -4394,7 +4428,7 @@ msgid "Default"
 msgstr ""
 
 #: inc/revenue.php
-msgid "Instructor revenue share (Nias Course Builder)"
+msgid "Instructor revenue share (Dotkala Courses)"
 msgstr ""
 
 #: inc/revenue.php
@@ -4727,7 +4761,7 @@ msgstr ""
 
 #: inc/sms.php
 #, php-format
-msgid "Nias Course Builder: %s"
+msgid "Dotkala Courses: %s"
 msgstr ""
 
 #: inc/sms.php
@@ -4819,8 +4853,65 @@ msgstr ""
 msgid "This gateway only supports sending with a pattern."
 msgstr ""
 
+#: admin/adminpannel.php
+msgid "Dotkala module"
+msgstr ""
+
+#: admin/adminpannel.php
+msgid "Dotkala SMS and Login"
+msgstr ""
+
+#: admin/adminpannel.php
+msgid "Configure SMS login and related storefront features from the Dotkala settings."
+msgstr ""
+
+#: admin/adminpannel.php
+msgid "SMS login and registration"
+msgstr ""
+
+#: admin/adminpannel.php
+msgid "Google login integration"
+msgstr ""
+
+#: admin/adminpannel.php
+msgid "SMS delivery settings"
+msgstr ""
+
+#: admin/adminpannel.php
+msgid "Open module settings"
+msgstr ""
+
+#: admin/adminpannel.php
+msgid "Dotkala modules"
+msgstr ""
+
 #: inc/sms.php
-msgid "All sends are recorded in Nias Login's \"Message log\" with the label \"Nias Course Builder\"."
+msgid "The Dotkala SMS module is not configured."
+msgstr ""
+
+#: inc/sms.php
+msgid "The Dotkala SMS module is unavailable."
+msgstr ""
+
+#: inc/sms.php
+msgid "Enter the SMS API key in Dotkala SMS settings before enabling course notifications."
+msgstr ""
+
+#: inc/sms.php
+msgid "Open Dotkala SMS settings"
+msgstr ""
+
+#: inc/sms.php
+#, php-format
+msgid "Sending through Dotkala SMS · Gateway: %s"
+msgstr ""
+
+#: inc/sms.php
+msgid "Course messages are sent using the shared Dotkala SMS gateway."
+msgstr ""
+
+#: inc/sms.php
+msgid "All sends are recorded in Nias Login's \"Message log\" with the label \"Dotkala Courses\"."
 msgstr ""
 
 #: inc/sms.php
@@ -4873,7 +4964,7 @@ msgid "%s (copy)"
 msgstr ""
 
 #: inc/transfer.php
-msgid "This file is not a Nias Course Builder export."
+msgid "This file is not a Dotkala Courses export."
 msgstr ""
 
 #: inc/transfer.php
@@ -4913,7 +5004,7 @@ msgid "Import a course from a file"
 msgstr ""
 
 #: inc/transfer.php
-msgid "A Nias Course Builder export JSON file (from this site or another site). The course is created as a draft and its quizzes as new quizzes."
+msgid "A Dotkala Courses export JSON file (from this site or another site). The course is created as a draft and its quizzes as new quizzes."
 msgstr ""
 
 #: inc/transfer.php
@@ -4921,7 +5012,7 @@ msgid "Import course"
 msgstr ""
 
 #: course-management.php
-msgid "Nias course builder widget"
+msgid "Dotkala Courses widget"
 msgstr ""
 
 #: widgets/course-controls.php widgets/course-commerce.php
@@ -5517,7 +5608,8 @@ msgstr ""
 msgid "Saved and sent for admin approval; it applies to the course after approval."
 msgstr ""
 
-#: woocommerce-course/curriculum-editor.php woocommerce-course/quiz-builder.php
+#: woocommerce-course/curriculum-editor.php
+#: woocommerce-course/quiz-builder.php
 msgid "Changes saved."
 msgstr ""
 
@@ -5662,7 +5754,8 @@ msgstr ""
 msgid "License course IDs"
 msgstr ""
 
-#: woocommerce-course/curriculum-editor.php woocommerce-course/spotplayer-license.php
+#: woocommerce-course/curriculum-editor.php
+#: woocommerce-course/spotplayer-license.php
 msgid "SpotPlayer course IDs"
 msgstr ""
 
@@ -5670,7 +5763,8 @@ msgstr ""
 msgid "Enter course IDs separated by , . When the product is bought, the license is created automatically. Saved with \"Save all changes\"."
 msgstr ""
 
-#: woocommerce-course/curriculum-editor.php woocommerce-course/spotplayer-license.php
+#: woocommerce-course/curriculum-editor.php
+#: woocommerce-course/spotplayer-license.php
 msgid "Maximum devices"
 msgstr ""
 
@@ -5686,7 +5780,8 @@ msgstr ""
 msgid "Total number of devices the buyer can activate the license on, and the period of offline viewing. Empty = SpotPlayer panel default."
 msgstr ""
 
-#: woocommerce-course/curriculum-editor.php woocommerce-course/spotplayer-license.php
+#: woocommerce-course/curriculum-editor.php
+#: woocommerce-course/spotplayer-license.php
 msgid "Device limit per platform"
 msgstr ""
 
@@ -5706,7 +5801,8 @@ msgstr ""
 msgid "Number = days from license activation, Gregorian date YYYY-MM-DD = absolute expiry, 0 = no expiry, -1 = access disabled. Empty = use the default period from the settings."
 msgstr ""
 
-#: woocommerce-course/curriculum-editor.php woocommerce-course/spotplayer-license.php
+#: woocommerce-course/curriculum-editor.php
+#: woocommerce-course/spotplayer-license.php
 msgid "Accessible lesson range"
 msgstr ""
 
@@ -5826,7 +5922,8 @@ msgstr ""
 msgid "ID"
 msgstr ""
 
-#: woocommerce-course/product-meta.php woocommerce-course/spotplayer-license.php
+#: woocommerce-course/product-meta.php
+#: woocommerce-course/spotplayer-license.php
 msgid "Shortcode"
 msgstr ""
 
@@ -5910,17 +6007,11 @@ msgstr ""
 
 #: woocommerce-course/qa.php
 #, php-format
-msgid ""
-"%1$s asked in the course \"%2$s\"%3$s:\n"
-"\n"
-"%4$s\n"
-"\n"
-"%5$sReply: %6$s"
+msgid "%1$s asked in the course \"%2$s\"%3$s:\n\n%4$s\n\n%5$sReply: %6$s"
 msgstr ""
 
 #: woocommerce-course/qa.php
-msgid ""
-"This question is awaiting approval.\n"
+msgid "This question is awaiting approval.\n"
 msgstr ""
 
 #: woocommerce-course/qa.php
@@ -5930,18 +6021,7 @@ msgstr ""
 
 #: woocommerce-course/qa.php
 #, php-format
-msgid ""
-"Dear %1$s,\n"
-"\n"
-"The instructor replied to your question:\n"
-"\n"
-"\"%2$s\"\n"
-"\n"
-"%3$s\n"
-"\n"
-"View in the course: %4$s\n"
-"\n"
-"%5$s"
+msgid "Dear %1$s,\n\nThe instructor replied to your question:\n\n\"%2$s\"\n\n%3$s\n\nView in the course: %4$s\n\n%5$s"
 msgstr ""
 
 #: woocommerce-course/qa.php
@@ -6032,16 +6112,19 @@ msgstr ""
 msgid "View in the course"
 msgstr ""
 
-#: woocommerce-course/qa.php woocommerce-course/quiz-results.php woocommerce-course/watch-tracking.php
+#: woocommerce-course/qa.php woocommerce-course/quiz-results.php
+#: woocommerce-course/watch-tracking.php
 msgid "Previous"
 msgstr ""
 
-#: woocommerce-course/qa.php woocommerce-course/quiz-results.php woocommerce-course/watch-tracking.php
+#: woocommerce-course/qa.php woocommerce-course/quiz-results.php
+#: woocommerce-course/watch-tracking.php
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr ""
 
-#: woocommerce-course/qa.php woocommerce-course/quiz-results.php woocommerce-course/watch-tracking.php
+#: woocommerce-course/qa.php woocommerce-course/quiz-results.php
+#: woocommerce-course/watch-tracking.php
 msgid "Next"
 msgstr ""
 
@@ -6070,7 +6153,8 @@ msgstr ""
 msgid "You do not have access to this quiz."
 msgstr ""
 
-#: woocommerce-course/quiz-builder.php woocommerce-course/quiz-frontend.php woocommerce-course/quiz-results.php
+#: woocommerce-course/quiz-builder.php woocommerce-course/quiz-frontend.php
+#: woocommerce-course/quiz-results.php
 msgid "Quiz not found."
 msgstr ""
 
@@ -6097,11 +6181,7 @@ msgstr ""
 
 #: woocommerce-course/quiz-course.php
 #, php-format
-msgid ""
-"Dear %s,\n"
-"\n"
-"Your essay answers in the quiz \"%s\" were graded.\n"
-"Final score: %s%% — %s\n"
+msgid "Dear %s,\n\nYour essay answers in the quiz \"%s\" were graded.\nFinal score: %s%% — %s\n"
 msgstr ""
 
 #: woocommerce-course/quiz-course.php
@@ -6425,7 +6505,7 @@ msgstr ""
 
 #: woocommerce-course/spotplayer-license.php
 #, php-format
-msgid "<b>Nias Course Builder:</b> the original \"SpotPlayer\" plugin is also active. When Nias Course Builder's \"SpotPlayer License\" is on, having both active may create two licenses for one order. The original plugin's licenses and settings are read automatically; after <a href=\"%s\">migration</a>, deactivate the original plugin."
+msgid "<b>Dotkala Courses:</b> the original \"SpotPlayer\" plugin is also active. When Dotkala Courses's \"SpotPlayer License\" is on, having both active may create two licenses for one order. The original plugin's licenses and settings are read automatically; after <a href=\"%s\">migration</a>, deactivate the original plugin."
 msgstr ""
 
 #: woocommerce-course/spotplayer-license.php
@@ -6434,7 +6514,7 @@ msgstr ""
 
 #: woocommerce-course/spotplayer-license.php
 #, php-format
-msgid "Data from the original SpotPlayer plugin was found on this site: %1$s orders with issued licenses and %2$s products with course IDs%3$s. These are already read automatically (previous licenses appear in \"My licenses\" and no new license is created for those orders). The button below copies them into the Nias Course Builder structure so they remain after the original plugin is deactivated or deleted; the original plugin's data is not touched."
+msgid "Data from the original SpotPlayer plugin was found on this site: %1$s orders with issued licenses and %2$s products with course IDs%3$s. These are already read automatically (previous licenses appear in \"My licenses\" and no new license is created for those orders). The button below copies them into the Dotkala Courses structure so they remain after the original plugin is deactivated or deleted; the original plugin's data is not touched."
 msgstr ""
 
 #: woocommerce-course/spotplayer-license.php
@@ -6680,7 +6760,7 @@ msgid "Show the user's courses"
 msgstr ""
 
 #: woocommerce-course/spotplayer-license.php
-msgid "Powered by <span style=\"color:#3858e9;font-weight:600\">SpotPlayer</span> — integrated with Nias Course Builder."
+msgid "Powered by <span style=\"color:#3858e9;font-weight:600\">SpotPlayer</span> — integrated with Dotkala Courses."
 msgstr ""
 
 #: woocommerce-course/spotplayer-license.php

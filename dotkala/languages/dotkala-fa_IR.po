@@ -6,6 +6,471 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Dotkala Shop"
+msgstr "فروشگاه دات‌کالا"
+
+msgid "Dotkala Product"
+msgstr "محصول دات‌کالا"
+
+msgid "Dotkala Account"
+msgstr "حساب کاربری دات‌کالا"
+
+msgid "Dotkala Content"
+msgstr "محتوای دات‌کالا"
+
+msgid "Product Grid"
+msgstr "شبکهٔ محصولات"
+
+msgid "Product Carousel"
+msgstr "نمایش افقی محصولات"
+
+msgid "Featured Products"
+msgstr "محصولات ویژه"
+
+msgid "Sale Products"
+msgstr "محصولات تخفیف‌دار"
+
+msgid "Best Sellers"
+msgstr "پرفروش‌ترین محصولات"
+
+msgid "Top Rated Products"
+msgstr "محصولات با بالاترین امتیاز"
+
+msgid "Products by Category"
+msgstr "محصولات بر اساس دسته‌بندی"
+
+msgid "Related Products"
+msgstr "محصولات مرتبط"
+
+msgid "Product Upsells"
+msgstr "پیشنهادهای تکمیلی محصول"
+
+msgid "Product Cross-Sells"
+msgstr "محصولات مکمل فروش"
+
+msgid "Product Category Grid"
+msgstr "شبکهٔ دسته‌بندی محصولات"
+
+msgid "Product Category Carousel"
+msgstr "نمایش افقی دسته‌بندی محصولات"
+
+msgid "Product Search"
+msgstr "جست‌وجوی محصولات"
+
+msgid "Product Result Count"
+msgstr "تعداد نتایج محصولات"
+
+msgid "Product Sorting"
+msgstr "مرتب‌سازی محصولات"
+
+msgid "Product Archive Title"
+msgstr "عنوان بایگانی محصولات"
+
+msgid "Product Archive Description"
+msgstr "توضیحات بایگانی محصولات"
+
+msgid "Product Archive Grid"
+msgstr "شبکهٔ محصولات بایگانی"
+
+msgid "Product Archive Pagination"
+msgstr "صفحه‌بندی بایگانی محصولات"
+
+msgid "Product Category Filter"
+msgstr "فیلتر دسته‌بندی محصولات"
+
+msgid "Product Price Filter"
+msgstr "فیلتر قیمت محصولات"
+
+msgid "Product Breadcrumbs"
+msgstr "مسیر راهنمای محصول"
+
+msgid "Product Title"
+msgstr "عنوان محصول"
+
+msgid "Product Image"
+msgstr "تصویر محصول"
+
+msgid "Product Price"
+msgstr "قیمت محصول"
+
+msgid "Product Rating"
+msgstr "امتیاز محصول"
+
+msgid "Product Add to Cart"
+msgstr "دکمهٔ افزودن به سبد خرید"
+
+msgid "Product Short Description"
+msgstr "توضیح کوتاه محصول"
+
+msgid "Product Description"
+msgstr "توضیحات محصول"
+
+msgid "Product SKU"
+msgstr "شناسهٔ محصول (SKU)"
+
+msgid "SKU:"
+msgstr "شناسهٔ محصول:"
+
+msgid "Product Stock Status"
+msgstr "وضعیت موجودی محصول"
+
+msgid "Product Meta"
+msgstr "اطلاعات تکمیلی محصول"
+
+msgid "Product Reviews"
+msgstr "دیدگاه‌های محصول"
+
+msgid "Product Attributes"
+msgstr "ویژگی‌های محصول"
+
+msgid "Product Sale Badge"
+msgstr "نشان تخفیف محصول"
+
+msgid "Product Wishlist Button"
+msgstr "دکمهٔ علاقه‌مندی محصول"
+
+msgid "Product Compare Button"
+msgstr "دکمهٔ مقایسهٔ محصول"
+
+msgid "Product Trust Badges"
+msgstr "نشان‌های اعتماد محصول"
+
+msgid "Account Navigation"
+msgstr "ناوبری حساب کاربری"
+
+msgid "Account Dashboard"
+msgstr "پیشخوان حساب کاربری"
+
+msgid "Account Content"
+msgstr "محتوای حساب کاربری"
+
+msgid "Account Login Form"
+msgstr "فرم ورود به حساب کاربری"
+
+msgid "Account Orders"
+msgstr "سفارش‌های حساب کاربری"
+
+msgid "Account Downloads"
+msgstr "دانلودهای حساب کاربری"
+
+msgid "Account Addresses"
+msgstr "نشانی‌های حساب کاربری"
+
+msgid "Account Details"
+msgstr "جزئیات حساب کاربری"
+
+msgid "Cart"
+msgstr "سبد خرید"
+
+msgid "Mini Cart"
+msgstr "سبد خرید کوچک"
+
+msgid "Checkout"
+msgstr "تسویه‌حساب"
+
+msgid "Blog Posts Grid"
+msgstr "شبکهٔ نوشته‌های وبلاگ"
+
+msgid "Blog Posts List"
+msgstr "فهرست نوشته‌های وبلاگ"
+
+msgid "Latest Posts"
+msgstr "تازه‌ترین نوشته‌ها"
+
+msgid "Featured Posts"
+msgstr "نوشته‌های برگزیده"
+
+msgid "Related Posts"
+msgstr "نوشته‌های مرتبط"
+
+msgid "Blog Categories"
+msgstr "دسته‌بندی‌های وبلاگ"
+
+msgid "Blog Archive Title"
+msgstr "عنوان بایگانی وبلاگ"
+
+msgid "Blog Archive Description"
+msgstr "توضیحات بایگانی وبلاگ"
+
+msgid "Post Title"
+msgstr "عنوان نوشته"
+
+msgid "Post Featured Image"
+msgstr "تصویر شاخص نوشته"
+
+msgid "Post Content"
+msgstr "محتوای نوشته"
+
+msgid "Post Excerpt"
+msgstr "چکیدهٔ نوشته"
+
+msgid "Post Meta"
+msgstr "اطلاعات نوشته"
+
+msgid "Post Author Bio"
+msgstr "معرفی نویسنده"
+
+msgid "Post Navigation"
+msgstr "پیمایش نوشته‌ها"
+
+msgid "Post Comments"
+msgstr "دیدگاه‌های نوشته"
+
+msgid "Blog Search Form"
+msgstr "فرم جست‌وجوی وبلاگ"
+
+msgid "Blog Pagination"
+msgstr "صفحه‌بندی وبلاگ"
+
+msgid "Items to show"
+msgstr "تعداد موارد برای نمایش"
+
+msgid "Post category"
+msgstr "دسته‌بندی نوشته"
+
+msgid "Last modified"
+msgstr "آخرین ویرایش"
+
+msgid "Comment count"
+msgstr "تعداد دیدگاه‌ها"
+
+msgid "No posts were found."
+msgstr "نوشته‌ای برای نمایش پیدا نشد."
+
+msgid "No featured posts were found."
+msgstr "نوشتهٔ برگزیده‌ای برای نمایش پیدا نشد."
+
+msgid "Hero Banner"
+msgstr "بنر اصلی"
+
+msgid "Eyebrow"
+msgstr "برچسب بالای تیتر"
+
+msgid "A little something special"
+msgstr "پیشنهاد ویژه برای شما"
+
+msgid "Heading"
+msgstr "تیتر"
+
+msgid "Find your next favorite"
+msgstr "انتخاب بعدی‌ات را پیدا کن"
+
+msgid "Heading HTML tag"
+msgstr "برچسب HTML تیتر"
+
+msgid "Paragraph"
+msgstr "بند"
+
+msgid "Description"
+msgstr "توضیحات"
+
+msgid "Image alternative text"
+msgstr "متن جایگزین تصویر"
+
+msgid "Primary button text"
+msgstr "متن دکمهٔ اصلی"
+
+msgid "Primary button link"
+msgstr "پیوند دکمهٔ اصلی"
+
+msgid "Secondary button text"
+msgstr "متن دکمهٔ دوم"
+
+msgid "Secondary button link"
+msgstr "پیوند دکمهٔ دوم"
+
+msgid "Hero layout"
+msgstr "چیدمان بنر"
+
+msgid "Split"
+msgstr "دو‌بخشی"
+
+msgid "Centered"
+msgstr "وسط‌چین"
+
+msgid "Color scheme"
+msgstr "طرح رنگ"
+
+msgid "Light"
+msgstr "روشن"
+
+msgid "Dark"
+msgstr "تیره"
+
+msgid "Discover thoughtfully selected products for everyday life."
+msgstr "محصولاتی را ببینید که با دقت برای زندگی روزمره انتخاب شده‌اند."
+
+msgid "Minimum height"
+msgstr "حداقل ارتفاع"
+
+msgid "Text alignment"
+msgstr "تراز متن"
+
+msgid "Start"
+msgstr "ابتدا"
+
+msgid "Center"
+msgstr "وسط"
+
+msgid "End"
+msgstr "انتها"
+
+msgid "Background color"
+msgstr "رنگ پس‌زمینه"
+
+msgid "Text color"
+msgstr "رنگ متن"
+
+msgid "Heading typography"
+msgstr "تایپوگرافی تیتر"
+
+msgid "Product Categories"
+msgstr "دسته‌بندی محصولات"
+
+msgid "Shop by category"
+msgstr "خرید بر اساس دسته‌بندی"
+
+msgid "Choose categories"
+msgstr "انتخاب دسته‌بندی‌ها"
+
+msgid "Leave empty to show categories automatically."
+msgstr "برای نمایش خودکار دسته‌بندی‌ها، این گزینه را خالی بگذارید."
+
+msgid "Number of categories"
+msgstr "تعداد دسته‌بندی‌ها"
+
+msgid "Hide empty categories"
+msgstr "پنهان کردن دسته‌بندی‌های خالی"
+
+msgid "Show product count"
+msgstr "نمایش تعداد محصولات"
+
+msgid "Show category images"
+msgstr "نمایش تصویر دسته‌بندی‌ها"
+
+msgid "Columns"
+msgstr "ستون‌ها"
+
+msgid "Gap"
+msgstr "فاصله"
+
+msgid "Card background"
+msgstr "پس‌زمینهٔ کارت"
+
+msgid "Category typography"
+msgstr "تایپوگرافی دسته‌بندی"
+
+msgid "No product categories were found."
+msgstr "دسته‌بندی محصولی برای نمایش پیدا نشد."
+
+msgid "Product Collection"
+msgstr "مجموعهٔ محصولات"
+
+msgid "Popular right now"
+msgstr "محبوب‌های این روزها"
+
+msgid "Product source"
+msgstr "منبع محصولات"
+
+msgid "Latest products"
+msgstr "تازه‌ترین محصولات"
+
+msgid "Featured products"
+msgstr "محصولات ویژه"
+
+msgid "On-sale products"
+msgstr "محصولات تخفیف‌دار"
+
+msgid "Best sellers"
+msgstr "پرفروش‌ترین‌ها"
+
+msgid "Top rated"
+msgstr "بالاترین امتیاز"
+
+msgid "Products from category"
+msgstr "محصولات یک دسته‌بندی"
+
+msgid "Related to current product"
+msgstr "مرتبط با محصول فعلی"
+
+msgid "Product category"
+msgstr "دسته‌بندی محصول"
+
+msgid "Products to show"
+msgstr "تعداد محصولات"
+
+msgid "Order by"
+msgstr "مرتب‌سازی بر اساس"
+
+msgid "Date"
+msgstr "تاریخ"
+
+msgid "Popularity"
+msgstr "محبوبیت"
+
+msgid "Title"
+msgstr "عنوان"
+
+msgid "Random"
+msgstr "تصادفی"
+
+msgid "Order"
+msgstr "ترتیب"
+
+msgid "Ascending"
+msgstr "صعودی"
+
+msgid "Descending"
+msgstr "نزولی"
+
+msgid "Show view-all link"
+msgstr "نمایش پیوند «مشاهدهٔ همه»"
+
+msgid "View all"
+msgstr "مشاهدهٔ همه"
+
+msgid "No products found."
+msgstr "محصولی برای نمایش پیدا نشد."
+
+msgid "Heading color"
+msgstr "رنگ تیتر"
+
+msgid "Product Gallery"
+msgstr "گالری محصول"
+
+msgid "Product Summary"
+msgstr "خلاصهٔ محصول"
+
+msgid "Product Tabs"
+msgstr "زبانه‌های محصول"
+
+msgid "This widget needs a WooCommerce product context."
+msgstr "این ابزارک باید در زمینهٔ یک محصول ووکامرس استفاده شود."
+
+msgid "Settings"
+msgstr "تنظیمات"
+
+msgid "Yes"
+msgstr "بله"
+
+msgid "No"
+msgstr "خیر"
+
+msgid "Content"
+msgstr "محتوا"
+
+msgid "Layout"
+msgstr "چیدمان"
+
+msgid "Style"
+msgstr "ظاهر"
+
+msgid "Image"
+msgstr "تصویر"
+
+msgid "Shop now"
+msgstr "خرید کنید"
+
 msgid "%s products"
 msgstr "%s محصول"
 
@@ -85,7 +550,7 @@ msgid "Blog sidebar"
 msgstr "ستون کناری وبلاگ"
 
 msgid "Body text color"
-msgstr "رنگ متن متن"
+msgstr "رنگ متن اصلی"
 
 msgid "Breadcrumb"
 msgstr "مسیر راهنما"
@@ -97,7 +562,7 @@ msgid "Bulk product manager"
 msgstr "مدیریت گروهی محصولات دات کالا"
 
 msgid "Categories"
-msgstr "دسته بندی ها"
+msgstr "دسته‌بندی‌ها"
 
 msgid "Categories:"
 msgstr "دسته‌ها:"
@@ -148,7 +613,7 @@ msgid "Courses"
 msgstr "دوره‌ها"
 
 msgid "Default sorting"
-msgstr "مرتب سازی پیش فرض"
+msgstr "مرتب‌سازی پیش‌فرض"
 
 msgid "Design and colors"
 msgstr "طراحی و رنگ‌ها"
@@ -184,7 +649,7 @@ msgid "Dotkala settings"
 msgstr "تنظیمات دات کالا"
 
 msgid "Dotkala. All rights reserved."
-msgstr "دات‌کالا، محصول ردی استودیو. همهٔ حقوق محفوظ است."
+msgstr "دات‌کالا. همهٔ حقوق محفوظ است."
 
 msgid "Dotkala: Blog"
 msgstr "دات‌کالا: وبلاگ"
@@ -214,7 +679,7 @@ msgid "Filters"
 msgstr "فیلترها"
 
 msgid "Footer"
-msgstr "فوتر"
+msgstr "پابرگ"
 
 msgid "Footer column %d"
 msgstr "ستون %d پابرگ"
@@ -442,13 +907,13 @@ msgid "Read more"
 msgstr "ادامه مطلب"
 
 msgid "Remove"
-msgstr "حذف کنید"
+msgstr "حذف"
 
 msgid "Remove from compare"
 msgstr "حذف از مقایسه"
 
 msgid "Reset"
-msgstr "بازنشانی کنید"
+msgstr "بازنشانی"
 
 msgid "Reset filters"
 msgstr "پاک کردن فیلترها"
@@ -469,7 +934,7 @@ msgid "Saving settings…"
 msgstr "در حال ذخیرهٔ تنظیمات…"
 
 msgid "Search"
-msgstr "جستجو کنید"
+msgstr "جست‌وجو"
 
 msgid "Search for:"
 msgstr "جست‌وجو برای:"
@@ -508,7 +973,7 @@ msgid "Shop filters sidebar"
 msgstr "ستون فیلترهای فروشگاه"
 
 msgid "Shop order"
-msgstr "سفارش خرید"
+msgstr "ترتیب نمایش محصولات"
 
 msgid "Shop pagination"
 msgstr "صفحه‌بندی فروشگاه"
@@ -547,16 +1012,16 @@ msgid "Sort by average rating"
 msgstr "مرتب سازی بر اساس رتبه بندی متوسط"
 
 msgid "Sort by latest"
-msgstr "مرتب سازی بر اساس آخرین"
+msgstr "مرتب‌سازی بر اساس تازه‌ترین"
 
 msgid "Sort by popularity"
 msgstr "مرتب سازی بر اساس محبوبیت"
 
 msgid "Sort by price: high to low"
-msgstr "مرتب سازی بر اساس قیمت: زیاد به پایین"
+msgstr "مرتب‌سازی بر اساس قیمت: از زیاد به کم"
 
 msgid "Sort by price: low to high"
-msgstr "مرتب سازی بر اساس قیمت: کم به زیاد"
+msgstr "مرتب‌سازی بر اساس قیمت: از کم به زیاد"
 
 msgid "Sticky add to cart bar"
 msgstr "نوار ثابت افزودن به سبد خرید"

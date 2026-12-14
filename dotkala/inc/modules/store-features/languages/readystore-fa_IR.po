@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Dotkala 1.2.0\n"
+"Language: fa_IR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: readystore\n"
+
+#: store-features.php
+msgid "Dotkala Store requires WooCommerce to be installed and activated."
+msgstr "برای استفاده از قابلیت‌های فروشگاهی دات‌کالا، ووکامرس باید نصب و فعال باشد."
+
+#: includes/class-store-wishlist.php
+msgid "Responsive design"
+msgstr "طراحی واکنش‌گرا"

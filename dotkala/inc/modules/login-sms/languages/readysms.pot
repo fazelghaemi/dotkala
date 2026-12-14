@@ -1,0 +1,17 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Dotkala\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: includes/admin-settings.php
+msgid "Google Client ID"
+msgstr ""
+
+#: includes/admin-settings.php
+msgid "Google Client Secret"
+msgstr ""
+
+#: includes/admin-settings.php
+msgid "Authorized Redirect URI"
+msgstr ""

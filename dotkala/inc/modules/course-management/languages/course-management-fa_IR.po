@@ -2,8 +2,8 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nias course 2.0.0\n"
-"Report-Msgid-Bugs-To: https://nias.ir/\n"
+"Project-Id-Version: Dotkala Course Management 1.2.0\n"
+"Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-09 14:28+0000\n"
 "PO-Revision-Date: 2026-11-09 14:28+0000\n"
 "Language-Team: Persian\n"
@@ -13,6 +13,39 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Domain: nias-course-widget\n"
+
+#: admin/adminpannel.php
+msgid "Documentation and support"
+msgstr "مستندات و پشتیبانی"
+
+#: inc/instructor-approval.php
+#, php-format
+msgid "%1$s · %2$s"
+msgstr "%1$s · %2$s"
+
+#: inc/modules.php
+msgid "X-Sendfile (Apache)"
+msgstr "X-Sendfile (Apache)"
+
+#: inc/modules.php
+msgid "X-Accel-Redirect (Nginx)"
+msgstr "X-Accel-Redirect (Nginx)"
+
+#: inc/modules.php
+msgid "Prevents several people from using one account. Each browser counts as one device and the account stays active only on a set number of devices. Works with all login methods (Dotkala SMS and Google login, WooCommerce and the WordPress form). Admins and shop managers are never restricted."
+msgstr "از استفادهٔ چند نفر از یک حساب کاربری جلوگیری می‌کند. هر مرورگر یک دستگاه محسوب می‌شود و حساب فقط روی تعداد مشخصی دستگاه فعال می‌ماند. این محدودیت با همهٔ روش‌های ورود (پیامک دات‌کالا، ورود با گوگل، ووکامرس و فرم وردپرس) کار می‌کند. مدیران و مدیران فروشگاه هیچ‌گاه محدود نمی‌شوند."
+
+#: inc/sms.php
+msgid "Configure the Dotkala SMS module before sending course messages."
+msgstr "پیش از ارسال پیام‌های دوره، ماژول پیامک دات‌کالا را پیکربندی کنید."
+
+#: inc/sms.php
+msgid "Recipient number: the phone number in the user account or WooCommerce billing details. Configure the event pattern and variables here; the API key and sending line are shared with Dotkala SMS login settings. Sends run in a queue so pages do not wait for the gateway."
+msgstr "شمارهٔ گیرنده، شمارهٔ تلفن ثبت‌شده در حساب کاربر یا اطلاعات صورتحساب ووکامرس است. الگوی رویداد و متغیرها را در اینجا تنظیم کنید؛ کلید API و خط ارسال با تنظیمات ورود پیامکی دات‌کالا مشترک‌اند. پیام‌ها در صف ارسال می‌شوند تا بارگذاری صفحه منتظر پاسخ درگاه نماند."
+
+#: inc/certificate/admin-issued.php
+msgid "PDF"
+msgstr "PDF"
 
 #: inc/certificate-config-user.php
 #, php-format

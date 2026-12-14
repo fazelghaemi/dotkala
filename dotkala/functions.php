@@ -26,6 +26,7 @@ $dotkala_includes = array(
 	'inc/product-extras.php',
 	'inc/rest.php',
 	'inc/modules.php',
+	'inc/elementor.php',
 	'inc/admin-options.php',
 	'inc/admin-dashboard.php',
 );

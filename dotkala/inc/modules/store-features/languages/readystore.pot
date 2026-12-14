@@ -1,0 +1,13 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Dotkala\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: store-features.php
+msgid "Dotkala Store requires WooCommerce to be installed and activated."
+msgstr ""
+
+#: includes/class-store-wishlist.php
+msgid "Responsive design"
+msgstr ""

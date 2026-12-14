@@ -143,7 +143,7 @@ function nias_setting_link($links)
 {
     $links[] = '<a href="' .
         admin_url('admin.php?page=nias-course-settings') .
-        '">' . __('Settings') . '</a>';
+        '">' . __('Settings', 'dotkala') . '</a>';
     return $links;
 }
 

@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Dotkala 1.2.0\n"
+"Language: fa_IR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: readysms\n"
+
+#: includes/admin-settings.php
+msgid "Google Client ID"
+msgstr "شناسهٔ کلاینت گوگل (Client ID)"
+
+#: includes/admin-settings.php
+msgid "Google Client Secret"
+msgstr "رمز محرمانهٔ کلاینت گوگل (Client Secret)"
+
+#: includes/admin-settings.php
+msgid "Authorized Redirect URI"
+msgstr "نشانی بازگشت مجاز (Redirect URI)"

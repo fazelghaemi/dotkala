@@ -17,7 +17,7 @@ function dotkala_module_asset_url( $path, $file ) {
 
 function dotkala_modules() {
 	return array(
-		'course-management' => array( 'file' => 'course-management.php', 'legacy_plugin' => 'course/nias-course-widget.php', 'translation_domain' => 'nias-course-widget', 'translation_file' => 'course-management', 'name' => 'مدیریت دوره‌ها', 'route' => 'dotkala-course-management', 'page' => 'nias-course-player', 'legacy_routes' => array( 'nias-course-player' ) ),
+		'course-management' => array( 'file' => 'course-management.php', 'legacy_plugin' => 'course/nias-course-widget.php', 'translation_domain' => 'nias-course-widget', 'translation_file' => 'course-management', 'name' => 'مدیریت دوره‌ها', 'route' => 'dotkala-course-management', 'page' => 'nias-course-settings', 'legacy_routes' => array( 'nias-course-player', 'nias-course-settings' ) ),
 		'product-management' => array( 'file' => 'product-management.php', 'legacy_plugin' => 'rado/rado.php', 'name' => 'مدیریت محصولات', 'route' => 'dotkala-product-management', 'page' => 'owpm-products', 'legacy_routes' => array( 'dotkala-product-manager' ) ),
 		'access-management' => array( 'file' => 'access-management.php', 'legacy_plugin' => 'readylock/barbari.php', 'name' => 'مدیریت دسترسی‌ها', 'route' => 'dotkala-access-management', 'page' => 'readylock', 'legacy_routes' => array( 'dotkala-access-control' ) ),
 		'login-sms' => array( 'file' => 'sms-login.php', 'legacy_plugin' => 'readysms/readysms.php', 'translation_domain' => 'readysms', 'name' => 'ورود و پیامک', 'route' => 'dotkala-login-sms', 'page' => 'readysms-sms-settings', 'legacy_routes' => array( 'readysms-sms-settings' ) ),
