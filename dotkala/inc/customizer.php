@@ -30,6 +30,12 @@ function dotkala_sanitize_select( $value, $setting ) {
 	$control = $setting->manager->get_control( $setting->id );
 	$choices = $control ? $control->choices : array();
 
+	if ( ! is_scalar( $value ) ) {
+		return $setting->default;
+	}
+
+	$value = (string) $value;
+
 	return array_key_exists( $value, $choices ) ? $value : $setting->default;
 }
 
@@ -41,7 +47,23 @@ function dotkala_sanitize_select( $value, $setting ) {
  * @return int
  */
 function dotkala_sanitize_number( $value, $setting ) {
-	return absint( $value );
+	if ( ! is_scalar( $value ) || ! is_numeric( $value ) ) {
+		$value = (int) $setting->default;
+	} else {
+		$value = (int) $value;
+	}
+
+	$control     = $setting->manager->get_control( $setting->id );
+	$input_attrs = $control ? $control->input_attrs : array();
+
+	if ( isset( $input_attrs['min'] ) && is_numeric( $input_attrs['min'] ) ) {
+		$value = max( (int) $input_attrs['min'], $value );
+	}
+	if ( isset( $input_attrs['max'] ) && is_numeric( $input_attrs['max'] ) ) {
+		$value = min( (int) $input_attrs['max'], $value );
+	}
+
+	return $value;
 }
 
 /**

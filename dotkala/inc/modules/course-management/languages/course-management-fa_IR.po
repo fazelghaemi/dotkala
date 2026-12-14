@@ -8304,3 +8304,23 @@ msgstr ""
 "دوره ساز نیاس برای فروش و برگزاری دوره‌های آموزشی؛ با ووکامرس یا بدون آن، و "
 "با المنتور (ویجت‌های دوره ساز) یا بدون آن | این افزونه بصورت رایگان منتشر "
 "شده و رایگان هم خواهد ماند❤️"
+
+#: woocommerce-course/spotplayer-license.php
+msgid "Access denied."
+msgstr "دسترسی رد شد."
+
+#: woocommerce-course/spotplayer-license.php
+msgid "A valid order ID is required."
+msgstr "شناسهٔ سفارش معتبر الزامی است."
+
+#: woocommerce-course/spotplayer-license.php
+msgid "Order not found."
+msgstr "سفارش پیدا نشد."
+
+#: woocommerce-course/spotplayer-license.php
+msgid "The payment integration is not available."
+msgstr "یکپارچه‌سازی پرداخت در دسترس نیست."
+
+#: woocommerce-course/spotplayer-license.php
+msgid "Payment not found."
+msgstr "پرداخت پیدا نشد."

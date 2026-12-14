@@ -7027,3 +7027,23 @@ msgstr ""
 #: course-management.php
 msgid "Build, sell and run online courses: lessons and chapters, modern course view, quizzes, certificates, instructors, SpotPlayer licenses and more; with or without WooCommerce and Elementor. Free forever ❤️"
 msgstr ""
+
+#: woocommerce-course/spotplayer-license.php
+msgid "Access denied."
+msgstr ""
+
+#: woocommerce-course/spotplayer-license.php
+msgid "A valid order ID is required."
+msgstr ""
+
+#: woocommerce-course/spotplayer-license.php
+msgid "Order not found."
+msgstr ""
+
+#: woocommerce-course/spotplayer-license.php
+msgid "The payment integration is not available."
+msgstr ""
+
+#: woocommerce-course/spotplayer-license.php
+msgid "Payment not found."
+msgstr ""

@@ -1351,7 +1351,7 @@ function nias_spot_woo_admin_variation_update(WC_Product_Variation $variation, $
 
 function nias_spot_woo_admin_product_save($product, $course)
 {
-    if (!current_user_can('administrator')) {
+    if (!current_user_can('manage_options')) {
         return;
     }
     $course = is_string($course) ? trim($course) : '';
@@ -1452,7 +1452,7 @@ function nias_spot_build_update_payload($courses)
 
 function nias_spot_woo_admin_order_save($oid)
 {
-    if (!current_user_can('administrator')) {
+    if (!current_user_can('manage_options')) {
         return;
     }
     $ord = wc_get_order($oid);
@@ -1575,7 +1575,7 @@ function nias_spot_edd_admin_payment_box($pid)
 
 function nias_spot_edd_admin_payment_save($pid)
 {
-    if (!current_user_can('administrator')) {
+    if (!current_user_can('manage_options')) {
         return;
     }
     $pay = edd_get_payment($pid);
@@ -2139,14 +2139,29 @@ function nias_spot_shop_x()
 
 function nias_spot_debug()
 {
-    if (substr($_SERVER['REQUEST_URI'], 0, strlen(parse_url(get_home_url(), PHP_URL_PATH) . '/niasspdeb')) !== parse_url(get_home_url(), PHP_URL_PATH) . '/niasspdeb') {
+    $request_path = (string) wp_parse_url(wp_unslash($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+    $home_path = untrailingslashit((string) wp_parse_url(home_url('/'), PHP_URL_PATH));
+    if (untrailingslashit($request_path) !== $home_path . '/niasspdeb') {
         return;
     }
-    current_user_can('administrator') or die('Access denied');
+
+    if (!current_user_can('manage_options')) {
+        wp_die(esc_html__('Access denied.', 'nias-course-widget'), '', array('response' => 403));
+    }
+
+    $id = isset($_GET['id']) && is_scalar($_GET['id']) ? absint(wp_unslash($_GET['id'])) : 0;
+    if (!$id) {
+        wp_die(esc_html__('A valid order ID is required.', 'nias-course-widget'), '', array('response' => 400));
+    }
+
+    nocache_headers();
     header('Content-Type: application/json');
 
     if (nias_spot_woo_or_edd() === 1) {
-        $o = wc_get_order($_GET['id']);
+        $o = wc_get_order($id);
+        if (!$o) {
+            wp_die(esc_html__('Order not found.', 'nias-course-widget'), '', array('response' => 404));
+        }
         header('Content-Disposition: attachment; filename=nias-debug-' . $o->get_id() . '.json');
         die(json_encode(array(
             'code' => nias_spot_license_code(),
@@ -2155,7 +2170,13 @@ function nias_spot_debug()
             'meta' => $o->get_meta_data(),
         ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
     } else {
-        $p = edd_get_payment($_GET['id']);
+        if (!function_exists('edd_get_payment')) {
+            wp_die(esc_html__('The payment integration is not available.', 'nias-course-widget'), '', array('response' => 503));
+        }
+        $p = edd_get_payment($id);
+        if (!$p) {
+            wp_die(esc_html__('Payment not found.', 'nias-course-widget'), '', array('response' => 404));
+        }
         header('Content-Disposition: attachment; filename=nias-debug-' . $p->ID . '.json');
         die(json_encode(array(
             'code' => nias_spot_license_code(),

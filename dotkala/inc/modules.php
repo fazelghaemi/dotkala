@@ -57,23 +57,52 @@ add_action( 'init', 'dotkala_load_modules', -100 );
 
 /** Activation hooks in bundled plugins do not run when their code lives in a theme. */
 function dotkala_initialize_modules() {
-	if ( get_option( 'dotkala_modules_initialized' ) === DOTKALA_VERSION ) {
-		return;
+	$initialized = get_option( 'dotkala_modules_initialized', array() );
+	if ( ! is_array( $initialized ) ) {
+		$initialized = array();
 	}
-	if ( ! dotkala_module_is_external( 'product-management', 'product-management.php' ) && class_exists( 'OWPM_DB' ) ) {
-		OWPM_DB::activate();
+
+	$changed = false;
+	foreach ( dotkala_modules() as $slug => $module ) {
+		if ( dotkala_module_is_external( $slug, $module['file'] ) || ( $initialized[ $slug ] ?? '' ) === DOTKALA_VERSION ) {
+			continue;
+		}
+
+		switch ( $slug ) {
+			case 'product-management':
+				if ( ! class_exists( 'OWPM_DB' ) ) {
+					continue 2;
+				}
+				OWPM_DB::activate();
+				break;
+			case 'login-sms':
+				if ( ! function_exists( 'readysms_activate' ) ) {
+					continue 2;
+				}
+				readysms_activate();
+				break;
+			case 'navigation':
+				if ( ! class_exists( 'SeeNav_Plugin' ) ) {
+					continue 2;
+				}
+				SeeNav_Plugin::activate();
+				break;
+			case 'course-management':
+				if ( ! function_exists( 'nias_corse_plugin_activation' ) ) {
+					continue 2;
+				}
+				nias_corse_plugin_activation();
+				break;
+		}
+
+		$initialized[ $slug ] = DOTKALA_VERSION;
+		$changed              = true;
 	}
-	if ( ! dotkala_module_is_external( 'login-sms', 'sms-login.php' ) && function_exists( 'readysms_activate' ) ) {
-		readysms_activate();
+
+	if ( $changed ) {
+		update_option( 'dotkala_modules_initialized', $initialized, false );
+		flush_rewrite_rules( false );
 	}
-	if ( ! dotkala_module_is_external( 'navigation', 'navigation.php' ) && class_exists( 'SeeNav_Plugin' ) ) {
-		SeeNav_Plugin::activate();
-	}
-	if ( ! dotkala_module_is_external( 'course-management', 'course-management.php' ) && function_exists( 'nias_corse_plugin_activation' ) ) {
-		nias_corse_plugin_activation();
-	}
-	update_option( 'dotkala_modules_initialized', DOTKALA_VERSION, false );
-	flush_rewrite_rules( false );
 }
 add_action( 'init', 'dotkala_initialize_modules', 99 );
 
