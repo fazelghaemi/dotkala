@@ -1,0 +1,205 @@
+/* =========================================================================
+ * ReadySMS Elementor widget — 7 style presets.
+ * All rules are scoped to the widget wrapper. The base layout lives in
+ * custom-login.css; these presets re-skin the same markup.
+ * Elementor "Style" controls override these via {{WRAPPER}} selectors
+ * (which carry higher specificity) when "override preset" is enabled.
+ * ===================================================================== */
+
+/* Base wrapper shared by every preset */
+.readysms-form-wrapper {
+    direction: rtl;
+    text-align: center;
+    box-sizing: border-box;
+    width: 100%;
+}
+.readysms-form-wrapper .readysms-form-logo { margin-bottom: 18px; }
+.readysms-form-wrapper .readysms-form-logo img { display: inline-block; height: auto; }
+.readysms-form-wrapper #readysms-timer-display { color: #e74c3c; font-size: .9em; margin-top: 10px; }
+.readysms-form-wrapper #readysms-change-phone-link { font-size: .9em; text-decoration: none; }
+.readysms-form-wrapper .readysms-message { margin-top: 15px; padding: 10px 14px; border-radius: 6px; font-size: .92em; }
+.readysms-form-wrapper .readysms-message.readysms-success { background: #e7f7ee; color: #1e7e46; border: 1px solid #b6e6c8; }
+.readysms-form-wrapper .readysms-message.readysms-error   { background: #fdecea; color: #c0392b; border: 1px solid #f5c6c0; }
+.readysms-form-wrapper .readysms-google-login-button img { width: 18px; height: 18px; vertical-align: middle; margin-left: 8px; }
+.readysms-form-wrapper .readysms-separator { display: flex; align-items: center; text-align: center; margin: 18px 0; color: #999; }
+.readysms-form-wrapper .readysms-separator::before,
+.readysms-form-wrapper .readysms-separator::after { content: ''; flex: 1; border-bottom: 1px solid currentColor; opacity: .25; }
+.readysms-form-wrapper .readysms-separator span { padding: 0 12px; font-size: .85em; }
+
+/* -------------------------------------------------------------------------
+ * 1) CLASSIC
+ * ---------------------------------------------------------------------- */
+.readysms-style-classic {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+    padding: 28px;
+}
+.readysms-style-classic h3 { color: #2c3e50; }
+.readysms-style-classic .readysms-button-primary {
+    background: #4285f4; border-color: #4285f4; color: #fff;
+}
+.readysms-style-classic .readysms-button-primary:hover { background: #3367d6; border-color: #3367d6; }
+.readysms-style-classic .readysms-google-login-button {
+    background: #fff; color: #444; border: 1px solid #dadce0;
+}
+
+/* -------------------------------------------------------------------------
+ * 2) MINIMAL
+ * ---------------------------------------------------------------------- */
+.readysms-style-minimal {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 10px 0;
+}
+.readysms-style-minimal h3 { color: #222; font-weight: 600; }
+.readysms-style-minimal .readysms-form-field { text-align: right; }
+.readysms-style-minimal input[type="text"],
+.readysms-style-minimal input[type="tel"] {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #ccc;
+    border-radius: 0;
+    padding: 10px 4px;
+}
+.readysms-style-minimal input[type="text"]:focus,
+.readysms-style-minimal input[type="tel"]:focus {
+    border-bottom-color: #111; box-shadow: none;
+}
+.readysms-style-minimal .readysms-button-primary {
+    background: #111; border-color: #111; color: #fff; border-radius: 2px;
+}
+.readysms-style-minimal .readysms-button-primary:hover { background: #000; border-color: #000; }
+.readysms-style-minimal .readysms-google-login-button { background: transparent; color: #333; border: 1px solid #bbb; }
+
+/* -------------------------------------------------------------------------
+ * 3) CARD (elevated)
+ * ---------------------------------------------------------------------- */
+.readysms-style-card {
+    background: #ffffff;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .14);
+    padding: 36px;
+}
+.readysms-style-card h3 { color: #1a202c; font-weight: 700; }
+.readysms-style-card input[type="text"],
+.readysms-style-card input[type="tel"] { border-radius: 10px; border: 1px solid #e2e8f0; background: #f7fafc; }
+.readysms-style-card .readysms-button-primary {
+    background: #6c5ce7; border-color: #6c5ce7; color: #fff; border-radius: 10px;
+}
+.readysms-style-card .readysms-button-primary:hover { background: #5a4bd1; border-color: #5a4bd1; }
+.readysms-style-card .readysms-google-login-button { background: #fff; color: #444; border: 1px solid #e2e8f0; border-radius: 10px; }
+
+/* -------------------------------------------------------------------------
+ * 4) GRADIENT
+ * ---------------------------------------------------------------------- */
+.readysms-style-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 14px 44px rgba(102, 126, 234, .4);
+    padding: 38px;
+}
+.readysms-style-gradient h3,
+.readysms-style-gradient .readysms-form-field label { color: #ffffff; }
+.readysms-style-gradient input[type="text"],
+.readysms-style-gradient input[type="tel"] {
+    background: rgba(255, 255, 255, .9); border: none; border-radius: 10px;
+}
+.readysms-style-gradient .readysms-button-primary {
+    background: #ffffff; border-color: #ffffff; color: #5a4bd1; border-radius: 10px; font-weight: 700;
+}
+.readysms-style-gradient .readysms-button-primary:hover { background: #f0ecff; border-color: #f0ecff; }
+.readysms-style-gradient .readysms-separator { color: rgba(255,255,255,.7); }
+.readysms-style-gradient #readysms-change-phone-link { color: #fff; }
+.readysms-style-gradient #readysms-timer-display { color: #ffe08a; }
+.readysms-style-gradient .readysms-google-login-button { background: rgba(255,255,255,.9); color: #333; border: none; border-radius: 10px; }
+
+/* -------------------------------------------------------------------------
+ * 5) GLASS (glassmorphism)
+ * ---------------------------------------------------------------------- */
+.readysms-style-glass {
+    background: rgba(255, 255, 255, .55);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, .6);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, .18);
+    padding: 34px;
+}
+.readysms-style-glass h3 { color: #1f2d5c; font-weight: 700; }
+.readysms-style-glass input[type="text"],
+.readysms-style-glass input[type="tel"] {
+    background: rgba(255, 255, 255, .7); border: 1px solid rgba(255,255,255,.8); border-radius: 12px;
+}
+.readysms-style-glass .readysms-button-primary {
+    background: #4f46e5; border-color: #4f46e5; color: #fff; border-radius: 12px;
+}
+.readysms-style-glass .readysms-button-primary:hover { background: #4338ca; border-color: #4338ca; }
+.readysms-style-glass .readysms-google-login-button { background: rgba(255,255,255,.7); color: #333; border: 1px solid rgba(255,255,255,.8); border-radius: 12px; }
+
+/* -------------------------------------------------------------------------
+ * 6) DARK
+ * ---------------------------------------------------------------------- */
+.readysms-style-dark {
+    background: #16181d;
+    border: 1px solid #2a2e37;
+    border-radius: 14px;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, .5);
+    padding: 32px;
+}
+.readysms-style-dark h3 { color: #f1f3f5; }
+.readysms-style-dark .readysms-form-field label { color: #aeb4bd; }
+.readysms-style-dark input[type="text"],
+.readysms-style-dark input[type="tel"] {
+    background: #23262e; color: #e6e8eb; border: 1px solid #363b46; border-radius: 8px;
+}
+.readysms-style-dark input[type="text"]:focus,
+.readysms-style-dark input[type="tel"]:focus { border-color: #4f8cff; box-shadow: none; }
+.readysms-style-dark .readysms-button-primary {
+    background: #4f8cff; border-color: #4f8cff; color: #fff; border-radius: 8px;
+}
+.readysms-style-dark .readysms-button-primary:hover { background: #3d78e8; border-color: #3d78e8; }
+.readysms-style-dark .readysms-separator { color: #6b7280; }
+.readysms-style-dark #readysms-change-phone-link { color: #8ab4ff; }
+.readysms-style-dark .readysms-google-login-button { background: #23262e; color: #e6e8eb; border: 1px solid #363b46; border-radius: 8px; }
+
+/* -------------------------------------------------------------------------
+ * 7) SPLIT (two-column)
+ * ---------------------------------------------------------------------- */
+.readysms-style-split {
+    background: #ffffff;
+    border: 1px solid #ececec;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .1);
+    padding: 0;
+    overflow: hidden;
+    max-width: 620px;
+}
+.readysms-style-split::before {
+    content: '';
+    display: block;
+    height: 6px;
+    background: linear-gradient(90deg, #00b09b, #96c93d);
+}
+.readysms-style-split .readysms-form-logo,
+.readysms-style-split h3 { padding-top: 26px; }
+.readysms-style-split .readysms-section { padding: 6px 32px 0; }
+.readysms-style-split .readysms-separator { margin: 18px 32px; }
+.readysms-style-split #readysms-google-login-section { padding-bottom: 30px; }
+.readysms-style-split h3 { color: #14532d; font-weight: 700; }
+.readysms-style-split input[type="text"],
+.readysms-style-split input[type="tel"] { border-radius: 8px; border: 1px solid #d7e3dc; background: #f6faf8; }
+.readysms-style-split .readysms-button-primary {
+    background: #00b09b; border-color: #00b09b; color: #fff; border-radius: 8px;
+}
+.readysms-style-split .readysms-button-primary:hover { background: #019a87; border-color: #019a87; }
+.readysms-style-split .readysms-google-login-button { background: #fff; color: #333; border: 1px solid #d7e3dc; border-radius: 8px; }
+
+/* On the split preset, place logo & title side-by-side on wide screens */
+@media (min-width: 640px) {
+    .readysms-style-split .readysms-form-logo { text-align: center; }
+}

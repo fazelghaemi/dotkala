@@ -1,0 +1,22 @@
+/*
+Theme Name: Dotkala
+Theme URI: https://github.com/fazelghaemi/dotkala
+Author: Dotkala
+Author URI: https://github.com/fazelghaemi
+Description: A fast, conversion-focused WooCommerce theme with a header builder style layout, mega menu, AJAX product filtering, quick view, wishlist, compare, variation swatches and a fully editable design system.
+Version: 1.0.0
+Requires at least: 6.2
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: dotkala
+Tags: e-commerce, two-columns, right-sidebar, custom-menu, custom-logo, featured-images, translation-ready, block-styles, wide-blocks, threaded-comments, blog, shopping-cart, full-width-template, sticky-post, theme-options
+WC requires at least: 7.4
+WC tested up to: 9.4
+*/
+
+/*
+ * The compiled stylesheet lives in assets/css/main.css and is enqueued by
+ * inc/enqueue.php. This file carries the theme header required by WordPress.
+ */

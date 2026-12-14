@@ -1,0 +1,114 @@
+<?php
+/**
+ * Front-end assets and their localized data.
+ *
+ * @package Dotkala
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Data shared with front-end scripts.
+ *
+ * @return array
+ */
+function dotkala_script_data() {
+	$shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
+
+	return array(
+		'rest'       => esc_url_raw( rest_url( 'dotkala/v1/' ) ),
+		'nonce'      => wp_create_nonce( 'wp_rest' ),
+		'home'       => esc_url_raw( home_url( '/' ) ),
+		'shop'       => esc_url_raw( $shop_url ),
+		'cartUrl'    => function_exists( 'wc_get_cart_url' ) ? esc_url_raw( wc_get_cart_url() ) : '',
+		'isLoggedIn' => is_user_logged_in(),
+		'wishlist'   => dotkala_get_wishlist_ids(),
+		'compare'    => dotkala_get_compare_ids(),
+		'settings'   => array(
+			'quickView'    => (bool) dotkala_option( 'quick_view' ),
+			'wishlist'     => (bool) dotkala_option( 'wishlist' ),
+			'compare'      => (bool) dotkala_option( 'compare' ),
+			'stickyAtc'    => (bool) dotkala_option( 'sticky_add_to_cart' ),
+			'shopFilters'  => (bool) dotkala_option( 'shop_filters' ),
+			'darkToggle'   => (bool) dotkala_option( 'dark_mode_toggle' ),
+			'backToTop'    => (bool) dotkala_option( 'back_to_top' ),
+			'isShop'       => function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ),
+			'columns'      => (int) dotkala_option( 'shop_columns' ),
+		),
+		'strings'    => array(
+			'added'        => __( 'Added to cart', 'dotkala' ),
+			'addToCart'    => __( 'Add to cart', 'dotkala' ),
+			'viewCart'     => __( 'View cart', 'dotkala' ),
+			'wishlistAdd'  => __( 'Add to wishlist', 'dotkala' ),
+			'wishlistDone' => __( 'Added to wishlist', 'dotkala' ),
+			'compareAdd'   => __( 'Add to compare', 'dotkala' ),
+			'compareDone'  => __( 'Added to compare', 'dotkala' ),
+			'compareLimit' => __( 'You can compare up to 4 products.', 'dotkala' ),
+			'remove'       => __( 'Remove', 'dotkala' ),
+			'close'        => __( 'Close', 'dotkala' ),
+			'loading'      => __( 'Loading…', 'dotkala' ),
+			'noResults'    => __( 'No matches found.', 'dotkala' ),
+			'search'       => __( 'Search products…', 'dotkala' ),
+			'error'        => __( 'Something went wrong. Please try again.', 'dotkala' ),
+			'filters'      => __( 'Filters', 'dotkala' ),
+			'subscribed'   => __( 'Thanks, you are subscribed.', 'dotkala' ),
+			'emptyWishlist' => __( 'Your wishlist is empty.', 'dotkala' ),
+			'emptyCompare' => __( 'Add products to compare them side by side.', 'dotkala' ),
+			'oneProduct'   => __( '1 product', 'dotkala' ),
+			/* translators: %s: number of products. */
+			'products'     => __( '%s products', 'dotkala' ),
+		),
+	);
+}
+
+/**
+ * Enqueue styles and scripts.
+ */
+function dotkala_enqueue_assets() {
+	$version = DOTKALA_VERSION;
+
+	wp_enqueue_style( 'dotkala', get_stylesheet_uri(), array(), $version );
+	wp_enqueue_style( 'dotkala-main', DOTKALA_URI . '/assets/css/main.css', array( 'dotkala' ), $version );
+	wp_add_inline_style( 'dotkala-main', dotkala_dynamic_css() );
+
+	if ( is_rtl() ) {
+		wp_enqueue_style( 'dotkala-rtl', DOTKALA_URI . '/rtl.css', array( 'dotkala-main' ), $version );
+	}
+
+	wp_enqueue_script( 'dotkala-main', DOTKALA_URI . '/assets/js/main.js', array(), $version, true );
+	wp_localize_script( 'dotkala-main', 'dotkalaData', dotkala_script_data() );
+
+	if ( class_exists( 'WooCommerce' ) ) {
+		wp_enqueue_script( 'dotkala-woo', DOTKALA_URI . '/assets/js/woocommerce.js', array( 'dotkala-main' ), $version, true );
+
+		// Guard the add-to-cart and cart-fragment behaviours on every page that can add items.
+		wp_enqueue_script( 'wc-add-to-cart' );
+		wp_enqueue_script( 'wc-add-to-cart-variation' );
+		wp_enqueue_script( 'wc-cart-fragments' );
+	}
+
+	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+		wp_enqueue_script( 'comment-reply' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'dotkala_enqueue_assets' );
+
+/**
+ * Make sure WooCommerce gallery and cart scripts are available where needed.
+ */
+function dotkala_woocommerce_scripts() {
+	if ( ! class_exists( 'WooCommerce' ) ) {
+		return;
+	}
+
+	if ( is_product() ) {
+		wp_enqueue_script( 'wc-single-product' );
+		wp_enqueue_script( 'zoom' );
+		wp_enqueue_script( 'flexslider' );
+		wp_enqueue_script( 'photoswipe' );
+		wp_enqueue_script( 'photoswipe-ui-default' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'dotkala_woocommerce_scripts', 20 );

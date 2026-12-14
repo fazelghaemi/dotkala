@@ -1,0 +1,181 @@
+# Dotkala
+
+A classic WordPress theme for WooCommerce in the spirit of Woodmart: a conversion-focused
+shop with a configurable header, mega menu, AJAX filtering, quick view, wishlist, compare,
+variation swatches, sticky add-to-cart, a cart drawer and a dark mode toggle.
+
+![Dotkala shop archive](screenshot.png)
+
+- **Version:** 1.0.0
+- **Requires:** WordPress 6.2+, WooCommerce 7.4+, PHP 7.4+
+- **Tested with:** WordPress 7.3-alpha (trunk) + WooCommerce 11.3.2 on PHP 8.6; all templates
+  and REST routes exercised on a live install (see [Testing](#testing)).
+- **License:** GPL-2.0-or-later
+
+## Install
+
+1. Copy this folder into `wp-content/themes/dotkala` (or zip it and upload it under
+   **Appearance → Themes → Add New**).
+2. Activate **Dotkala**.
+3. Install and activate **WooCommerce** and let it create the Shop, Cart, Checkout and My Account pages.
+
+## First-run setup
+
+- **Menus** — Appearance → Menus. The theme registers `Primary menu`, `Top bar menu`,
+  `Footer menu` and `Mobile menu`.
+- **Mega menu** — add the CSS class `mega-menu` to a top-level primary menu item
+  (Screen Options → CSS Classes). Optionally add widgets to the **Mega menu** widget area
+  to show a promo column beside the links.
+- **Wishlist and Compare pages** — create two pages and assign the **Wishlist** and
+  **Compare** page templates. The theme's header icons link to them.
+- **Logo** — Customizer → Site Identity, or leave empty to use the site title.
+- **Colors, header, shop** — Customizer → **Dotkala: Design / Header / Shop / Blog / Footer**.
+- **Color swatches** — edit a product attribute term (Products → Attributes → configure terms);
+  the term screen has a color and an image field (`dk_color` / `dk_image` term meta). Terms
+  with a color render as swatches on the product page and in the filter sidebar.
+
+## Testing
+
+Checked on a live install (WordPress + WooCommerce, SQLite) with sample products, categories,
+a sale and a featured product:
+
+- `php -l` on every PHP file, plus a scan of all theme code against a booted WordPress +
+  WooCommerce runtime for calls to functions that do not exist.
+- Every template: home, shop, product, product category, cart, checkout, my account, wishlist,
+  compare, search (hit and miss), single post, 404 — correct status, no PHP warnings in the log.
+- REST: `/shop` pagination, price range, category, on-sale, featured, search and both sort
+  directions; `/products`; `/products/{id}/quick-view`; `/search`; `/compare`; `/wishlist`
+  (guest `401`, signed-in save); `/newsletter` nonce check and its `429` rate limit.
+- Cart flow: add to cart → `wc-ajax=get_refreshed_fragments` (`dk-cart-count`) → cart page →
+  checkout.
+- Layout rendered at 390 px and 1280 px.
+
+Not covered: JavaScript interactions (quick view modal, cart drawer, live search, the block
+Cart/Checkout pages) were checked at the API and markup level, not clicked through.
+
+## Features
+
+**Header and navigation**
+- Three header layouts (classic, centered, minimal), sticky header, top bar with message,
+  phone, email, store-locator and secondary menu.
+- Mega menu with optional promo widget column; accessible submenu toggles and keyboard support.
+- Off-canvas mobile drawer, search overlay with live results.
+- Dark mode toggle (remembered per visitor), back-to-top button.
+
+**Shop**
+- AJAX filters: price range, categories, tags, attributes (including color swatches),
+  on-sale and in-stock, with sort, grid/list toggle and paginated results that update
+  without a reload.
+- Product cards with sale/new/out-of-stock badges, star ratings, second image on hover,
+  quick view, wishlist and compare buttons.
+- Quick view modal, sticky add-to-cart bar on product pages, countdown for scheduled sales,
+  trust badges under the add-to-cart button, related products.
+
+**Cart and checkout**
+- Slide-out cart drawer with quantity, subtotal and free-shipping progress.
+- AJAX add-to-cart and cart fragment updates (`dk-cart-count`, mini cart inner).
+
+**Shopper lists**
+- Wishlist and compare pages (guests: cookie-backed; signed-in shoppers: saved to user meta
+  and synced through the REST API). Compare renders a side-by-side attribute table for up to
+  four products.
+
+**Content**
+- Blog grid/list layouts, sidebar templates, comments, search, 404 page, footer with newsletter
+  form and four configurable columns, RTL stylesheet, editor styles, translation-ready.
+
+## Design system
+
+All colors, container width and corner radius come from CSS custom properties written by the
+Customizer (`inc/customizer.php`). Defaults live in `dotkala_defaults()` in
+`inc/template-tags.php`:
+
+| Option | Default |
+| --- | --- |
+| Accent / hover | `#14764f` / `#0f5c3d` |
+| Body text | `#22252a` |
+| Container width | 1240 px |
+| Corner radius | 10 px |
+| Products per row / page | 4 / 12 |
+
+## REST API
+
+The theme's JavaScript talks to a small read-mostly API under `dotkala/v1`. The contract is
+`openapi.yaml`; error bodies use the WordPress shape
+`{"code", "message", "data": {"status"}}`.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/wp-json/dotkala/v1/shop` | Filtered, paginated product grid |
+| GET | `/wp-json/dotkala/v1/products?ids=` | Product cards by id |
+| GET | `/wp-json/dotkala/v1/products/{id}/quick-view` | Quick view panel |
+| GET | `/wp-json/dotkala/v1/search?q=` | Live search results |
+| GET | `/wp-json/dotkala/v1/compare?ids=` | Comparison table |
+| GET/POST | `/wp-json/dotkala/v1/wishlist` | Read / save wishlist |
+| POST | `/wp-json/dotkala/v1/newsletter` | Newsletter signup |
+
+Examples (replace `https://example.com` with your site):
+
+```bash
+# Shop: page 2, in category 12, filtered to black, sorted by price
+curl "https://example.com/wp-json/dotkala/v1/shop?page=2&categories=12&attrs%5Bpa_color%5D=black&orderby=price"
+
+# Cards for three products
+curl "https://example.com/wp-json/dotkala/v1/products?ids=31,44,57"
+
+# Quick view for product 31
+curl "https://example.com/wp-json/dotkala/v1/products/31/quick-view"
+
+# Live search
+curl "https://example.com/wp-json/dotkala/v1/search?q=sofa"
+
+# Comparison table
+curl "https://example.com/wp-json/dotkala/v1/compare?ids=31,44"
+
+# Wishlist of the current visitor (send the session cookie for signed-in users)
+curl "https://example.com/wp-json/dotkala/v1/wishlist"
+
+# Save a wishlist (needs a logged-in session and the wp_rest nonce)
+curl -X POST "https://example.com/wp-json/dotkala/v1/wishlist" \
+  -H "Content-Type: application/json" \
+  -H "X-WP-Nonce: $WP_REST_NONCE" \
+  -b "wordpress_logged_in_<hash>=<session>" \
+  -d '{"ids":[31,44,57]}'
+
+# Newsletter signup (nonce is printed on any page as dotkalaData.nonce)
+curl -X POST "https://example.com/wp-json/dotkala/v1/newsletter" \
+  -H "Content-Type: application/json" \
+  -H "X-WP-Nonce: $WP_REST_NONCE" \
+  -d '{"email":"shopper@example.com"}'
+```
+
+Notes:
+
+- **Reads are public.** Writes require `X-WP-Nonce` (the nonce is localized as
+  `dotkalaData.nonce`); the wishlist save additionally requires a signed-in user and returns
+  `401` otherwise.
+- **Rate limit:** the newsletter endpoint accepts 5 attempts per IP per 10 minutes, then
+  returns `429`.
+- **Storage:** subscribers are stored in the `dotkala_subscribers` option; guest wishlists and
+  compare lists live in the cookies `dotkala_wishlist` / `dotkala_compare`.
+- The filter sidebar and quick view require JavaScript; without it, the standard WooCommerce
+  shop archive and pagination still work.
+
+### Versioning
+
+Routes live under `/dotkala/v1`. Changes within v1 are additive only (new optional
+parameters, new response fields); breaking changes ship under a new namespace path.
+
+## Extending
+
+- `dotkala_new_product_days` (filter, default 30) sets how long a product shows the "New" badge.
+- `dotkala_product_badges` (filter) receives the badge array and the product.
+- `dotkala_newsletter_subscribed` (action) fires after a successful signup.
+- Wishlist/compare lists re-render on the `dk:list-changed` DOM event.
+
+## Not included
+
+Dotkala is an original theme, not a Woodmart clone. It does not ship Woodmart's demo importer,
+page-builder element sets or its 60+ prebuilt layouts, a visual header builder UI (header
+variants are Customizer selects), or the marketplace add-ons some shops expect
+(size charts, product video, Instagram feeds). Those are out of scope for 1.0.

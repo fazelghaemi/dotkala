@@ -1,0 +1,39 @@
+/*
+ * Dotkala RTL adjustments. The main stylesheet uses logical properties
+ * (inline-start/end) so most layout mirrors automatically.
+ */
+
+[dir="rtl"] .dk-icon--chevron-right,
+[dir="rtl"] .dk-icon--chevron-left {
+	transform: scaleX(-1);
+}
+
+[dir="rtl"] .dk-icon--arrow-up {
+	transform: rotate(0deg);
+}
+
+[dir="rtl"] .dk-submenu .dk-submenu {
+	inset-inline-start: auto;
+	inset-inline-end: calc(100% + 8px);
+}
+
+[dir="rtl"] .dk-submenu-toggle .dk-icon {
+	transform: scaleX(-1);
+}
+
+[dir="rtl"] .dk-menu--mobile .dk-submenu-toggle .dk-icon {
+	transform: rotate(180deg);
+}
+
+[dir="rtl"] .dk-mobile-nav__footer {
+	text-align: right;
+}
+
+[dir="rtl"] .dk-countdown__label .dk-icon,
+[dir="rtl"] .dk-meta__item .dk-icon {
+	margin-inline-end: 2px;
+}
+
+[dir="rtl"] .dk-post-nav .nav-next {
+	text-align: start;
+}
