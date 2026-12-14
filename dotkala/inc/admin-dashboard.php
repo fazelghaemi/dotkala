@@ -127,15 +127,28 @@ function dotkala_admin_render_module( $route ) {
 			echo '<div class="notice notice-error inline"><p>' . esc_html__( 'You are not allowed to manage these settings.', 'dotkala' ) . '</p></div>';
 			return;
 		}
-		if ( isset( $item[4] ) && is_callable( $item[4] ) ) {
-			$had_page = isset( $_GET['page'] );
-			$previous_page = $had_page ? $_GET['page'] : null;
-			$_GET['page'] = $page;
-			call_user_func( $item[4] );
+		$callback = isset( $item[4] ) && is_callable( $item[4] ) ? $item[4] : null;
+		$page_hook = ! $callback && function_exists( 'get_plugin_page_hook' ) ? get_plugin_page_hook( $page, 'dotkala-settings' ) : false;
+		if ( $callback || $page_hook ) {
+			$had_page             = isset( $_GET['page'] );
+			$previous_page        = $had_page ? $_GET['page'] : null;
+			$had_request_page     = isset( $_REQUEST['page'] );
+			$previous_request_page = $had_request_page ? $_REQUEST['page'] : null;
+			$_GET['page']         = $_REQUEST['page'] = $page;
+			if ( $callback ) {
+				call_user_func( $callback );
+			} else {
+				do_action( $page_hook );
+			}
 			if ( $had_page ) {
 				$_GET['page'] = $previous_page;
 			} else {
 				unset( $_GET['page'] );
+			}
+			if ( $had_request_page ) {
+				$_REQUEST['page'] = $previous_request_page;
+			} else {
+				unset( $_REQUEST['page'] );
 			}
 			return;
 		}
@@ -149,12 +162,19 @@ function dotkala_admin_render_module( $route ) {
 	if ( isset( $callbacks[ $page ] ) && is_callable( $callbacks[ $page ] ) && current_user_can( 'manage_options' ) ) {
 		$had_page = isset( $_GET['page'] );
 		$previous_page = $had_page ? $_GET['page'] : null;
-		$_GET['page'] = $page;
+		$had_request_page = isset( $_REQUEST['page'] );
+		$previous_request_page = $had_request_page ? $_REQUEST['page'] : null;
+		$_GET['page'] = $_REQUEST['page'] = $page;
 		call_user_func( $callbacks[ $page ] );
 		if ( $had_page ) {
 			$_GET['page'] = $previous_page;
 		} else {
 			unset( $_GET['page'] );
+		}
+		if ( $had_request_page ) {
+			$_REQUEST['page'] = $previous_request_page;
+		} else {
+			unset( $_REQUEST['page'] );
 		}
 		return;
 	}

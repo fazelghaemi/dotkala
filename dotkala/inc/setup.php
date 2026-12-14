@@ -62,6 +62,18 @@ function dotkala_setup() {
 }
 add_action( 'after_setup_theme', 'dotkala_setup' );
 
+function dotkala_load_theme_textdomain_for_locale() {
+	if ( ! is_admin() ) {
+		return;
+	}
+	$locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+	$file   = DOTKALA_DIR . '/languages/dotkala-' . $locale . '.mo';
+	if ( is_readable( $file ) ) {
+		load_textdomain( 'dotkala', $file );
+	}
+}
+add_action( 'init', 'dotkala_load_theme_textdomain_for_locale', 0 );
+
 /** Register translated menu labels after WordPress initializes translations. */
 function dotkala_register_menus() {
 	register_nav_menus(
