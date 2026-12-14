@@ -173,11 +173,12 @@ function nias_prereq_box($post)
     <p><label><b><?php echo esc_html__('Before that', 'nias-course-widget'); ?></b><br>
         <select name="nias_prereq_mode"><option value="content" <?php selected($mode, 'content'); ?>><?php echo esc_html__('Buying allowed, lessons locked', 'nias-course-widget'); ?></option><option value="buy" <?php selected($mode, 'buy'); ?>><?php echo esc_html__('Buying not possible either', 'nias-course-widget'); ?></option></select></label></p>
     <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    function initPrereqPicker() {
         var h = document.querySelector('[data-nias-prereq-pick]'), inp = document.querySelector('[name=nias_prereq]');
         if (!h || !window.NiasPicker) return;
         window.NiasPicker.attach(h, { source: 'product', multiple: true, placeholder: 'جستجوی دوره…', value: <?php echo wp_json_encode($items); ?>, params: { exclude: '<?php echo (int) $post->ID; ?>' }, onChange: function (v) { inp.value = v.map(function (x) { return x.id; }).join(','); } });
-    });
+    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initPrereqPicker, { once: true }); } else { initPrereqPicker(); }
     </script>
     <?php
 }
@@ -253,11 +254,12 @@ add_action('add_meta_boxes_' . NIAS_PATH_CPT, function () {
         <input type="hidden" name="nias_path_courses" value="<?php echo esc_attr(implode(',', $ids)); ?>">
         <p><label><input type="checkbox" name="nias_path_seq" value="on" <?php checked(get_post_meta($post->ID, '_nias_path_seq', true), 'on'); ?>> <b><?php echo esc_html__('Sequential', 'nias-course-widget'); ?></b> — <?php echo esc_html__('Each course\'s lessons open after finishing the previous course of this path.', 'nias-course-widget'); ?></label></p>
         <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        function initPathPicker() {
             var h = document.querySelector('[data-nias-path-pick]'), inp = document.querySelector('[name=nias_path_courses]');
             if (!h || !window.NiasPicker) return;
             window.NiasPicker.attach(h, { source: 'product', multiple: true, placeholder: 'جستجوی دوره…', value: <?php echo wp_json_encode($items); ?>, onChange: function (v) { inp.value = v.map(function (x) { return x.id; }).join(','); } });
-        });
+        }
+        if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initPathPicker, { once: true }); } else { initPathPicker(); }
         </script>
         <?php
     }, NIAS_PATH_CPT, 'normal', 'high');

@@ -149,7 +149,7 @@ if (!class_exists('StoryPro_Stories_Pro')) {
                 'auto_publish_admin_story'    => 1,
                 'auto_publish_user_story'     => 0,
                 'submit_shortcode_title'      => 'ارسال استوری جدید',
-                'submit_intro'                => 'استوری خود را برای بررسی تحریریه StoryPro ارسال کنید.',
+                'submit_intro'                => 'استوری خود را برای بررسی تحریریه دات‌کالا ارسال کنید.',
                 'submit_success_message'      => 'استوری شما با موفقیت ثبت شد و پس از بررسی منتشر می‌شود.',
                 'submit_button_text'          => 'ارسال استوری',
                 'submit_requires_image'       => 1,
@@ -555,7 +555,9 @@ if (!class_exists('StoryPro_Stories_Pro')) {
                 return;
             }
 
-            if ($hook !== 'dotkala_page_storypro-stories-pro') {
+            $module = isset($_GET['module']) ? sanitize_key(wp_unslash($_GET['module'])) : '';
+            $is_dotkala_module_page = 'toplevel_page_dotkala-settings' === $hook && in_array($module, array('dotkala-stories-settings', 'storypro-stories-pro'), true);
+            if ($hook !== 'dotkala_page_storypro-stories-pro' && !$is_dotkala_module_page) {
                 return;
             }
 
@@ -2904,7 +2906,7 @@ if (!class_exists('StoryPro_Stories_Pro')) {
 
             $uid = uniqid('storyproStoriesPro_', false);
             $site_logo_url = $this->get_logo_url($options);
-            $site_name = get_bloginfo('name') ? get_bloginfo('name') : 'StoryPro';
+            $site_name = get_bloginfo('name') ? get_bloginfo('name') : 'Dotkala';
             $site_initial = strtoupper(wp_html_excerpt($site_name, 2, ''));
             $avatar_inner = $site_logo_url
                 ? '<img src="' . esc_url($site_logo_url) . '" alt="' . esc_attr($site_name) . '">'

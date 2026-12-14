@@ -30,12 +30,12 @@ msgstr[1] "این جلسه‌ها از دورهٔ «%s» برای شما باز 
 
 #: admin/adminpannel.php
 msgid "Dotkala Courses Settings"
-msgstr "تنظیمات دوره ساز نیاس"
+msgstr "تنظیمات دوره‌های دات‌کالا"
 
 #. Plugin Name of the plugin
 #: nias-course-widget.php
 msgid "Dotkala Courses"
-msgstr "Nias course | دوره ساز نیاس"
+msgstr "دوره‌ساز دات‌کالا"
 
 #: admin/adminpannel.php
 msgid "Course Certificate Settings"
@@ -5648,7 +5648,7 @@ msgstr "نیاس لاگین فعال نیست."
 #: inc/sms.php
 #, php-format
 msgid "Dotkala Courses: %s"
-msgstr "دوره ساز نیاس: %s"
+msgstr "دوره‌های دات‌کالا: %s"
 
 #: inc/sms.php
 msgid "The pattern code for this event has not been entered."
@@ -5748,6 +5748,63 @@ msgstr "این درگاه هم پترن و هم متن آزاد را پشتیب�
 #: inc/sms.php
 msgid "This gateway only supports sending with a pattern."
 msgstr "این درگاه فقط ارسال با پترن را پشتیبانی می‌کند."
+
+#: admin/adminpannel.php
+msgid "Dotkala module"
+msgstr "ماژول دات‌کالا"
+
+#: admin/adminpannel.php
+msgid "Dotkala SMS and Login"
+msgstr "ورود و پیامک دات‌کالا"
+
+#: admin/adminpannel.php
+msgid "Configure SMS login and related storefront features from the Dotkala settings."
+msgstr "ورود پیامکی و قابلیت‌های مرتبط فروشگاه را از تنظیمات دات‌کالا مدیریت کنید."
+
+#: admin/adminpannel.php
+msgid "SMS login and registration"
+msgstr "ورود و ثبت‌نام پیامکی"
+
+#: admin/adminpannel.php
+msgid "Google login integration"
+msgstr "اتصال ورود با گوگل"
+
+#: admin/adminpannel.php
+msgid "SMS delivery settings"
+msgstr "تنظیمات ارسال پیامک"
+
+#: admin/adminpannel.php
+msgid "Open module settings"
+msgstr "رفتن به تنظیمات ماژول"
+
+#: admin/adminpannel.php
+msgid "Dotkala modules"
+msgstr "ماژول‌های دات‌کالا"
+
+#: inc/sms.php
+msgid "The Dotkala SMS module is not configured."
+msgstr "ماژول پیامک دات‌کالا پیکربندی نشده است."
+
+#: inc/sms.php
+msgid "The Dotkala SMS module is unavailable."
+msgstr "ماژول پیامک دات‌کالا در دسترس نیست."
+
+#: inc/sms.php
+msgid "Enter the SMS API key in Dotkala SMS settings before enabling course notifications."
+msgstr "پیش از فعال‌کردن اعلان‌های دوره، کلید API را در تنظیمات پیامک دات‌کالا وارد کنید."
+
+#: inc/sms.php
+msgid "Open Dotkala SMS settings"
+msgstr "بازکردن تنظیمات پیامک دات‌کالا"
+
+#: inc/sms.php
+#, php-format
+msgid "Sending through Dotkala SMS · Gateway: %s"
+msgstr "ارسال از طریق پیامک دات‌کالا · درگاه: %s"
+
+#: inc/sms.php
+msgid "Course messages are sent using the shared Dotkala SMS gateway."
+msgstr "پیام‌های دوره با درگاه پیامکی مشترک دات‌کالا ارسال می‌شوند."
 
 #: inc/sms.php
 msgid ""

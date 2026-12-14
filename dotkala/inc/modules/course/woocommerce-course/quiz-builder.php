@@ -903,7 +903,7 @@ function nias_quiz_builder_script()
 
             return ''+
                 '<div class="nqz-top"><div class="nqz-top-l"><span class="nqz-top-ic">'+ICON.logo+'</span><div>'+
-                    '<div class="nqz-top-title">آزمون‌ساز نیاس</div><div class="nqz-top-sub">ساخت و مدیریت آزمون‌های دوره</div></div></div>'+
+                    '<div class="nqz-top-title">آزمون‌ساز دات‌کالا</div><div class="nqz-top-sub">ساخت و مدیریت آزمون‌های دوره</div></div></div>'+
                     '<div class="nqz-top-actions"><button class="nqz-btn nqz-btn-primary" data-act="new">'+ICON.plus+' آزمون جدید</button></div></div>'+
                 '<div class="nqz-listbar"><input class="nqz-in nqz-listsearch" type="search" data-input="listsearch" value="'+esc(state.search)+'" placeholder="جستجوی نام آزمون یا شماره…"><span class="nqz-listcount">'+fa(state.total)+' آزمون</span></div>'+
                 '<div class="nqz-cats">'+catBtns+'</div>'+
@@ -918,7 +918,7 @@ function nias_quiz_builder_script()
             var sc = BOOT.shortcodeBase.replace('%ID%', ed.id);
             var top = ''+
                 '<div class="nqz-top"><div class="nqz-top-l"><span class="nqz-top-ic">'+ICON.logo+'</span><div>'+
-                    '<div class="nqz-top-title">ویرایش آزمون</div><div class="nqz-top-sub">آزمون‌ساز نیاس</div></div></div>'+
+                    '<div class="nqz-top-title">ویرایش آزمون</div><div class="nqz-top-sub">آزمون‌ساز دات‌کالا</div></div></div>'+
                 '<div class="nqz-top-actions">'+
                     '<input class="nqz-titlein" data-input="title" value="'+esc(ed.title)+'" placeholder="عنوان آزمون">'+
                     '<span class="nqz-sc"><code>'+esc(sc)+'</code><button data-act="copysc" data-v="'+esc(sc)+'">کپی</button></span>'+

@@ -156,6 +156,30 @@ msgstr "طراحی و رنگ‌ها"
 msgid "Dotkala"
 msgstr "دات کالا"
 
+msgid "Dotkala Access Control"
+msgstr "مدیریت دسترسی دات‌کالا"
+
+msgid "Dotkala Courses"
+msgstr "دوره‌های دات‌کالا"
+
+msgid "Dotkala Navigation"
+msgstr "ناوبری دات‌کالا"
+
+msgid "Dotkala Product Manager"
+msgstr "مدیریت محصولات دات‌کالا"
+
+msgid "Dotkala SMS and Login"
+msgstr "پیامک و ورود دات‌کالا"
+
+msgid "Dotkala Security"
+msgstr "امنیت دات‌کالا"
+
+msgid "Dotkala Store"
+msgstr "امکانات فروشگاه دات‌کالا"
+
+msgid "Dotkala Stories"
+msgstr "استوری دات‌کالا"
+
 msgid "Dotkala settings"
 msgstr "تنظیمات دات کالا"
 
@@ -251,6 +275,9 @@ msgstr "فهرست کنید"
 
 msgid "List view"
 msgstr "نمای فهرستی"
+
+msgid "Loading settings…"
+msgstr "در حال بارگذاری تنظیمات…"
 
 msgid "Loading the comparison…"
 msgstr "در حال بارگذاری مقایسه…"
@@ -438,6 +465,9 @@ msgstr "پایان تخفیف تا"
 msgid "Save settings"
 msgstr "ذخیرهٔ تنظیمات"
 
+msgid "Saving settings…"
+msgstr "در حال ذخیرهٔ تنظیمات…"
+
 msgid "Search"
 msgstr "جستجو کنید"
 
@@ -461,6 +491,9 @@ msgstr "پرداخت امن"
 
 msgid "Security and local fonts"
 msgstr "امنیت و فونت‌های محلی دات کالا"
+
+msgid "Settings could not be saved. Please try again."
+msgstr "ذخیرهٔ تنظیمات انجام نشد. دوباره تلاش کنید."
 
 msgid "Settings saved."
 msgstr "تنظیمات ذخیره شد."
@@ -562,6 +595,9 @@ msgstr "ممکن است پیوند خراب باشد یا صفحه جابه‌ج
 msgid "The request could not be verified. Reload the page and try again."
 msgstr "درخواست تأیید نشد. صفحه را تازه‌سازی و دوباره تلاش کنید."
 
+msgid "The settings could not be loaded. Please try again."
+msgstr "بارگذاری تنظیمات انجام نشد. دوباره تلاش کنید."
+
 msgid "Theme settings"
 msgstr "تنظیمات قالب"
 
@@ -612,6 +648,9 @@ msgstr "می‌توانید تا ۴ محصول را مقایسه کنید."
 
 msgid "Your cart"
 msgstr "سبد خرید شما"
+
+msgid "Your download is ready."
+msgstr "فایل برای دریافت آماده است."
 
 msgid "Your email address"
 msgstr "نشانی ایمیل شما"

@@ -1,0 +1,276 @@
+(function () {
+	'use strict';
+
+	var config = window.dotkalaAdmin || {};
+	var root = document.querySelector('.dk-admin');
+	if (!root) {
+		return;
+	}
+
+	var main = root.querySelector('.dk-admin-main');
+	var routeMap = config.routes || {};
+	var loadedAssets = {};
+	var executedInline = {};
+
+	Array.prototype.forEach.call(document.querySelectorAll('script'), function (script) {
+		if (!script.src && script.textContent.trim()) {
+			executedInline[script.id || script.textContent] = true;
+		}
+	});
+
+	function addNotice(message, type) {
+		var notice = document.createElement('div');
+		notice.className = 'notice notice-' + (type || 'error') + ' inline dk-admin-ajax-notice';
+		var text = document.createElement('p');
+		text.textContent = message;
+		notice.appendChild(text);
+		main.insertBefore(notice, main.firstChild);
+	}
+
+	function moduleRouteForPage(page) {
+		if (Object.prototype.hasOwnProperty.call(routeMap, page)) {
+			return page;
+		}
+		var routes = Object.keys(routeMap);
+		for (var i = 0; i < routes.length; i++) {
+			if (routeMap[routes[i]] === page) {
+				return routes[i];
+			}
+		}
+		return '';
+	}
+
+	function centralUrl(href) {
+		var url = new URL(href, window.location.href);
+		if (url.origin !== window.location.origin) {
+			return null;
+		}
+		var page = url.searchParams.get('page');
+		if (page === 'dotkala-settings') {
+			return url;
+		}
+		var route = page && moduleRouteForPage(page);
+		if (!route) {
+			return null;
+		}
+		url.searchParams.set('page', 'dotkala-settings');
+		url.searchParams.set('module', route);
+		return url;
+	}
+
+	function loadStyles(doc) {
+		Array.prototype.forEach.call(doc.querySelectorAll('link[rel="stylesheet"][href]'), function (source) {
+			if (loadedAssets[source.href]) {
+				return;
+			}
+			var existing = Array.prototype.some.call(document.querySelectorAll('link[rel="stylesheet"][href]'), function (link) {
+				return link.href === source.href;
+			});
+			loadedAssets[source.href] = true;
+			if (!existing) {
+				document.head.appendChild(source.cloneNode(true));
+			}
+		});
+	}
+
+	function loadScripts(doc) {
+		var scripts = Array.prototype.slice.call(doc.querySelectorAll('script'));
+		var pageContent = doc.querySelector('.dk-admin-main');
+		return scripts.reduce(function (chain, source) {
+			return chain.then(function () {
+				if (source.src) {
+					var exists = Array.prototype.some.call(document.querySelectorAll('script[src]'), function (script) {
+						return script.src === source.src;
+					});
+					if (exists || loadedAssets[source.src]) {
+						return;
+					}
+					loadedAssets[source.src] = true;
+					return new Promise(function (resolve, reject) {
+						var script = document.createElement('script');
+						script.src = source.src;
+						script.async = false;
+						script.onload = resolve;
+						script.onerror = reject;
+						document.body.appendChild(script);
+					});
+				}
+				var key = source.id || source.textContent;
+				var isPageScript = pageContent && pageContent.contains(source);
+				if (!source.textContent.trim() || (!isPageScript && executedInline[key])) {
+					return;
+				}
+				if (!isPageScript) {
+					executedInline[key] = true;
+				}
+				var inline = document.createElement('script');
+				inline.textContent = source.textContent;
+				document.body.appendChild(inline);
+				inline.remove();
+			});
+		}, Promise.resolve());
+	}
+
+	function setActiveLink(url) {
+		var active = url.searchParams.get('module') || url.searchParams.get('section') || '';
+		Array.prototype.forEach.call(root.querySelectorAll('.dk-admin-link'), function (link) {
+			var linkUrl = new URL(link.href, window.location.href);
+			var key = linkUrl.searchParams.get('module') || linkUrl.searchParams.get('section') || '';
+			link.classList.toggle('is-active', key !== '' && key === active);
+		});
+	}
+
+	function navigate(href, pushState) {
+		var url = new URL(href, window.location.href);
+		main.setAttribute('aria-busy', 'true');
+		return fetch(url.href, {
+			credentials: 'same-origin',
+			headers: { 'X-Requested-With': 'XMLHttpRequest' }
+		}).then(function (response) {
+			if (!response.ok || response.url.indexOf('wp-login.php') !== -1) {
+				throw new Error(config.loadingError || 'Unable to load settings.');
+			}
+			return response.text();
+		}).then(function (html) {
+			var doc = new DOMParser().parseFromString(html, 'text/html');
+			var nextRoot = doc.querySelector('.dk-admin');
+			var nextMain = nextRoot && nextRoot.querySelector('.dk-admin-main');
+			if (!nextMain) {
+				throw new Error(config.loadingError || 'Unable to load settings.');
+			}
+			loadStyles(doc);
+			main.innerHTML = nextMain.innerHTML;
+			if (pushState) {
+				window.history.pushState({}, '', url.href);
+			}
+			setActiveLink(url);
+			return loadScripts(doc);
+		}).catch(function () {
+			addNotice(config.loadingError || 'Unable to load settings.');
+			return false;
+		}).then(function () {
+			main.removeAttribute('aria-busy');
+		});
+	}
+
+	function showBusy(message) {
+		var notice = document.createElement('div');
+		notice.className = 'notice notice-info inline dk-admin-ajax-notice';
+		notice.setAttribute('role', 'status');
+		var text = document.createElement('p');
+		text.textContent = message;
+		notice.appendChild(text);
+		main.insertBefore(notice, main.firstChild);
+	}
+
+	document.addEventListener('click', function (event) {
+		var link = event.target.closest('a[href]');
+		if (!link || !root.contains(link) || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target) {
+			return;
+		}
+		var url = centralUrl(link.href);
+		if (!url) {
+			return;
+		}
+		event.preventDefault();
+		navigate(url.href, true);
+	});
+
+	document.addEventListener('submit', function (event) {
+		var form = event.target;
+		var method = form.method.toLowerCase();
+		if (!main.contains(form) || (method !== 'post' && method !== 'get') || form.target || form.hasAttribute('data-no-ajax')) {
+			return;
+		}
+		var actionUrl = new URL(form.action || window.location.href, window.location.href);
+		if (actionUrl.origin !== window.location.origin) {
+			return;
+		}
+		if (method === 'get') {
+			var query = new FormData(form);
+			var queryNames = {};
+			query.forEach(function (value, name) {
+				queryNames[name] = true;
+			});
+			Object.keys(queryNames).forEach(function (name) {
+				actionUrl.searchParams.delete(name);
+			});
+			query.forEach(function (value, name) {
+				if (typeof value === 'string') {
+					actionUrl.searchParams.append(name, value);
+				}
+			});
+			var getUrl = centralUrl(actionUrl.href);
+			if (!getUrl) {
+				return;
+			}
+			event.preventDefault();
+			navigate(getUrl.href, true);
+			return;
+		}
+		event.preventDefault();
+		main.querySelectorAll('.dk-admin-ajax-notice').forEach(function (notice) { notice.remove(); });
+		showBusy(config.saving || 'Saving settings…');
+		main.setAttribute('aria-busy', 'true');
+		var submitter = event.submitter;
+		var data = new FormData(form);
+		if (submitter && submitter.name) {
+			data.append(submitter.name, submitter.value);
+		}
+		fetch(actionUrl.href, {
+			method: 'POST',
+			body: data,
+			credentials: 'same-origin',
+			headers: { 'X-Requested-With': 'XMLHttpRequest' }
+		}).then(function (response) {
+			if (!response.ok || response.url.indexOf('wp-login.php') !== -1) {
+				throw new Error(config.saveError || 'Unable to save settings.');
+			}
+			var disposition = response.headers.get('Content-Disposition') || '';
+			if (disposition.toLowerCase().indexOf('attachment') !== -1) {
+				return response.blob().then(function (blob) {
+					var match = disposition.match(/filename\*?=(?:UTF-8''|")?([^";]+)/i);
+					var filename = match ? decodeURIComponent(match[1].replace(/["']/g, '')) : 'dotkala-export';
+					var downloadUrl = URL.createObjectURL(blob);
+					var download = document.createElement('a');
+					download.href = downloadUrl;
+					download.download = filename;
+					document.body.appendChild(download);
+					download.click();
+					download.remove();
+					URL.revokeObjectURL(downloadUrl);
+					return { download: true };
+				});
+			}
+			return response.text().then(function (body) {
+				return { body: body };
+			});
+		}).then(function (result) {
+			if (result.body && (result.body.trim() === '-1' || result.body.trim() === '0')) {
+				throw new Error(config.saveError || 'Unable to save settings.');
+			}
+			if (result.download) {
+				main.querySelectorAll('.dk-admin-ajax-notice').forEach(function (notice) { notice.remove(); });
+				addNotice(config.downloadReady || 'Your download is ready.', 'success');
+				return true;
+			}
+			return navigate(window.location.href, false);
+		}).then(function (loaded) {
+			if (!loaded) {
+				throw new Error(config.saveError || 'Unable to save settings.');
+			}
+			addNotice(config.saved || 'Settings saved.', 'success');
+		}).catch(function () {
+			main.querySelectorAll('.dk-admin-ajax-notice').forEach(function (notice) { notice.remove(); });
+			addNotice(config.saveError || 'Unable to save settings.');
+		}).then(function () {
+			main.removeAttribute('aria-busy');
+		});
+	});
+
+	window.addEventListener('popstate', function () {
+		navigate(window.location.href, false);
+	});
+
+	setActiveLink(new URL(window.location.href));
+}());

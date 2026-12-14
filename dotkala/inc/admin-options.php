@@ -81,10 +81,14 @@ function dotkala_admin_save_options() {
 		}
 		set_theme_mod( 'dotkala_' . $key, $value );
 	}
+	if ( wp_doing_ajax() ) {
+		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'dotkala' ) ) );
+	}
 	wp_safe_redirect( admin_url( 'admin.php?page=dotkala-settings&section=' . rawurlencode( $section ) . '&updated=1' ) );
 	exit;
 }
 add_action( 'admin_post_dotkala_save_options', 'dotkala_admin_save_options' );
+add_action( 'wp_ajax_dotkala_save_options', 'dotkala_admin_save_options' );
 
 function dotkala_admin_options_form( $section ) {
 	$groups = dotkala_admin_field_groups();
@@ -93,7 +97,7 @@ function dotkala_admin_options_form( $section ) {
 	}
 	$fields = $groups[ $section ]['fields'];
 	?>
-	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="dk-admin-options">
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" class="dk-admin-options">
 		<?php wp_nonce_field( 'dotkala_save_options' ); ?>
 		<input type="hidden" name="action" value="dotkala_save_options">
 		<input type="hidden" name="section" value="<?php echo esc_attr( $section ); ?>">

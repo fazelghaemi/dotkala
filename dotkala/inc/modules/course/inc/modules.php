@@ -227,7 +227,7 @@ function nias_modules_page()
                     nias_set_toggle_row(
                         'nias_dev_enabled',
                         __('Enable device limit', 'nias-course-widget'),
-                        __('Prevents several people from using one account. Each browser counts as one device and the account stays active only on a set number of devices. Works with all login methods (Nias Login SMS and Google login, WooCommerce and the WordPress form). Admins and shop managers are never restricted.', 'nias-course-widget'),
+                        __('Prevents several people from using one account. Each browser counts as one device and the account stays active only on a set number of devices. Works with all login methods (Dotkala SMS and Google login, WooCommerce and the WordPress form). Admins and shop managers are never restricted.', 'nias-course-widget'),
                         'off',
                         __('New', 'nias-course-widget')
                     );

@@ -156,7 +156,9 @@ final class SeeNav_Plugin {
     }
 
     public static function admin_assets($hook) {
-        if ($hook !== 'dotkala_page_seenav') { return; }
+        $module = isset($_GET['module']) ? sanitize_key(wp_unslash($_GET['module'])) : '';
+        $is_dotkala_module_page = 'toplevel_page_dotkala-settings' === $hook && in_array($module, array('dotkala-navigation-settings', 'seenav'), true);
+        if ($hook !== 'dotkala_page_seenav' && !$is_dotkala_module_page) { return; }
         wp_enqueue_media();
         wp_enqueue_style('seenav-admin', dotkala_module_asset_url('assets/admin.css', __FILE__), array(), self::VERSION);
         wp_enqueue_style('seenav-front', dotkala_module_asset_url('assets/front.css', __FILE__), array(), self::VERSION);
@@ -354,7 +356,7 @@ final class SeeNav_Plugin {
         echo '<div class="sn-layout"><aside class="sn-side"><div class="sn-side-title">نویگیشن‌ها <span>' . count($menus) . '</span></div>';
         foreach ($menus as $entry) { echo '<a class="sn-menu-link ' . ($entry['id'] === $id ? 'is-current' : '') . '" href="' . esc_url(add_query_arg(array('page'=>'seenav','edit'=>$entry['id']), admin_url('admin.php'))) . '"><span class="sn-menu-dot"></span><span>' . esc_html($entry['name']) . '<small>' . esc_html($entry['id']) . '</small></span></a>'; }
         if (!$menus) { echo '<p class="sn-empty">اولین نویگیشن خود را بسازید.</p>'; }
-        echo '<div class="sn-side-footer"><a href="https://readystudio.ir/" target="_blank" rel="noopener noreferrer"><img src="' . esc_url(dotkala_module_asset_url('assets/readystudio-logo.svg', __FILE__)) . '" alt="Dotkala"/></a><p>طراحی و توسعه توسط <a href="https://readystudio.ir/" target="_blank" rel="noopener noreferrer">ردی استودیو</a></p></div></aside>';
+        echo '<div class="sn-side-footer"><a href="https://readystudio.ir/" target="_blank" rel="noopener noreferrer"><img src="' . esc_url(dotkala_module_asset_url('assets/readystudio-logo.svg', __FILE__)) . '" alt="دات‌کالا"/></a><p>توسعه‌دهندهٔ دات‌کالا: <a href="https://readystudio.ir/" target="_blank" rel="noopener noreferrer">ردی استودیو</a></p></div></aside>';
         echo '<main class="sn-main"><div class="sn-heading"><div><span class="sn-eyebrow">NAVIGATION BUILDER</span><h2>' . esc_html($editing ? $menu['name'] : 'نویگیشن جدید') . '</h2><p>آیتم‌ها، ظاهر و قوانین نمایش را از یک‌جا مدیریت کنید.</p></div><div class="sn-heading-actions"><span class="sn-status">' . ($menu['enabled'] === '1' ? '● فعال' : '○ غیرفعال') . '</span>';
         if ($editing) {
             echo '<form class="sn-delete-form" method="post" action="' . esc_url(admin_url('admin-post.php')) . '" onsubmit="return confirm(\'این نویگیشن حذف شود؟\')"><input type="hidden" name="action" value="seenav_delete"><input type="hidden" name="id" value="' . esc_attr($id) . '">';

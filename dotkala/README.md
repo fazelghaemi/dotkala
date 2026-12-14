@@ -181,11 +181,13 @@ parameters, new response fields); breaking changes ship under a new namespace pa
 
 ## Bundled modules
 
-Dotkala 1.2 embeds eight features under `inc/modules`: Courses, Product Manager,
-Access Control, SMS and Login, Store, Security and Fonts, Navigation, and Stories. All feature
-settings are registered under the single **Dotkala** admin menu. On the first admin visit,
-matching standalone copies are deactivated while their saved options and database data remain.
-Internal legacy identifiers are retained where needed to read existing settings and content.
+Dotkala bundles eight first-party features under `inc/modules`: Courses, Product Manager,
+Access Control, SMS and Login, Store, Security and Fonts, Navigation, and Stories. Their code,
+admin screens, and frontend integrations ship with the theme; they are not loaded from a separate
+plugin installation. Feature screens are rendered inside the **Dotkala** settings interface, with
+AJAX navigation and form submission. On the first admin visit, matching standalone copies are
+deactivated while their saved options and database data remain. Internal identifiers are retained
+where needed for compatibility with existing settings, routes, and content.
 
 The theme loads bundled features during `init` and runs the required data setup once
 per theme version. WooCommerce is required for the store and product manager features; Elementor
@@ -194,5 +196,5 @@ module does.
 
 The core theme has an English source catalog and a complete Persian `fa_IR` catalog in
 `languages/`. Run `python scripts/build-translations.py` from the repository root to regenerate
-the catalogs (requires `polib`). Existing modules retain their original text domains and
-settings storage for compatibility.
+the catalogs (requires `polib`). ReadyStudio is the developer; Dotkala is the product brand.
+Existing technical identifiers and storage keys remain stable to preserve compatibility.

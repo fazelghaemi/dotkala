@@ -304,16 +304,17 @@ function nias_transfer_page()
         <div><a class="nias-btn-primary" data-nias-exp-go href="#" style="text-decoration:none;display:inline-flex"><?php echo esc_html__('Download export file', 'nias-course-widget'); ?></a></div>
     </div>
     <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    (function initExportPicker() {
         var h = document.querySelector('[data-nias-exp-pick]'), go = document.querySelector('[data-nias-exp-go]'), id = 0;
         var urls = <?php echo wp_json_encode(array('base' => admin_url('admin-post.php?action=nias_course_export&post='), 'nonce' => '')); ?>;
+        if (!h || !go) return;
         if (window.NiasPicker) window.NiasPicker.attach(h, { source: 'product', emptyLabel: 'یک دوره انتخاب کنید…', placeholder: 'جستجوی دوره…', clearable: false, value: [], onChange: function (v) { id = v[0] ? v[0].id : 0; } });
         go.addEventListener('click', function (e) {
             e.preventDefault(); if (!id) { alert('ابتدا یک دوره انتخاب کنید.'); return; }
             var b = new URLSearchParams(); b.append('action', 'nias_course_export_link'); b.append('post', id); b.append('_wpnonce', '<?php echo esc_js(wp_create_nonce('nias_course_export_link')); ?>');
             fetch(ajaxurl, { method: 'POST', credentials: 'same-origin', body: b }).then(function (r) { return r.json(); }).then(function (r) { if (r && r.success) location.href = r.data.url; else alert('دسترسی ندارید.'); });
         });
-    });
+    })();
     </script>
     <?php
     nias_set_card_close();

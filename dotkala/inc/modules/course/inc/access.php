@@ -415,11 +415,12 @@ function nias_access_metabox($post)
     <p><label><b><?php echo esc_html__('Length of each renewal (days)', 'nias-course-widget'); ?></b></label><br>
         <input type="number" min="0" name="nias_renew_days" value="<?php echo esc_attr($rd); ?>" style="width:80px"> <small><?php echo esc_html__('Empty = same as the course period', 'nias-course-widget'); ?></small></p>
     <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    function initRenewPicker() {
         var h = document.querySelector('[data-nias-renew-pick]'), inp = document.querySelector('[name=nias_renew_product]');
         if (!h || !window.NiasPicker) return;
         window.NiasPicker.attach(h, { source: 'product', emptyLabel: 'خرید دوبارهٔ همین دوره', placeholder: 'جستجوی محصول…', value: <?php echo wp_json_encode($item ? array($item) : array()); ?>, onChange: function (v) { inp.value = v[0] ? v[0].id : ''; } });
-    });
+    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initRenewPicker, { once: true }); } else { initRenewPicker(); }
     </script>
     <?php
 }

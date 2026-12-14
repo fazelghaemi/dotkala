@@ -91,7 +91,9 @@ class BebanStore_Settings {
      * Enqueue admin scripts and styles
      */
     public function admin_scripts($hook) {
-        if ($hook !== 'dotkala_page_readystore-settings') {
+        $module = isset($_GET['module']) ? sanitize_key(wp_unslash($_GET['module'])) : '';
+        $is_dotkala_module_page = 'toplevel_page_dotkala-settings' === $hook && in_array($module, array('dotkala-store-settings', 'readystore-settings'), true);
+        if ($hook !== 'dotkala_page_readystore-settings' && ! $is_dotkala_module_page) {
             return;
         }
         // Enqueue admin styles

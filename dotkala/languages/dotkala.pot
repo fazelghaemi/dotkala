@@ -154,6 +154,30 @@ msgstr ""
 msgid "Dotkala"
 msgstr ""
 
+msgid "Dotkala Access Control"
+msgstr ""
+
+msgid "Dotkala Courses"
+msgstr ""
+
+msgid "Dotkala Navigation"
+msgstr ""
+
+msgid "Dotkala Product Manager"
+msgstr ""
+
+msgid "Dotkala SMS and Login"
+msgstr ""
+
+msgid "Dotkala Security"
+msgstr ""
+
+msgid "Dotkala Store"
+msgstr ""
+
+msgid "Dotkala Stories"
+msgstr ""
+
 msgid "Dotkala settings"
 msgstr ""
 
@@ -248,6 +272,9 @@ msgid "List"
 msgstr ""
 
 msgid "List view"
+msgstr ""
+
+msgid "Loading settings…"
 msgstr ""
 
 msgid "Loading the comparison…"
@@ -436,6 +463,9 @@ msgstr ""
 msgid "Save settings"
 msgstr ""
 
+msgid "Saving settings…"
+msgstr ""
+
 msgid "Search"
 msgstr ""
 
@@ -458,6 +488,9 @@ msgid "Secure checkout"
 msgstr ""
 
 msgid "Security and local fonts"
+msgstr ""
+
+msgid "Settings could not be saved. Please try again."
 msgstr ""
 
 msgid "Settings saved."
@@ -560,6 +593,9 @@ msgstr ""
 msgid "The request could not be verified. Reload the page and try again."
 msgstr ""
 
+msgid "The settings could not be loaded. Please try again."
+msgstr ""
+
 msgid "Theme settings"
 msgstr ""
 
@@ -609,6 +645,9 @@ msgid "You can compare up to 4 products."
 msgstr ""
 
 msgid "Your cart"
+msgstr ""
+
+msgid "Your download is ready."
 msgstr ""
 
 msgid "Your email address"

@@ -17,14 +17,14 @@ function dotkala_module_asset_url( $path, $file ) {
 
 function dotkala_modules() {
 	return array(
-		'course' => array( 'file' => 'nias-course-widget.php', 'name' => 'Courses', 'url' => 'admin.php?page=nias-course-settings' ),
-		'rado' => array( 'file' => 'rado.php', 'name' => 'Bulk product manager', 'url' => 'admin.php?page=owpm-products' ),
-		'readylock' => array( 'file' => 'barbari.php', 'name' => 'Access control', 'url' => 'admin.php?page=readylock' ),
-		'readysms' => array( 'file' => 'readysms.php', 'name' => 'SMS and login', 'url' => 'admin.php?page=readysms-settings' ),
-		'readystore' => array( 'file' => 'readystore.php', 'name' => 'Store features', 'url' => 'admin.php?page=readystore-settings' ),
-		'readystudio-bad-domain-blocker' => array( 'file' => 'readystudio-bad-domain-blocker.php', 'name' => 'Security and local fonts', 'url' => 'admin.php?page=rsdb-domain-blocker' ),
-		'seenav' => array( 'file' => 'seenav.php', 'name' => 'Navigation studio', 'url' => 'admin.php?page=seenav' ),
-		'story-pro' => array( 'file' => 'storypro-stories-pro.php', 'name' => 'Stories', 'url' => 'admin.php?page=storypro-stories-pro' ),
+		'course' => array( 'file' => 'nias-course-widget.php', 'name' => 'Dotkala Courses', 'route' => 'nias-course-player', 'page' => 'nias-course-player' ),
+		'rado' => array( 'file' => 'rado.php', 'name' => 'Dotkala Product Manager', 'route' => 'dotkala-product-manager', 'page' => 'owpm-products' ),
+		'readylock' => array( 'file' => 'barbari.php', 'name' => 'Dotkala Access Control', 'route' => 'dotkala-access-control', 'page' => 'readylock' ),
+		'readysms' => array( 'file' => 'readysms.php', 'name' => 'Dotkala SMS and Login', 'route' => 'readysms-sms-settings', 'page' => 'readysms-sms-settings' ),
+		'readystore' => array( 'file' => 'readystore.php', 'name' => 'Dotkala Store', 'route' => 'dotkala-store-settings', 'page' => 'readystore-settings' ),
+		'readystudio-bad-domain-blocker' => array( 'file' => 'readystudio-bad-domain-blocker.php', 'name' => 'Dotkala Security', 'route' => 'dotkala-security-settings', 'page' => 'rsdb-domain-blocker' ),
+		'seenav' => array( 'file' => 'seenav.php', 'name' => 'Dotkala Navigation', 'route' => 'dotkala-navigation-settings', 'page' => 'seenav' ),
+		'story-pro' => array( 'file' => 'storypro-stories-pro.php', 'name' => 'Dotkala Stories', 'route' => 'dotkala-stories-settings', 'page' => 'storypro-stories-pro' ),
 	);
 }
 
@@ -81,9 +81,20 @@ add_action( 'switch_theme', 'dotkala_deactivate_module_jobs' );
 /** Load bundled translations from their real filesystem location. */
 function dotkala_load_module_textdomains() {
 	$locale = determine_locale();
-	$course = DOTKALA_DIR . '/inc/modules/course/languages/nias-course-widget-' . $locale . '.mo';
-	if ( is_readable( $course ) ) {
-		load_textdomain( 'nias-course-widget', $course );
+	$domains = array(
+		'course' => 'nias-course-widget',
+		'readysms' => 'readysms',
+		'readystore' => 'readystore',
+		'rado' => 'rado',
+		'readylock' => 'readylock',
+		'seenav' => 'seenav',
+		'story-pro' => 'story-pro',
+	);
+	foreach ( $domains as $module => $domain ) {
+		$translation = DOTKALA_DIR . '/inc/modules/' . $module . '/languages/' . $domain . '-' . $locale . '.mo';
+		if ( is_readable( $translation ) ) {
+			load_textdomain( $domain, $translation );
+		}
 	}
 }
 add_action( 'init', 'dotkala_load_module_textdomains', 1 );

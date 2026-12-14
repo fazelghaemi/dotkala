@@ -556,7 +556,7 @@ function nias_set_picker_field($name, $label, $source, $wrap_attr = '', $hint = 
     static $boot = false;
     if (!$boot) {
         $boot = true;
-        echo "<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[data-nias-picker]').forEach(function(el){try{window.NiasPicker.attach(el,JSON.parse(el.getAttribute('data-nias-picker')));}catch(e){}});});</script>";
+        echo "<script>(function(){function init(){document.querySelectorAll('[data-nias-picker]').forEach(function(el){try{window.NiasPicker.attach(el,JSON.parse(el.getAttribute('data-nias-picker')));}catch(e){}});}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init,{once:true});}else{init();}})();</script>";
     }
 }
 
@@ -572,38 +572,37 @@ function nias_set_save_button($name)
  * badge, title, desc, cta (button text), url, accent (hex color) and icon (SVG).
  */
 /**
- * The Nias Login promo, shared by the settings sidebar and the dashboard widget.
+ * The Dotkala SMS module card, shared by the settings sidebar and dashboard widget.
  * "desc" may contain <b> for the highlighted features.
  */
 function nias_login_promo()
 {
     return array(
-        'badge'    => __('Special offer', 'nias-course-widget'),
-        'title'    => __('Nias Login; beyond sign-in and sign-up', 'nias-course-widget'),
-        'coupon'   => 'DM4FJ9YDNIASCOURSE',
-        'coupon_label' => __('Special purchase discount code:', 'nias-course-widget'),
-        'desc'     => __('<b>Sign up and log in with mobile, email and Google account</b>, <b>WooCommerce order SMS</b>, <b>SpotPlayer license delivery</b> and dozens of other handy features for a better user experience and <b>more sales</b>; lightweight, WooCommerce-compatible and optimized for site speed.', 'nias-course-widget'),
+        'badge'    => __('Dotkala module', 'nias-course-widget'),
+        'title'    => __('Dotkala SMS and Login', 'nias-course-widget'),
+        'coupon'   => '',
+        'coupon_label' => '',
+        'desc'     => __('Configure SMS login and related storefront features from the Dotkala settings.', 'nias-course-widget'),
         'features' => array(
-            __('Sign up and log in with mobile, email and Google account', 'nias-course-widget'),
-            __('SMS for WooCommerce order status', 'nias-course-widget'),
-            __('SpotPlayer license delivery support', 'nias-course-widget'),
-            __('Dozens of handy features for a better user experience and more sales', 'nias-course-widget'),
+            __('SMS login and registration', 'nias-course-widget'),
+            __('Google login integration', 'nias-course-widget'),
+            __('SMS delivery settings', 'nias-course-widget'),
         ),
-        'cta'      => __('View plugin', 'nias-course-widget'),
-        'url'      => 'https://nias.ir/product/nias-login-signup/',
-        'accent'   => '#16a34a',
+        'cta'      => __('Open module settings', 'nias-course-widget'),
+        'url'      => admin_url('admin.php?page=dotkala-settings&module=readysms-sms-settings'),
+        'accent'   => '#13c579',
         'icon'     => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>',
     );
 }
 
-/* WordPress dashboard (پیشخوان) widget for Nias Login — admins only, placed first. */
+/* WordPress dashboard widget for Dotkala SMS settings — admins only. */
 add_action('wp_dashboard_setup', 'nias_login_dashboard_widget');
 function nias_login_dashboard_widget()
 {
     if (!current_user_can('manage_options') || !apply_filters('nias_login_dashboard_widget', true)) {
         return;
     }
-    wp_add_dashboard_widget('nias_login_promo', __('Nias suggests: the Nias Login plugin', 'nias-course-widget'), 'nias_login_dashboard_widget_render');
+    wp_add_dashboard_widget('nias_login_promo', __('Dotkala SMS and Login', 'nias-course-widget'), 'nias_login_dashboard_widget_render');
 }
 // Move it to the top of the main column after other plugins added theirs
 // (a user who drags boxes around keeps their own order; it can be hidden from «تنظیمات صفحه»).
@@ -647,7 +646,7 @@ function nias_login_dashboard_widget_render()
             <?php endforeach; ?>
         </ul>
         <?php nias_promo_coupon($p); ?>
-        <a class="nlp-cta" href="<?php echo esc_url($p['url']); ?>" target="_blank" rel="noopener"><?php echo esc_html($p['cta']); ?>
+        <a class="nlp-cta" href="<?php echo esc_url($p['url']); ?>"><?php echo esc_html($p['cta']); ?>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a>
     </div>
     <?php
@@ -720,11 +719,11 @@ function nias_settings_ads_sidebar()
     <aside class="nias-set-aside">
         <div class="nias-ads-title">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 11l18-8-8 18-2-7-8-3Z" stroke="#3858e9" stroke-width="1.7" stroke-linejoin="round"/></svg>
-            <span><?php echo esc_html__('Nias suggestions', 'nias-course-widget'); ?></span>
+            <span><?php echo esc_html__('Dotkala modules', 'nias-course-widget'); ?></span>
         </div>
         <?php foreach ($ads as $ad) :
             $accent = isset($ad['accent']) ? $ad['accent'] : '#3858e9'; ?>
-            <a class="nias-ad" href="<?php echo esc_url(isset($ad['url']) ? $ad['url'] : '#'); ?>" target="_blank" rel="noopener" style="--ad-accent:<?php echo esc_attr($accent); ?>">
+            <a class="nias-ad" href="<?php echo esc_url(isset($ad['url']) ? $ad['url'] : '#'); ?>" style="--ad-accent:<?php echo esc_attr($accent); ?>">
                 <?php if (!empty($ad['badge'])) : ?><span class="nias-ad-badge"><?php echo esc_html($ad['badge']); ?></span><?php endif; ?>
                 <?php if (!empty($ad['icon'])) : ?><span class="nias-ad-ic"><?php echo $ad['icon']; ?></span><?php endif; ?>
                 <span class="nias-ad-title"><?php echo esc_html(isset($ad['title']) ? $ad['title'] : ''); ?></span>
@@ -950,47 +949,10 @@ function nias_course_render_main_settings()
                 <?php nias_set_save_button('nias_save_main_settings'); ?>
             </form>
 
-            <!-- Help / tutorials -->
-            <?php nias_set_card_open('<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m10 8 6 4-6 4V8Z" fill="#3858e9"/><rect x="2" y="4" width="20" height="16" rx="3" stroke="#3858e9" stroke-width="1.8"/></svg>', __('How to use the plugin', 'nias-course-widget')); ?>
-                <div class="nias-card-pad">
-                    <div class="nias-vid-note" style="display:flex;flex-wrap:wrap;align-items:center;justify-content: space-between;gap:14px;padding:16px 18px;background:#f1f4f9;border:1px solid #e2e6ee;border-radius:12px">
-                        <span style="font-size:15px;font-weight:700;color:#33415c;line-height:2;text-align:center"><?php echo esc_html__('Follow the course builder tutorials on Nias Aparat and Nias YouTube', 'nias-course-widget'); ?></span>
-                        <div style="display:flex;gap:10px;flex-wrap:wrap">
-                            <a href="https://www.aparat.com/playlist/26525943/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:10px;background:#ed145b;color:#fff;font-size:14px;font-weight:700;text-decoration:none">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4.2a5.8 5.8 0 1 1 0 11.6 5.8 5.8 0 0 1 0-11.6zm0 2.3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>
-                                <?php echo esc_html__('Nias Aparat', 'nias-course-widget'); ?>
-                            </a>
-                            <a href="https://www.youtube.com/watch?v=WyBlPnjvVv4&list=PLl88gtSh81bU57NKRpZqoAZaFJCok7-mx" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:10px;background:#ff0000;color:#fff;font-size:14px;font-weight:700;text-decoration:none">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-                                <?php echo esc_html__('Nias YouTube', 'nias-course-widget'); ?>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="nias-tg">
-                        <div class="nias-tg-text"><?php echo esc_html__('If you have a problem or question, contact us on Telegram.', 'nias-course-widget'); ?></div>
-                        <a href="https://t.me/niasir" target="_blank" rel="noopener" class="nias-tg-btn">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#3858e9"><path d="M23.9 4.3 20.5 20c-.25 1.1-.92 1.38-1.86.86l-5.14-3.79-2.48 2.39c-.27.27-.5.5-1.03.5l.37-5.23 9.5-8.59c.42-.37-.09-.57-.65-.21L6.97 12.8l-5.06-1.58c-1.1-.34-1.12-1.1.23-1.63L21.92 1.97c.92-.34 1.72.21 1.42 1.63Z"/></svg>
-                            T.me/niasir
-                        </a>
-                    </div>
-
-                    <div class="nias-banners">
-                        <a href="https://nias.ir" target="_blank" rel="noopener" class="nias-banner nias-banner-blue">
-                            <div>
-                                <div class="nias-banner-t"><?php echo esc_html__('Nias web design tutorials', 'nias-course-widget'); ?></div>
-                                <div class="nias-banner-s">nias.ir</div>
-                            </div>
-                            <span class="nias-banner-cta"><?php echo esc_html__('Log in', 'nias-course-widget'); ?></span>
-                        </a>
-                        <a href="https://proelement.ir" target="_blank" rel="noopener" class="nias-banner nias-banner-red">
-                            <div>
-                                <div class="nias-banner-t" style="color:#401f24"><?php echo esc_html__('ProElement — download theme', 'nias-course-widget'); ?></div>
-                                <div class="nias-banner-s" style="color:#9a7b7e">proelement.ir</div>
-                            </div>
-                            <span class="nias-banner-cta nias-banner-cta-red"><?php echo esc_html__('Log in', 'nias-course-widget'); ?></span>
-                        </a>
-                    </div>
+            <?php nias_set_card_open('<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m10 8 6 4-6 4V8Z" fill="#13c579"/><rect x="2" y="4" width="20" height="16" rx="3" stroke="#13c579" stroke-width="1.8"/></svg>', __('Documentation and support', 'nias-course-widget')); ?>
+                <div class="nias-card-pad" dir="rtl">
+                    <p>برای مستندات و پشتیبانی فنی دات‌کالا، به وب‌سایت توسعه‌دهندهٔ قالب مراجعه کنید.</p>
+                    <a href="https://readystudio.ir/" target="_blank" rel="noopener noreferrer">ردی استودیو — توسعه‌دهندهٔ دات‌کالا</a>
                 </div>
             <?php nias_set_card_close(); ?>
 
@@ -1262,7 +1224,10 @@ function nias_course_render_certificate_settings()
 add_action('admin_enqueue_scripts', 'nias_course_settings_assets');
 function nias_course_settings_assets($hook)
 {
+    $module = isset($_GET['module']) ? sanitize_key(wp_unslash($_GET['module'])) : '';
+    $is_dotkala_module_page = 'toplevel_page_dotkala-settings' === $hook && (0 === strpos($module, 'nias-course-') || 'nias-spotplayer-license' === $module);
     if (
+        !$is_dotkala_module_page &&
         strpos($hook, 'nias-course-settings') === false &&
         strpos($hook, 'nias-course-certificate') === false &&
         strpos($hook, 'nias-course-cert-designer') === false &&

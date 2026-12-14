@@ -4,14 +4,10 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Course SMS notifications for students and instructors — through Nias Login.
+ * Course SMS notifications sent through the shared Dotkala SMS module.
  *
- * Nothing here talks to an SMS gateway directly: every message goes through
- * the developer API of the «نیاس لاگین» plugin (nias_sms_send_pattern /
- * nias_sms_send_text), so the gateway, API key, line number and message log
- * are the ones configured in Nias Login. Without Nias Login (or with an older
- * version without that API) no event sends anything and the settings page
- * says so.
+ * Course events use the same gateway credentials as Dotkala login. The legacy
+ * Nias Login API remains available as a compatibility fallback.
  *
  * Each event: on/off, pattern code + ordered variables (name=token lines; named
  * and positional gateways both work when the order matches the pattern), or
@@ -23,21 +19,27 @@ if (!defined('ABSPATH')) {
 
 define('NIAS_SMS_OPTION', '_nias_sms_events');
 
-/** Nias Login with its SMS developer API is active. */
+/** The shared Dotkala SMS API or a compatible legacy API is available. */
 function nias_sms_available()
 {
-    return function_exists('nias_sms_send_pattern') && function_exists('nias_sms_send_text') && function_exists('nias_user_mobile');
+    return function_exists('readysms_send_pattern') || (function_exists('nias_sms_send_pattern') && function_exists('nias_user_mobile'));
 }
 
-/** …and a gateway is selected in Nias Login. */
+/** The shared gateway credentials are ready. */
 function nias_sms_ready()
 {
+    if (function_exists('readysms_sms_is_configured')) {
+        return nias_sms_available() && readysms_sms_is_configured();
+    }
     return nias_sms_available() && function_exists('nias_sms_is_configured') && nias_sms_is_configured();
 }
 
 /** Does the selected gateway accept free text? */
 function nias_sms_supports_text()
 {
+    if (function_exists('readysms_send_pattern')) {
+        return false;
+    }
     $gw = function_exists('nias_sms_gateway') ? nias_sms_gateway() : null;
     return $gw && !empty($gw['supports_text']);
 }
@@ -194,11 +196,14 @@ function nias_sms_pattern_params($lines, $vars)
     return $out;
 }
 
-/** A user's mobile: the Nias Login account number, else the billing phone. */
+/** Resolve the user's mobile from the shared account or billing details. */
 function nias_sms_user_phone($user_id)
 {
     if (!$user_id || !nias_sms_available()) {
         return '';
+    }
+    if (function_exists('readysms_get_user_phone')) {
+        return readysms_get_user_phone((int) $user_id);
     }
     $p = nias_user_mobile((int) $user_id);
     if ($p === '' && function_exists('nias_normalize_mobile')) {
@@ -208,7 +213,7 @@ function nias_sms_user_phone($user_id)
 }
 
 /**
- * Queue an event for a user (sent by WP-Cron through Nias Login).
+ * Queue an event for a user (sent by WP-Cron through Dotkala SMS).
  *
  * @param string $key  event key
  * @param int    $user_id recipient
@@ -255,7 +260,7 @@ function nias_sms_deliver($key, $phone, $vars, $user_id = 0)
 {
     $ev = nias_sms_events();
     if (!isset($ev[$key]) || !nias_sms_available()) {
-        return new WP_Error('nias_sms_off', __('Nias Login is not active.', 'nias-course-widget'));
+        return new WP_Error('nias_sms_off', __('The Dotkala SMS module is not configured.', 'nias-course-widget'));
     }
     $s     = nias_sms_event_settings($key);
     $label = sprintf(__('Dotkala Courses: %s', 'nias-course-widget'), $ev[$key]['label']);
@@ -265,7 +270,11 @@ function nias_sms_deliver($key, $phone, $vars, $user_id = 0)
     if (trim($s['pattern']) === '') {
         return new WP_Error('nias_sms_no_pattern', __('The pattern code for this event has not been entered.', 'nias-course-widget'));
     }
-    return nias_sms_send_pattern($phone, trim($s['pattern']), nias_sms_pattern_params($s['params'], $vars), array('label' => $label, 'user_id' => $user_id));
+    $params = nias_sms_pattern_params($s['params'], $vars);
+    if (function_exists('readysms_send_pattern')) {
+        return readysms_send_pattern($phone, trim($s['pattern']), $params, array('label' => $label, 'user_id' => $user_id));
+    }
+    return nias_sms_send_pattern($phone, trim($s['pattern']), $params, array('label' => $label, 'user_id' => $user_id));
 }
 
 /* -------------------------------------------------------------------------
@@ -461,7 +470,7 @@ add_action('wp_ajax_nias_sms_test', function () {
         wp_send_json_error(array('message' => __('You do not have the required permission.', 'nias-course-widget')));
     }
     if (!nias_sms_ready()) {
-        wp_send_json_error(array('message' => __('Nias Login is not active or its SMS gateway is not set up.', 'nias-course-widget')));
+        wp_send_json_error(array('message' => __('Configure the Dotkala SMS module before sending course messages.', 'nias-course-widget')));
     }
     // A few test sends per minute at most (each SMS costs money).
     $k = 'nias_sms_test_' . get_current_user_id();
@@ -471,8 +480,11 @@ add_action('wp_ajax_nias_sms_test', function () {
     }
     set_transient($k, $n + 1, MINUTE_IN_SECONDS);
     $key   = isset($_POST['event']) ? sanitize_key(wp_unslash($_POST['event'])) : '';
-    $phone = nias_normalize_mobile(isset($_POST['phone']) ? wp_unslash($_POST['phone']) : '');
-    if ($phone === '') {
+    $phone_input = isset($_POST['phone']) ? sanitize_text_field(wp_unslash($_POST['phone'])) : '';
+    $phone = function_exists('readysms_normalize_phone_number')
+        ? readysms_normalize_phone_number($phone_input)
+        : (function_exists('nias_normalize_mobile') ? nias_normalize_mobile($phone_input) : '');
+    if ($phone === '' || false === $phone) {
         wp_send_json_error(array('message' => __('The mobile number is not valid.', 'nias-course-widget')));
     }
     $sample = array('name' => wp_get_current_user()->display_name, 'student' => __('Ali Rezaei', 'nias-course-widget'), 'course' => __('Sample course', 'nias-course-widget'),
@@ -489,7 +501,9 @@ function nias_sms_settings_page()
     $saved = nias_sms_settings_save();
     $avail = nias_sms_available();
     $ready = nias_sms_ready();
-    $gw    = $avail && function_exists('nias_sms_gateway') ? nias_sms_gateway() : null;
+    $gw    = $avail && function_exists('readysms_sms_gateway_info')
+        ? readysms_sms_gateway_info()
+        : ($avail && function_exists('nias_sms_gateway') ? nias_sms_gateway() : null);
     $text  = nias_sms_supports_text();
     $tok   = nias_sms_token_labels();
     echo '<div class="nias-settings-app" dir="rtl">';
@@ -505,15 +519,14 @@ function nias_sms_settings_page()
         . '.nsm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nsm-grid label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}.nsm-grid input[type=text],.nsm-grid textarea{border:1px solid #dbe3ef;border-radius:9px;padding:7px 10px;font:inherit;font-weight:400;direction:ltr;text-align:left}.nsm-grid textarea.rtl{direction:rtl;text-align:right}.nsm-tokens{font-size:12px;color:#64748b;margin-top:8px}.nsm-tokens code{background:#f1f5f9;border-radius:6px;padding:1px 6px;margin:0 2px;direction:ltr;display:inline-block}'
         . '.nsm-test{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.nsm-test input{width:160px;border:1px solid #dbe3ef;border-radius:9px;padding:6px 10px;direction:ltr}.nsm-test button{height:34px;border-radius:9px;border:1px solid #dbe3ef;background:#f5f8ff;color:#3858e9;font:inherit;font-weight:700;padding:0 12px;cursor:pointer}.nsm-test span{font-size:12.5px}.nsm-switch{margin-right:auto;display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;cursor:pointer}.nsm-switch .nias-switch{margin-top:0}.nsm-switch .nias-switch-cb:disabled~.nias-switch-track{opacity:.5;cursor:not-allowed}@media(max-width:782px){.nsm-grid{grid-template-columns:1fr}}</style>';
     if (!$avail) {
-        echo '<div class="nsm-status off"><div><b>' . esc_html__('SMS is disabled: the "Nias Login" plugin is not installed or active.', 'nias-course-widget') . '</b><br>'
-            . esc_html__('Course SMS is sent only through the gateway you set up in Nias Login (version 1.4 or later, which has the SMS API). Until Nias Login is active, no SMS is sent.', 'nias-course-widget')
-            . ' <a href="https://nias.ir/product/nias-login-signup/" target="_blank" rel="noopener">' . esc_html__('Get Nias Login', 'nias-course-widget') . '</a></div></div>';
+        echo '<div class="nsm-status off"><div><b>' . esc_html__('The Dotkala SMS module is unavailable.', 'nias-course-widget') . '</b></div></div>';
     } elseif (!$ready) {
-        echo '<div class="nsm-status warn"><div><b>' . esc_html__('Nias Login is active, but its SMS gateway is not selected.', 'nias-course-widget') . '</b><br>' . esc_html__('Enter the gateway and SMS panel details in the Nias Login settings; until then no SMS is sent.', 'nias-course-widget') . '</div></div>';
+        echo '<div class="nsm-status warn"><div><b>' . esc_html__('Enter the SMS API key in Dotkala SMS settings before enabling course notifications.', 'nias-course-widget') . '</b> '
+            . '<a href="' . esc_url(admin_url('admin.php?page=dotkala-settings&module=readysms-sms-settings')) . '">' . esc_html__('Open Dotkala SMS settings', 'nias-course-widget') . '</a></div></div>';
     } else {
-        echo '<div class="nsm-status ok"><div><b>' . esc_html(sprintf(__('Sending through Nias Login · Gateway: %s', 'nias-course-widget'), $gw ? $gw['name'] : '—')) . '</b><br>'
+        echo '<div class="nsm-status ok"><div><b>' . esc_html(sprintf(__('Sending through Dotkala SMS · Gateway: %s', 'nias-course-widget'), $gw ? $gw['name'] : '—')) . '</b><br>'
             . esc_html($text ? __('This gateway supports both patterns and free text.', 'nias-course-widget') : __('This gateway only supports sending with a pattern.', 'nias-course-widget'))
-            . ' ' . esc_html__('All sends are recorded in Nias Login\'s "Message log" with the label "Dotkala Courses".', 'nias-course-widget') . '</div></div>';
+            . ' ' . esc_html__('Course messages are sent using the shared Dotkala SMS gateway.', 'nias-course-widget') . '</div></div>';
     }
     echo '<form method="post">';
     wp_nonce_field('nias_sms_settings', 'nias_sms_nonce');
@@ -539,7 +552,7 @@ function nias_sms_settings_page()
         nias_set_save_button('nias_sms_save');
     }
     echo '</form>';
-    echo '<p style="color:#64748b;font-size:12.5px;line-height:2">' . esc_html__('Recipient number: the user account\'s mobile number in Nias Login, or else the WooCommerce billing number. Name the variables exactly as in the SMS panel pattern and keep them in the pattern\'s order so it also works with gateways that read variables in order. Sends run in a queue so pages do not wait for the gateway.', 'nias-course-widget') . '</p>';
+    echo '<p style="color:#64748b;font-size:12.5px;line-height:2">' . esc_html__('Recipient number: the phone number in the user account or WooCommerce billing details. Configure the event pattern and variables here; the API key and sending line are shared with Dotkala SMS login settings. Sends run in a queue so pages do not wait for the gateway.', 'nias-course-widget') . '</p>';
     echo "<script>document.querySelectorAll('.nsm-test').forEach(function(b){b.querySelector('button').addEventListener('click',function(){var o=b.querySelector('span');o.textContent='در حال ارسال…';var f=new URLSearchParams();f.append('action','nias_sms_test');f.append('nonce'," . wp_json_encode(wp_create_nonce('nias_sms_test')) . ");f.append('event',b.getAttribute('data-ev'));f.append('phone',b.querySelector('input').value);fetch(ajaxurl,{method:'POST',credentials:'same-origin',body:f}).then(function(r){return r.json();}).then(function(r){o.textContent=(r&&r.data&&r.data.message)||'خطا';o.style.color=r&&r.success?'#16a34a':'#d64545';});});});</script>";
     echo '</div></div></div>';
 }

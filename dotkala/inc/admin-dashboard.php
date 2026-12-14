@@ -26,6 +26,23 @@ function dotkala_admin_assets( $hook ) {
 		return;
 	}
 	wp_enqueue_style( 'dotkala-admin', DOTKALA_URI . '/assets/css/admin.css', array(), DOTKALA_VERSION );
+	if ( 'toplevel_page_dotkala-settings' !== $hook ) {
+		return;
+	}
+	wp_enqueue_script( 'dotkala-admin-dashboard', DOTKALA_URI . '/assets/js/admin-dashboard.js', array(), DOTKALA_VERSION, true );
+	wp_localize_script(
+		'dotkala-admin-dashboard',
+		'dotkalaAdmin',
+		array(
+			'routes'       => dotkala_admin_routes(),
+			'loading'      => __( 'Loading settings…', 'dotkala' ),
+			'loadingError' => __( 'The settings could not be loaded. Please try again.', 'dotkala' ),
+			'saving'       => __( 'Saving settings…', 'dotkala' ),
+			'saved'        => __( 'Settings saved.', 'dotkala' ),
+			'saveError'    => __( 'Settings could not be saved. Please try again.', 'dotkala' ),
+			'downloadReady' => __( 'Your download is ready.', 'dotkala' ),
+		)
+	);
 }
 add_action( 'admin_enqueue_scripts', 'dotkala_admin_assets' );
 
@@ -36,6 +53,77 @@ function dotkala_admin_icon_url( $path ) {
 
 function dotkala_dashboard_link( $label, $url, $icon ) {
 	echo '<a class="dk-admin-link" href="' . esc_url( admin_url( $url ) ) . '"><span class="dk-admin-icon" style="--dk-icon:url(\'' . esc_url( dotkala_admin_icon_url( $icon ) ) . '\')" aria-hidden="true"></span><span>' . esc_html( $label ) . '</span><span class="dk-admin-chevron" aria-hidden="true">‹</span></a>';
+}
+
+function dotkala_admin_route_aliases() {
+	$aliases = array();
+	foreach ( dotkala_modules() as $module ) {
+		$aliases[ $module['route'] ] = $module['page'];
+	}
+	return $aliases;
+}
+
+function dotkala_admin_routes() {
+	global $submenu;
+	$routes  = array();
+	$aliases = dotkala_admin_route_aliases();
+	foreach ( (array) ( $submenu['dotkala-settings'] ?? array() ) as $item ) {
+		if ( empty( $item[2] ) || false !== strpos( $item[2], '.php' ) ) {
+			continue;
+		}
+		$routes[ $item[2] ] = $item[2];
+	}
+	foreach ( $aliases as $route => $page ) {
+		$routes[ $route ] = $page;
+	}
+	$routes['readysms-google-settings']   = 'readysms-google-settings';
+	$routes['readysms-form-settings']     = 'readysms-form-settings';
+	$routes['readysms-redirect-settings'] = 'readysms-redirect-settings';
+	$routes['readysms-api-test']          = 'readysms-api-test';
+	return $routes;
+}
+
+function dotkala_admin_route_for_page( $page ) {
+	foreach ( dotkala_admin_route_aliases() as $route => $target ) {
+		if ( $target === $page ) {
+			return $route;
+		}
+	}
+	return $page;
+}
+
+function dotkala_admin_render_module( $route ) {
+	global $submenu;
+	$routes = dotkala_admin_routes();
+	if ( ! isset( $routes[ $route ] ) ) {
+		echo '<div class="notice notice-error inline"><p>' . esc_html__( 'Invalid settings section.', 'dotkala' ) . '</p></div>';
+		return;
+	}
+	$page = $routes[ $route ];
+	foreach ( (array) ( $submenu['dotkala-settings'] ?? array() ) as $item ) {
+		if ( empty( $item[2] ) || $item[2] !== $page ) {
+			continue;
+		}
+		if ( ! current_user_can( $item[1] ) ) {
+			echo '<div class="notice notice-error inline"><p>' . esc_html__( 'You are not allowed to manage these settings.', 'dotkala' ) . '</p></div>';
+			return;
+		}
+		if ( isset( $item[4] ) && is_callable( $item[4] ) ) {
+			call_user_func( $item[4] );
+			return;
+		}
+	}
+	$callbacks = array(
+		'readysms-google-settings' => 'readysms_render_google_settings_page',
+		'readysms-form-settings' => 'readysms_render_form_settings_page',
+		'readysms-redirect-settings' => 'readysms_render_redirect_settings_page',
+		'readysms-api-test' => 'readysms_render_api_test_page',
+	);
+	if ( isset( $callbacks[ $page ] ) && is_callable( $callbacks[ $page ] ) && current_user_can( 'manage_options' ) ) {
+		call_user_func( $callbacks[ $page ] );
+		return;
+	}
+	echo '<div class="notice notice-error inline"><p>' . esc_html__( 'Invalid settings section.', 'dotkala' ) . '</p></div>';
 }
 
 function dotkala_admin_dashboard() {
@@ -50,8 +138,9 @@ function dotkala_admin_dashboard() {
 		array( __( 'Footer', 'dotkala' ), 'footer', 'Settings, Fine Tuning/settings.svg' ),
 	);
 	$current_section = isset( $_GET['section'] ) ? sanitize_key( wp_unslash( $_GET['section'] ) ) : '';
+	$current_module  = isset( $_GET['module'] ) ? sanitize_key( wp_unslash( $_GET['module'] ) ) : '';
 	?>
-	<div class="wrap dk-admin" dir="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>">
+	<div class="wrap dk-admin" dir="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>" data-routes="<?php echo esc_attr( wp_json_encode( dotkala_admin_routes() ) ); ?>">
 		<header class="dk-admin-header">
 			<div><span class="dk-admin-mark" style="--dk-icon:url('<?php echo esc_url( dotkala_admin_icon_url( 'Shopping, Ecommerce/shop.svg' ) ); ?>')" aria-hidden="true"></span><h1><?php esc_html_e( 'Dotkala', 'dotkala' ); ?></h1><p><?php esc_html_e( 'Theme settings and features', 'dotkala' ); ?></p></div>
 			<a class="button button-primary" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View site', 'dotkala' ); ?></a>
@@ -65,22 +154,24 @@ function dotkala_admin_dashboard() {
 				<h2><?php esc_html_e( 'More settings', 'dotkala' ); ?></h2>
 				<?php
 				global $submenu;
-				$module_pages = array_map( static function ( $module ) { return substr( $module['url'], strlen( 'admin.php?page=' ) ); }, dotkala_modules() );
+				$module_pages = array_map( static function ( $module ) { return $module['page']; }, dotkala_modules() );
 				foreach ( (array) ( $submenu['dotkala-settings'] ?? array() ) as $item ) {
-					if ( ! current_user_can( $item[1] ) || in_array( $item[2], array_merge( array( 'dotkala-settings' ), $module_pages ), true ) ) {
+					if ( empty( $item[2] ) || ! current_user_can( $item[1] ) || in_array( $item[2], array_merge( array( 'dotkala-settings' ), $module_pages ), true ) || false !== strpos( $item[2], '.php' ) ) {
 						continue;
 					}
-					$url = strpos( $item[2], '.php' ) !== false ? $item[2] : 'admin.php?page=' . rawurlencode( $item[2] );
-					dotkala_dashboard_link( wp_strip_all_tags( $item[0] ), $url, 'Settings, Fine Tuning/settings.svg' );
+					$route = dotkala_admin_route_for_page( $item[2] );
+					dotkala_dashboard_link( wp_strip_all_tags( $item[0] ), 'admin.php?page=dotkala-settings&module=' . rawurlencode( $route ), 'Settings, Fine Tuning/settings.svg' );
 				}
 				?>
 			</aside>
 			<main class="dk-admin-main">
-				<div class="dk-admin-welcome"><div><h2><?php esc_html_e( 'Welcome to Dotkala', 'dotkala' ); ?></h2><p><?php esc_html_e( 'Manage your storefront and its built-in tools from one place.', 'dotkala' ); ?></p></div><span class="dk-admin-version"><?php echo esc_html( DOTKALA_VERSION ); ?></span></div>
-				<?php if ( $current_section && isset( dotkala_admin_field_groups()[ $current_section ] ) ) : ?>
+				<?php if ( $current_module ) : ?>
+					<?php dotkala_admin_render_module( $current_module ); ?>
+				<?php elseif ( $current_section && isset( dotkala_admin_field_groups()[ $current_section ] ) ) : ?>
 					<?php if ( isset( $_GET['updated'] ) ) : ?><div class="notice notice-success inline"><p><?php esc_html_e( 'Settings saved.', 'dotkala' ); ?></p></div><?php endif; ?>
 					<?php dotkala_admin_options_form( $current_section ); ?>
 				<?php else : ?>
+				<div class="dk-admin-welcome"><div><h2><?php esc_html_e( 'Welcome to Dotkala', 'dotkala' ); ?></h2><p><?php esc_html_e( 'Manage your storefront and its built-in tools from one place.', 'dotkala' ); ?></p></div><span class="dk-admin-version"><?php echo esc_html( DOTKALA_VERSION ); ?></span></div>
 				<label class="dk-admin-search-label" for="dk-admin-search"><?php esc_html_e( 'Search settings', 'dotkala' ); ?></label>
 				<input id="dk-admin-search" type="search" placeholder="<?php echo esc_attr__( 'Search settings', 'dotkala' ); ?>" oninput="document.querySelectorAll('.dk-admin-link').forEach(function(a){a.hidden=!a.textContent.toLocaleLowerCase().includes(this.value.toLocaleLowerCase())}.bind(this))">
 				<h2><?php esc_html_e( 'Built-in features', 'dotkala' ); ?></h2>
@@ -88,10 +179,11 @@ function dotkala_admin_dashboard() {
 				<?php
 				$icons = array( 'course' => 'School/book.svg', 'rado' => 'Shopping, Ecommerce/cart.svg', 'readylock' => 'Security/lock.svg', 'readysms' => 'Messages, Coversation/chat-round.svg', 'readystore' => 'Shopping, Ecommerce/shop.svg', 'readystudio-bad-domain-blocker' => 'Security/shield.svg', 'seenav' => 'Settings, Fine Tuning/widget.svg', 'story-pro' => 'Video, Audio, Sound/video-library.svg' );
 				foreach ( dotkala_modules() as $slug => $module ) {
-					dotkala_dashboard_link( __( $module['name'], 'dotkala' ), $module['url'], $icons[ $slug ] );
+					dotkala_dashboard_link( __( $module['name'], 'dotkala' ), 'admin.php?page=dotkala-settings&module=' . rawurlencode( $module['route'] ), $icons[ $slug ] );
 				}
 				?>
 				</div>
+				<?php endif; ?>
 				<?php endif; ?>
 			</main>
 		</div>

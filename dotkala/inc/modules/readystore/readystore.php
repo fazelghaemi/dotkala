@@ -210,7 +210,7 @@ class BebanStore {
     public function woocommerce_missing_notice() {
         ?>
         <div class="notice notice-error">
-            <p><?php _e('BebanStore requires WooCommerce to be installed and activated.', 'readystore'); ?></p>
+            <p><?php _e('Dotkala Store requires WooCommerce to be installed and activated.', 'readystore'); ?></p>
         </div>
         <?php
     }

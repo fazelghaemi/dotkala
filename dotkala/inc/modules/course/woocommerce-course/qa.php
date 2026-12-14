@@ -693,7 +693,7 @@ function nias_qa_manage_render($base, $scope)
         nias_picker_enqueue();
         $h .= ob_get_clean();
     }
-    $h .= "<script>document.addEventListener('DOMContentLoaded',function(){var el=document.querySelector('[data-nqa-course]');if(!el||!window.NiasPicker)return;var hid=el.parentNode.querySelector('input[name=qc]');window.NiasPicker.attach(el,{source:'product',emptyLabel:'همهٔ دوره‌ها',placeholder:'جستجوی دوره…',value:JSON.parse(el.getAttribute('data-nqa-course')||'[]'),onChange:function(v){hid.value=v[0]?v[0].id:'';hid.form.submit();}});});</script>";
+    $h .= "<script>(function(){function init(){var el=document.querySelector('[data-nqa-course]');if(!el||!window.NiasPicker)return;var hid=el.parentNode.querySelector('input[name=qc]');window.NiasPicker.attach(el,{source:'product',emptyLabel:'همهٔ دوره‌ها',placeholder:'جستجوی دوره…',value:JSON.parse(el.getAttribute('data-nqa-course')||'[]'),onChange:function(v){hid.value=v[0]?v[0].id:'';hid.form.submit();}});}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init,{once:true});}else{init();}})();</script>";
     return $h . '</div>';
 }
 

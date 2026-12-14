@@ -10,6 +10,9 @@ if (!defined('ABSPATH')) {
  */
 function readysms_enqueue_admin_assets($hook_suffix) {
     $current_page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+    if ($current_page === 'dotkala-settings' && isset($_GET['module'])) {
+        $current_page = sanitize_key(wp_unslash($_GET['module']));
+    }
     if (strpos($current_page, 'readysms-') !== 0) {
         return;
     }
@@ -36,7 +39,7 @@ function readysms_enqueue_admin_assets($hook_suffix) {
         $load_assets = true;
     } else {
         // Fallback check for page query param, as hook can sometimes vary
-        $current_page_query = isset($_GET['page']) ? sanitize_text_field($_GET['page']) : '';
+        $current_page_query = $current_page;
         if (in_array($current_page_query, $allowed_page_slugs_for_query)) {
             $load_assets = true;
         }
@@ -47,7 +50,7 @@ function readysms_enqueue_admin_assets($hook_suffix) {
     }
 
     // Enqueue WordPress media uploader scripts if on the relevant settings page
-    $current_page_query_for_media = isset($_GET['page']) ? sanitize_text_field($_GET['page']) : '';
+    $current_page_query_for_media = $current_page;
     if (in_array($current_page_query_for_media, ['readysms-form-settings', 'readysms-login-form'], true)) {
         wp_enqueue_media();
     }
@@ -310,13 +313,13 @@ function readysms_render_dashboard_page() {
 
         <div class="readysms-plugin-banner" style="text-align:center; margin-bottom:30px;">
             <a href="https://readystudio.ir/readysms-plugin/?utm_source=plugin_dashboard&utm_medium=banner&utm_campaign=readysms" target="_blank">
-                <img src="<?php echo esc_url(READYSMS_URL . 'assets/banner.jpg'); ?>" alt="<?php esc_attr_e('بنر افزونه ردی اس‌ام‌اس', 'readysms'); ?>" style="max-width: 800px; width:100%; height:auto; border-radius: var(--rs-border-radius-lg); box-shadow: var(--rs-shadow-lg);">
+                <img src="<?php echo esc_url(READYSMS_URL . 'assets/banner.jpg'); ?>" alt="<?php esc_attr_e('بنر ماژول پیامک دات‌کالا', 'readysms'); ?>" style="max-width: 800px; width:100%; height:auto; border-radius: var(--rs-border-radius-lg); box-shadow: var(--rs-shadow-lg);">
             </a>
         </div>
 
         <h1>
             <img src="<?php echo esc_url(dotkala_admin_icon_url('Shopping, Ecommerce/shop.svg')); ?>" alt="<?php esc_attr_e('لوگوی دات کالا', 'readysms'); ?>" class="readysms-header-logo">
-            <?php esc_html_e('داشبورد ردی اس‌ام‌اس', 'readysms'); ?>
+            <?php esc_html_e('داشبورد پیامک دات‌کالا', 'readysms'); ?>
         </h1>
         <p><?php esc_html_e('به پنل مدیریت افزونه ورود و ثبت نام با پیامک و گوگل، محصولی از دات کالا، خوش آمدید.', 'readysms'); ?></p>
 
@@ -403,7 +406,7 @@ function readysms_render_dashboard_page() {
         <div class="postbox">
             <h2 class="hndle"><span><?php esc_html_e('راهنمای سریع و شروع به کار', 'readysms'); ?></span></h2>
             <div class="inside">
-                <p><strong><?php esc_html_e('برای استفاده کامل از امکانات افزونه ردی اس‌ام‌اس، مراحل زیر را دنبال کنید:', 'readysms'); ?></strong></p>
+                <p><strong><?php esc_html_e('برای استفاده کامل از امکانات ماژول پیامک دات‌کالا، مراحل زیر را دنبال کنید:', 'readysms'); ?></strong></p>
                 <ul style="list-style-type: decimal; padding-right: 20px; margin-top:10px;">
                     <li><?php printf(wp_kses_post(__('<strong>تنظیمات پیامک:</strong> به بخش <a href="%s">تنظیمات پیامک</a> بروید و اطلاعات حساب کاربری خود در سامانه راه پیام (کلید API، شماره ارسال (اختیاری)، طول کد OTP، روش ارسال و کد پترن OTP) را وارد نمایید.', 'readysms')), esc_url(admin_url('admin.php?page=readysms-sms-settings'))); ?></li>
                      <li><?php printf(wp_kses_post(__('<strong>تنظیمات فرم و تغییر مسیر:</strong> از بخش‌های <a href="%1$s">تنظیمات فرم</a> (برای لوگو) و <a href="%2$s">تغییر مسیرها</a> برای سفارشی‌سازی بیشتر استفاده کنید.', 'readysms')), esc_url(admin_url('admin.php?page=readysms-form-settings')), esc_url(admin_url('admin.php?page=readysms-redirect-settings'))); ?></li>
@@ -411,14 +414,14 @@ function readysms_render_dashboard_page() {
                     <li><?php printf(wp_kses_post(__('<strong>ورود با گوگل (اختیاری):</strong> اگر مایل به استفاده از ورود با گوگل هستید، به بخش <a href="%s">تنظیمات گوگل</a> مراجعه کرده و شناسه‌های مربوط به پروژه گوگل خود را وارد کنید.', 'readysms')), esc_url(admin_url('admin.php?page=readysms-google-settings'))); ?></li>
                     <li><?php printf(wp_kses_post(__('<strong>استفاده از شورت‌کد:</strong> شورت‌کد %s را در هر برگه یا نوشته‌ای که می‌خواهید فرم ورود/ثبت‌نام نمایش داده شود، قرار دهید.', 'readysms')), '<code>[readysms_login_form]</code>'); ?></li>
                 </ul>
-                <p class="mt-3"><?php printf(wp_kses_post(__('برای مشاهده مستندات کامل، آموزش‌های ویدیویی و دریافت پشتیبانی، به <a href="%s" target="_blank">صفحه افزونه ردی اس‌ام‌اس در وب‌سایت ردی استودیو</a> مراجعه فرمایید.', 'readysms')), esc_url('https://readystudio.ir/readysms-plugin/?utm_source=plugin_dashboard&utm_medium=link&utm_campaign=readysms')); ?></p>
+                <p class="mt-3"><?php printf(wp_kses_post(__('برای مستندات و پشتیبانی فنیِ دات‌کالا، به <a href="%s" target="_blank" rel="noopener noreferrer">وب‌سایت توسعه‌دهنده، ردی استودیو</a> مراجعه کنید.', 'readysms')), esc_url('https://readystudio.ir/readysms-plugin/?utm_source=plugin_dashboard&utm_medium=link&utm_campaign=readysms')); ?></p>
             </div>
         </div>
 
          <div class="postbox">
             <h2 class="hndle"><span><?php esc_html_e('درباره سامانه پیامکی راه پیام', 'readysms'); ?></span></h2>
             <div class="inside">
-                <p><?php esc_html_e('افزونه ردی اس‌ام‌اس برای ارسال پیام‌ها از سرویس‌دهنده معتبر و تخصصی راه پیام (Msgway.com)، استفاده می‌کند.', 'readysms'); ?></p>
+                <p><?php esc_html_e('ماژول پیامک دات‌کالا برای ارسال پیام‌ها از سرویس‌دهنده معتبر و تخصصی راه پیام (Msgway.com) استفاده می‌کند.', 'readysms'); ?></p>
                 <p><?php esc_html_e('راه پیام با ارائه پنل کاربری ساده و API قدرتمند، امکان ارسال سریع و مطمئن پیامک و تماس صوتی را برای کسب‌وکارهای آنلاین فراهم می‌آورد.', 'readysms'); ?></p>
                 <p class="mt-3"><?php printf(wp_kses_post(__('برای ثبت نام در سامانه راه پیام، مشاهده تعرفه‌ها و دریافت کلید API، لطفاً از طریق لینک زیر اقدام نمایید: <br><a href="%s" target="_blank" class="button button-primary" style="margin-top:10px;">ثبت نام و ورود به پنل راه پیام</a>', 'readysms')), esc_url($msgway_affiliate_link)); ?></p>
             </div>
@@ -625,7 +628,7 @@ function readysms_render_google_settings_page() {
                 </tr>
             </table>
             <p class="mt-3">
-                <?php printf(wp_kses_post(__('اگر با نحوه دریافت شناسه‌های گوگل آشنا نیستید، <a href="%s" target="_blank">راهنمای کامل را در وب‌سایت ردی استودیو مطالعه کنید</a>.', 'readysms')), esc_url('https://readystudio.ir/google-client-id-secret-guide-wordpress-login-registration/?utm_source=plugin_settings&utm_medium=link&utm_campaign=readysms')); ?>
+                <?php printf(wp_kses_post(__('اگر با نحوه دریافت شناسه‌های گوگل آشنا نیستید، <a href="%s" target="_blank" rel="noopener noreferrer">راهنمای توسعه‌دهندهٔ دات‌کالا را مطالعه کنید</a>.', 'readysms')), esc_url('https://readystudio.ir/google-client-id-secret-guide-wordpress-login-registration/?utm_source=plugin_settings&utm_medium=link&utm_campaign=readysms')); ?>
             </p>
              <div class="instruction-box google-instruction mt-3" style="border-color: #F56565; background-color: #FFF5F5; color: #C53030;">
                 <p><strong><?php esc_html_e('نکات مهم برای ورود با گوگل:', 'readysms'); ?></strong></p>
@@ -854,8 +857,8 @@ function readysms_render_features_page() {
 
     // [option_key, title, description, default_when_unset]
     $toggles = [
-        ['ready_replace_wc_login', __('جایگزینی هوشمند ورود ووکامرس', 'readysms'), __('فرم ورود/ثبت‌نام پیش‌فرض صفحه «حساب کاربری» ووکامرس با فرم ردی اس‌ام‌اس جایگزین می‌شود.', 'readysms'), 'no'],
-        ['ready_enable_debug', __('فعال‌سازی دیباگ داخلی', 'readysms'), __('تمام خطاها و رویدادهای ردی اس‌ام‌اس در یک فایل لاگ داخلی ذخیره می‌شود (نمایش در انتهای همین صفحه).', 'readysms'), 'no'],
+        ['ready_replace_wc_login', __('جایگزینی هوشمند ورود ووکامرس', 'readysms'), __('فرم ورود/ثبت‌نام پیش‌فرض صفحه «حساب کاربری» ووکامرس با فرم پیامک دات‌کالا جایگزین می‌شود.', 'readysms'), 'no'],
+        ['ready_enable_debug', __('فعال‌سازی دیباگ داخلی', 'readysms'), __('تمام خطاها و رویدادهای ماژول پیامک دات‌کالا در یک فایل لاگ داخلی ذخیره می‌شود (نمایش در انتهای همین صفحه).', 'readysms'), 'no'],
         ['ready_force_checkout_login', __('ورود اجباری برای صفحه تسویه‌حساب', 'readysms'), __('کاربر مهمان پیش از دسترسی به صفحه تسویه‌حساب ووکامرس به صفحه ورود هدایت شده و پس از ورود موفق به تسویه‌حساب بازمی‌گردد.', 'readysms'), 'no'],
         ['ready_enable_legacy_login', __('ورود کاربران قدیمی با رمز عبور', 'readysms'), __('یک بخش ورود با نام کاربری و رمز عبور برای کاربران قبلی در کنار فرم OTP نمایش داده می‌شود (فقط ورود؛ ثبت‌نام فقط با موبایل).', 'readysms'), 'no'],
         ['ready_enable_login_popup', __('فعال‌سازی پاپ‌آپ فرم ورود', 'readysms'), __('پاپ‌آپ ورود/ثبت‌نام در تمام صفحات (به‌جز صفحه حساب کاربری) برای کاربران مهمان فعال می‌شود. برای باز کردن، به دکمه خود لینک #login-popup بدهید.', 'readysms'), 'no'],
@@ -941,7 +944,7 @@ function readysms_render_tools_page() {
                                 <textarea id="ready_custom_css" name="ready_custom_css" class="large-text ltr-code" dir="ltr" rows="10" placeholder="<?php esc_attr_e('مثال: .readysms-form-wrapper { border: 2px solid #00635D; }', 'readysms'); ?>"><?php echo esc_textarea(get_option('ready_custom_css')); ?></textarea>
                                 <p class="description">
                                     <?php esc_html_e('کدهای CSS وارد شده در اینجا، در هدر سایت بارگذاری شده و می‌توانند برای تغییر استایل فرم ورود استفاده شوند.', 'readysms'); ?>
-                                    <?php esc_html_e('برای انتخاب صحیح المان‌ها، از کلاس‌ها و IDهای فرم ردی اس‌ام‌اس (مانند .readysms-form-wrapper، #readysms-phone-number و ...) استفاده کنید.', 'readysms'); ?>
+                                    <?php esc_html_e('برای انتخاب صحیح المان‌ها، از کلاس‌ها و IDهای فرم پیامک دات‌کالا (مانند .readysms-form-wrapper و #readysms-phone-number) استفاده کنید.', 'readysms'); ?>
                                 </p>
                             </td>
                         </tr>
@@ -1063,8 +1066,8 @@ function readysms_admin_footer_text($footer_text) {
         $readystudio_logo_svg_url = READYSMS_URL . 'assets/readystudio-logo.svg';
         $footer_text = '<span id="footer-thankyou" class="readysms-footer-branding">' .
              sprintf(
-                wp_kses_post( __( 'افزونه ردی اس‌ام‌اس، با افتخار توسط %s توسعه یافته است.', 'readysms' ) ),
-                '<a href="https://readystudio.ir/?utm_source=plugin_footer&utm_medium=link&utm_campaign=readysms" target="_blank" style="display:inline-flex; align-items:center; font-weight:bold; color: var(--rs-primary-color);"><img src="'.esc_url($readystudio_logo_svg_url).'" alt="Dotkala" style="height:22px; width:auto; margin-left:7px; vertical-align: middle;">ردی استودیو</a>'
+                wp_kses_post( __( 'ماژول پیامک دات‌کالا توسط %s توسعه یافته است.', 'readysms' ) ),
+                '<a href="https://readystudio.ir/?utm_source=plugin_footer&utm_medium=link&utm_campaign=readysms" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; font-weight:bold; color: var(--rs-primary-color);"><img src="'.esc_url($readystudio_logo_svg_url).'" alt="دات‌کالا" style="height:22px; width:auto; margin-left:7px; vertical-align: middle;">ردی استودیو <small>(توسعه‌دهنده)</small></a>'
              ) .
              '</span>';
     }

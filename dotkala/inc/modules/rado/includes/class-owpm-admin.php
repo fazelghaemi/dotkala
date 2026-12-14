@@ -125,7 +125,9 @@ final class OWPM_Admin {
 
 	/** فایل‌های رابط فقط در صفحات افزونه. */
 	public static function assets( $hook ) {
-		if ( false === strpos( $hook, 'owpm-' ) ) {
+		$module = isset( $_GET['module'] ) ? sanitize_key( wp_unslash( $_GET['module'] ) ) : '';
+		$is_dotkala_module_page = 'toplevel_page_dotkala-settings' === $hook && ( 'dotkala-product-manager' === $module || 0 === strpos( $module, 'owpm-' ) );
+		if ( false === strpos( $hook, 'owpm-' ) && ! $is_dotkala_module_page ) {
 			return;
 		}
 		$style_file    = OWPM_PATH . 'assets/admin.css';

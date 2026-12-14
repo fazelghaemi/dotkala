@@ -310,6 +310,112 @@ function readysms_dispatch_otp($international_phone, $payload, $api_key) {
     return true;
 }
 
+/** Whether the shared Dotkala SMS gateway has enough configuration to send. */
+function readysms_sms_is_configured() {
+    $api_key = get_option('ready_sms_api_key', '');
+    return is_string($api_key) && '' !== trim($api_key);
+}
+
+/** Resolve the user's SMS number from the account profile or billing details. */
+function readysms_get_user_phone($user_id) {
+    $user_id = absint($user_id);
+    if (!$user_id) {
+        return '';
+    }
+
+    $user = get_userdata($user_id);
+    if (!$user) {
+        return '';
+    }
+
+    $candidates = array(
+        get_user_meta($user_id, 'billing_phone', true),
+        $user->user_login,
+    );
+    foreach ($candidates as $candidate) {
+        if (!is_scalar($candidate)) {
+            continue;
+        }
+        $phone = readysms_normalize_phone_number((string) $candidate);
+        if (false !== $phone) {
+            return $phone;
+        }
+    }
+    return '';
+}
+
+/** Describe the configured sending line for integrated modules. */
+function readysms_sms_gateway_info() {
+    $line_number = get_option('ready_sms_number', '');
+    $line_number = is_scalar($line_number) ? trim((string) $line_number) : '';
+    if ('' !== $line_number) {
+        return array('name' => sprintf('راه پیام (%s)', $line_number));
+    }
+    $provider = absint(get_option('ready_sms_provider', 0));
+    $providers = readysms_get_sms_providers();
+    return array('name' => isset($providers[$provider]) ? $providers[$provider] : 'راه پیام');
+}
+
+/** Send an event message through the same MsgWay credentials as Dotkala login. */
+function readysms_send_pattern($phone, $template_id, $params, $context = array()) {
+    if (!readysms_sms_is_configured()) {
+        return new WP_Error('readysms_not_configured', 'کلید API پیامک در تنظیمات دات‌کالا وارد نشده است.');
+    }
+
+    $international_phone = readysms_normalize_phone_number(is_scalar($phone) ? (string) $phone : '');
+    if (false === $international_phone) {
+        return new WP_Error('readysms_invalid_phone', 'شمارهٔ گیرندهٔ پیامک معتبر نیست.');
+    }
+
+    $template_id = is_scalar($template_id) ? trim((string) $template_id) : '';
+    if ('' === $template_id || !preg_match('/^[0-9]+$/', $template_id) || 0 === absint($template_id)) {
+        return new WP_Error('readysms_invalid_template', 'شناسهٔ پترن پیامک معتبر نیست.');
+    }
+    if (!is_array($params)) {
+        return new WP_Error('readysms_invalid_params', 'متغیرهای پترن پیامک معتبر نیستند.');
+    }
+
+    $payload = array(
+        'mobile' => $international_phone,
+        'method' => 'sms',
+        'templateID' => absint($template_id),
+        'params' => array_values(array_map(static function ($value) {
+            return is_scalar($value) ? sanitize_text_field((string) $value) : '';
+        }, $params)),
+    );
+    $line_number = get_option('ready_sms_number', '');
+    $line_number = is_scalar($line_number) ? trim((string) $line_number) : '';
+    if ('' !== $line_number) {
+        $payload['lineNumber'] = $line_number;
+    } else {
+        $provider = absint(get_option('ready_sms_provider', 0));
+        if ($provider && isset(readysms_get_sms_providers()[$provider])) {
+            $payload['provider'] = $provider;
+        }
+    }
+
+    $response = ready_msgway_api_request('send', get_option('ready_sms_api_key'), array('body' => $payload), 'POST', true);
+    if (is_wp_error($response)) {
+        return $response;
+    }
+    $result = readysms_parse_msgway_response($response);
+    $reference = $response['referenceID'] ?? ($result['data']['referenceID'] ?? '');
+    if (!$result['ok'] || '' === (string) $reference) {
+        return new WP_Error(
+            'readysms_send_failed',
+            $result['message'] ?: 'ارسال پیامک از طریق راه پیام ناموفق بود.'
+        );
+    }
+
+    $context = is_array($context) ? $context : array();
+    $label = isset($context['label']) && is_scalar($context['label'])
+        ? sanitize_text_field((string) $context['label'])
+        : 'Dotkala module';
+    readysms_log(sprintf('Module SMS sent to %s (%s; ref %s)', $international_phone, $label, $reference), 'info');
+    readysms_track('send_sms');
+    return true;
+}
+
 /* -------------------------------------------------------------------------
  * AJAX: send OTP
  * ---------------------------------------------------------------------- */

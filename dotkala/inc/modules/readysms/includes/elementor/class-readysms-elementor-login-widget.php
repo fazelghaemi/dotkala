@@ -24,7 +24,7 @@ class ReadySMS_Elementor_Login_Widget extends Widget_Base {
     }
 
     public function get_title() {
-        return __('ردی اس‌ام‌اس | فرم ورود', 'readysms');
+        return __('دات‌کالا | فرم ورود پیامکی', 'readysms');
     }
 
     public function get_icon() {

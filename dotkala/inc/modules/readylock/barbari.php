@@ -40,7 +40,7 @@ add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), function ( $li
 /* ─── ویجت پیشخوان — دیده‌شدن سریع وضعیت افزونه ─────── */
 add_action( 'wp_dashboard_setup', function () {
     if ( ! al_is_super_admin_user() ) return;
-    wp_add_dashboard_widget( 'al_dashboard_widget', '🛡️ readylock — Dotkala', 'al_render_dashboard_widget' );
+    wp_add_dashboard_widget( 'al_dashboard_widget', '🛡️ مدیریت دسترسی دات‌کالا', 'al_render_dashboard_widget' );
 } );
 
 function al_render_dashboard_widget() {
@@ -49,7 +49,7 @@ function al_render_dashboard_widget() {
     <div dir="rtl" style="font-family:Vazirmatn,Tahoma,sans-serif">
         <p style="color:#007f77;font-weight:700;margin:0 0 8px">● افزونه فعال و آماده استفاده است</p>
         <p style="font-size:13px;color:#475569;margin:0 0 12px">👥 تعداد کاربران سایت: <strong><?php echo (int) $users_count; ?></strong></p>
-        <p style="font-size:12px;color:#6b7280;margin:0 0 12px">توسعه توسط fazelghaemi در Dotkala</p>
+        <p style="font-size:12px;color:#6b7280;margin:0 0 12px">ماژول مدیریت دسترسی دات‌کالا</p>
         <p style="margin:0">
             <a href="<?php echo esc_url( admin_url( 'admin.php?page=readylock' ) ); ?>" class="button button-primary" style="background:#00b0a4;border-color:#00b0a4">مدیریت سطح دسترسی</a>
         </p>
@@ -1006,7 +1006,7 @@ add_action( 'admin_notices', function () {
     delete_transient( 'al_show_activated_notice' );
     echo '<div class="notice notice-success is-dismissible" style="border-right-color:#00b0a4;padding:12px 16px">'
         . '<p style="margin:0;font-weight:700">🛡️ ردی لاک فعال شد</p>'
-        . '<p style="margin:4px 0 0">از این پس دسترسی کاربران به پیشخوان و منوهای افزونه‌ها طبق نقش‌ها و قوانینی که در <a href="' . esc_url( admin_url( 'admin.php?page=readylock&tab=roles' ) ) . '">تنظیمات ردی لاک</a> تعریف می‌کنید کنترل می‌شود.</p>'
+        . '<p style="margin:4px 0 0">از این پس دسترسی کاربران به پیشخوان و منوها طبق نقش‌ها و قوانینی که در <a href="' . esc_url( admin_url( 'admin.php?page=readylock&tab=roles' ) ) . '">ماژول مدیریت دسترسی دات‌کالا</a> تعریف می‌کنید کنترل می‌شود.</p>'
         . '</div>';
 } );
 
@@ -1119,7 +1119,7 @@ function al_is_super_admin_user() {
 
 /* ─── رندر صفحه اصلی ────────────────────────────────── */
 function al_render_page() {
-    if ( ! al_is_super_admin_user() ) wp_die( 'دسترسی غیرمجاز — تنظیمات readylock فقط برای مدیر کل قابل مشاهده است.' );
+    if ( ! al_is_super_admin_user() ) wp_die( 'دسترسی غیرمجاز — تنظیمات مدیریت دسترسی دات‌کالا فقط برای مدیر کل قابل مشاهده است.' );
     al_prune_stale_roles();
     $roles   = al_roles();
     $users   = get_users( [ 'orderby' => 'registered', 'order' => 'DESC' ] );
@@ -2136,10 +2136,10 @@ function al_render_page() {
     <?php endif; ?>
 
     <div class="al-footer">
-        <span>readylock نسخه اختصاصی Dotkala</span>
+        <span>ماژول مدیریت دسترسی دات‌کالا</span>
         <a href="https://readystudio.ir" target="_blank" rel="noopener noreferrer">readystudio.ir</a>
         <span>•</span>
-        <span>برنامه‌نویس: fazelghaemi</span>
+        <span>توسعه‌دهنده: ردی استودیو</span>
     </div>
 
     </div><!-- .al-wrap -->
