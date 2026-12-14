@@ -34,6 +34,13 @@ variation swatches, sticky add-to-cart, a cart drawer and a dark mode toggle.
   the term screen has a color and an image field (`dk_color` / `dk_image` term meta). Terms
   with a color render as swatches on the product page and in the filter sidebar.
 
+## Built-in modules
+
+Bundled feature code lives under `inc/modules/` in purpose-based directories:
+`course-management`, `product-management`, `access-management`, `login-sms`,
+`store-features`, `domain-security`, `navigation` and `stories`. Existing options and
+integration hooks remain compatible with earlier installs.
+
 ## Testing
 
 The 1.1 integration was checked with a PHP syntax parser across all theme/module PHP files,
@@ -181,13 +188,19 @@ parameters, new response fields); breaking changes ship under a new namespace pa
 
 ## Bundled modules
 
-Dotkala bundles eight first-party features under `inc/modules`: Courses, Product Manager,
-Access Control, SMS and Login, Store, Security and Fonts, Navigation, and Stories. Their code,
-admin screens, and frontend integrations ship with the theme; they are not loaded from a separate
-plugin installation. Feature screens are rendered inside the **Dotkala** settings interface, with
-AJAX navigation and form submission. On the first admin visit, matching standalone copies are
-deactivated while their saved options and database data remain. Internal identifiers are retained
-where needed for compatibility with existing settings, routes, and content.
+Dotkala bundles eight first-party features under `inc/modules`: course management, product
+management, access control, login and SMS, store tools, domain security, navigation, and stories.
+Their code, admin screens, and frontend integrations ship with the theme; they are not loaded from
+a separate plugin installation. Feature screens are rendered inside the **Dotkala** settings
+interface, with AJAX navigation and form submission.
+
+The public settings routes use Dotkala names (`dotkala-course-management`,
+`dotkala-product-management`, `dotkala-access-management`, `dotkala-login-sms`,
+`dotkala-store-tools`, `dotkala-domain-security`, `dotkala-navigation`, and `dotkala-stories`).
+Old route aliases and internal identifiers remain supported to preserve existing bookmarks,
+settings, database records, and content. On the first admin visit, matching standalone copies are
+deactivated while their saved options and database data remain. ReadyStudio is the developer;
+Dotkala is the product brand.
 
 The theme loads bundled features during `init` and runs the required data setup once
 per theme version. WooCommerce is required for the store and product manager features; Elementor

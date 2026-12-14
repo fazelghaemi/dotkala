@@ -9,6 +9,7 @@
 
 	var main = root.querySelector('.dk-admin-main');
 	var routeMap = config.routes || {};
+	var canonicalRoutes = config.canonicalRoutes || [];
 	var loadedAssets = {};
 	var executedInline = {};
 
@@ -28,10 +29,20 @@
 	}
 
 	function moduleRouteForPage(page) {
+		for (var i = 0; i < canonicalRoutes.length; i++) {
+			if (routeMap[canonicalRoutes[i]] === page) {
+				return canonicalRoutes[i];
+			}
+		}
+		var routes = Object.keys(routeMap);
+		for (var i = 0; i < routes.length; i++) {
+			if (routes[i].indexOf('dotkala-') === 0 && routeMap[routes[i]] === page) {
+				return routes[i];
+			}
+		}
 		if (Object.prototype.hasOwnProperty.call(routeMap, page)) {
 			return page;
 		}
-		var routes = Object.keys(routeMap);
 		for (var i = 0; i < routes.length; i++) {
 			if (routeMap[routes[i]] === page) {
 				return routes[i];
@@ -47,6 +58,13 @@
 		}
 		var page = url.searchParams.get('page');
 		if (page === 'dotkala-settings') {
+			var currentModule = url.searchParams.get('module');
+			if (currentModule && routeMap[currentModule]) {
+				var canonicalRoute = moduleRouteForPage(routeMap[currentModule]);
+				if (canonicalRoute) {
+					url.searchParams.set('module', canonicalRoute);
+				}
+			}
 			return url;
 		}
 		var route = page && moduleRouteForPage(page);
@@ -272,5 +290,9 @@
 		navigate(window.location.href, false);
 	});
 
-	setActiveLink(new URL(window.location.href));
+	var initialUrl = centralUrl(window.location.href);
+	if (initialUrl && initialUrl.href !== window.location.href) {
+		window.history.replaceState({}, '', initialUrl.href);
+	}
+	setActiveLink(initialUrl || new URL(window.location.href));
 }());

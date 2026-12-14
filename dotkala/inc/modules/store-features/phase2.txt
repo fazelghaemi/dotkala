@@ -1,0 +1,40 @@
+Dotkala Store Tools - Phase 2 Planning
+
+Existing Features (Current Plugin)
+1. AJAX add-to-cart and add-to-cart button text customization.
+2. Cart confirmation flow and quantity controls.
+3. Checkout fields manager (customize checkout form fields).
+4. Wishlist system with AJAX actions and account integration.
+5. Product discount tools (discount badges, discount display, your savings).
+6. Sales/stock urgency UI (countdown, sales progress, order count).
+7. Product presentation enhancements (variable price display, product attributes, English title).
+8. Shipping enhancements (express shipping and tracking code management).
+9. Order-related UI enhancements (order view improvements).
+10. Custom font feature and shortcode-based feature support.
+11. Admin settings framework with per-feature controls and pro gating hooks.
+
+Suggested New Features for Phase 2
+1. Advanced analytics dashboard
+   - Conversion widgets, add-to-cart rate, checkout abandonment, top-performing products.
+2. Smart upsell/cross-sell engine
+   - Rule-based related products by category, cart total, customer segment, and purchase history.
+3. One-page checkout optimization
+   - Optional compact checkout layout, inline validation, and faster mobile checkout UX.
+4. Abandoned cart recovery
+   - Email/WhatsApp reminders with coupon incentives and recovery tracking.
+5. Dynamic promotion rules
+   - Schedule-based offers, BOGO, tiered discounts, and conditional free shipping.
+6. Customer loyalty and rewards
+   - Points, VIP tiers, birthday rewards, and redemption at checkout.
+7. Inventory urgency automation
+   - Auto low-stock labels, restock countdown, and configurable urgency triggers.
+8. Post-purchase experience tools
+   - Thank-you page blocks, reorder button, personalized recommendations.
+9. Marketing integrations
+   - Native connectors for GA4, Meta Pixel, TikTok Pixel, and popular email/SMS providers.
+10. Performance and quality layer
+   - Feature-level lazy loading, asset optimization toggles, and diagnostics panel.
+11. Role-based admin permissions
+   - Granular access control for store manager, marketer, support, and developer roles.
+12. A/B testing toolkit
+   - Test CTA text, badge style, discount copy, and checkout components with winner selection.
