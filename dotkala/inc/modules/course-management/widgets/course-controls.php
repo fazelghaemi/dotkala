@@ -1,8 +1,9 @@
 <?php
+namespace Nias_Course;
+
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
-namespace Nias_Course;
 
 
 
