@@ -1,5 +1,7 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 /**
  * Cart Confirmation Feature
  * 
@@ -30,8 +32,8 @@ class BebanStore_Cart_Confirmation extends BebanStore_Feature {
      */
     protected function register_hooks() {
         // Add AJAX handlers
-        add_action('wp_ajax_readystore_remove_cart_item', array($this, 'ajax_remove_cart_item'));
-        add_action('wp_ajax_nopriv_readystore_remove_cart_item', array($this, 'ajax_remove_cart_item'));
+        add_action('wp_ajax_readystore_remove_cart_item_confirm', array($this, 'ajax_remove_cart_item'));
+        add_action('wp_ajax_nopriv_readystore_remove_cart_item_confirm', array($this, 'ajax_remove_cart_item'));
 
         // Add modal template to footer
         add_action('wp_footer', array($this, 'render_modal_template'));
@@ -145,7 +147,11 @@ class BebanStore_Cart_Confirmation extends BebanStore_Feature {
     public function ajax_remove_cart_item() {
         check_ajax_referer('readystore_cart_nonce', 'nonce');
 
-        $cart_item_key = isset($_POST['cart_item_key']) ? sanitize_text_field($_POST['cart_item_key']) : '';
+        if (!function_exists('WC') || !WC()->cart) {
+            wp_send_json_error(array('message' => __('ووکامرس فعال نیست.', 'readystore')));
+        }
+
+        $cart_item_key = isset($_POST['cart_item_key']) ? sanitize_text_field(wp_unslash($_POST['cart_item_key'])) : '';
 
         if (empty($cart_item_key)) {
             wp_send_json_error(array(
@@ -171,8 +177,8 @@ class BebanStore_Cart_Confirmation extends BebanStore_Feature {
      * Cleanup feature resources
      */
     public function cleanup() {
-        remove_action('wp_ajax_readystore_remove_cart_item', array($this, 'ajax_remove_cart_item'));
-        remove_action('wp_ajax_nopriv_readystore_remove_cart_item', array($this, 'ajax_remove_cart_item'));
+        remove_action('wp_ajax_readystore_remove_cart_item_confirm', array($this, 'ajax_remove_cart_item'));
+        remove_action('wp_ajax_nopriv_readystore_remove_cart_item_confirm', array($this, 'ajax_remove_cart_item'));
         remove_action('wp_footer', array($this, 'render_modal_template'));
         remove_action('wp_enqueue_scripts', array($this, 'enqueue_feature_assets'));
         remove_action('wp_enqueue_scripts', array($this, 'localize_script'));

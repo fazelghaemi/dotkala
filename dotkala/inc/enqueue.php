@@ -34,6 +34,21 @@ function dotkala_script_data() {
 			'shopFilters'  => (bool) dotkala_option( 'shop_filters' ),
 			'darkToggle'   => (bool) dotkala_option( 'dark_mode_toggle' ),
 			'backToTop'    => (bool) dotkala_option( 'back_to_top' ),
+			'wooNoticesToast' => (bool) dotkala_option( 'woocommerce_notice_toast' ),
+			'wooNotice' => array(
+				'desktopPosition' => dotkala_option( 'woocommerce_notice_desktop_position' ),
+				'mobilePosition' => dotkala_option( 'woocommerce_notice_mobile_position' ),
+				'desktopTimeout' => (int) dotkala_option( 'woocommerce_notice_desktop_timeout' ),
+				'mobileTimeout' => (int) dotkala_option( 'woocommerce_notice_mobile_timeout' ),
+				'closeButton' => (bool) dotkala_option( 'woocommerce_notice_close_button' ),
+				'closeOnClick' => (bool) dotkala_option( 'woocommerce_notice_close_on_click' ),
+				'progressBar' => (bool) dotkala_option( 'woocommerce_notice_progress_bar' ),
+				'pauseOnHover' => (bool) dotkala_option( 'woocommerce_notice_pause_on_hover' ),
+				'drag' => (bool) dotkala_option( 'woocommerce_notice_drag' ),
+				'closeOnEscape' => (bool) dotkala_option( 'woocommerce_notice_close_on_escape' ),
+				'transitionIn' => dotkala_option( 'woocommerce_notice_transition_in' ),
+				'transitionOut' => dotkala_option( 'woocommerce_notice_transition_out' ),
+			),
 			'isShop'       => function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ),
 			'columns'      => (int) dotkala_option( 'shop_columns' ),
 		),
@@ -53,6 +68,9 @@ function dotkala_script_data() {
 			'search'       => __( 'Search products…', 'dotkala' ),
 			'error'        => __( 'Something went wrong. Please try again.', 'dotkala' ),
 			'filters'      => __( 'Filters', 'dotkala' ),
+			'productDetails' => __( 'Product details', 'dotkala' ),
+			'decreaseQty'  => __( 'Decrease quantity', 'dotkala' ),
+			'increaseQty'  => __( 'Increase quantity', 'dotkala' ),
 			'subscribed'   => __( 'Thanks, you are subscribed.', 'dotkala' ),
 			'emptyWishlist' => __( 'Your wishlist is empty.', 'dotkala' ),
 			'emptyCompare' => __( 'Add products to compare them side by side.', 'dotkala' ),
@@ -83,10 +101,14 @@ function dotkala_enqueue_assets() {
 	if ( class_exists( 'WooCommerce' ) ) {
 		wp_enqueue_script( 'dotkala-woo', DOTKALA_URI . '/assets/js/woocommerce.js', array( 'dotkala-main' ), $version, true );
 
-		// Guard the add-to-cart and cart-fragment behaviours on every page that can add items.
+		// Add-to-cart and cart fragments power AJAX add-to-cart and the mini cart
+		// on every page; variation scripts are only needed on single products.
 		wp_enqueue_script( 'wc-add-to-cart' );
-		wp_enqueue_script( 'wc-add-to-cart-variation' );
 		wp_enqueue_script( 'wc-cart-fragments' );
+
+		if ( is_product() ) {
+			wp_enqueue_script( 'wc-add-to-cart-variation' );
+		}
 	}
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {

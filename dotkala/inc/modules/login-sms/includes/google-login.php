@@ -15,7 +15,7 @@ if (!function_exists('readysms_start_session_if_needed_for_google')) { // نام
         }
     }
 }
-add_action('init', 'readysms_start_session_if_needed_for_google', 1);
+// Session is started lazily by the OAuth helpers so normal page views stay cacheable.
 
 
 function ready_generate_google_login_url($redirect_after_login_from_shortcode = '') {
@@ -53,7 +53,7 @@ function ready_generate_google_login_url($redirect_after_login_from_shortcode = 
     $_SESSION['readysms_google_final_redirect_url'] = $final_redirect_url;
 
 
-    $scope = urlencode('email profile openid'); // openid برای سازگاری بیشتر
+    $scope = 'email profile openid'; // openid برای سازگاری بیشتر
     $state = wp_create_nonce('readysms-google-login-state-' . (isset($_SESSION['session_token']) ? $_SESSION['session_token'] : '')); // state یکتا برای هر session
     $_SESSION['readysms_google_oauth_state'] = $state;
 

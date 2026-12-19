@@ -248,7 +248,7 @@ add_action('wp_ajax_ready_admin_verify_test_otp', function () {
             'response_data' => ['status' => 1, 'message' => 'Verified Locally']
         ]);
     } else {
-        error_log("ReadySMS Admin Verify Test OTP - Invalid OTP attempt. User entered: {$otp_code}, Stored OTP: {$stored_otp}, Phone for transient key: {$phone_for_transient_key}");
+        error_log("ReadySMS Admin Verify Test OTP - Invalid OTP attempt for phone key: {$phone_for_transient_key}");
         wp_send_json_error(__('کد تایید آزمایشی وارد شده نامعتبر است.', 'readysms'));
     }
 });

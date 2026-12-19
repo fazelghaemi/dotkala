@@ -1452,7 +1452,7 @@ function nias_spot_build_update_payload($courses)
 
 function nias_spot_woo_admin_order_save($oid)
 {
-    if (!current_user_can('manage_options')) {
+    if (!is_admin() || wp_doing_autosave() || !current_user_can('manage_options')) {
         return;
     }
     $ord = wc_get_order($oid);
@@ -1502,10 +1502,12 @@ function nias_spot_woo_admin_order_save($oid)
     }
 
     if (!empty($_POST['nias-spot-retrieve'])) {
-        if (!preg_match('/^[0-9a-f]{24}$/i', $id = $_POST['nias-spot-id'])) {
+        $raw_id = isset($_POST['nias-spot-id']) ? trim((string) wp_unslash($_POST['nias-spot-id'])) : '';
+        if (!preg_match('/^[0-9a-f]{24}$/i', $raw_id)) {
             nias_spot_admin_notice('شناسه لایسنس اسپات پلیر باید یک رشته هگز ۲۴ کاراکتری باشد.', 'warning');
             return;
         }
+        $id = $raw_id;
         try {
             $rep = nias_spot_request_license_get($id);
             if (!($id = $rep['_id'] ?? null)) {
@@ -1558,9 +1560,13 @@ function nias_spot_edd_admin_dl($dl_id)
 
 function nias_spot_edd_admin_dl_save($dl_id)
 {
-    update_post_meta($dl_id, '_nias_spot_course', array_filter(explode(',', $_POST['nias_spot_course'] ?? ''), function ($id) {
-        return preg_match('/^[0-9a-f]{24}$/i', $id);
-    }));
+    if (!is_admin() || wp_doing_autosave() || !current_user_can('manage_options')) {
+        return;
+    }
+    $raw = isset($_POST['nias_spot_course']) ? (string) wp_unslash($_POST['nias_spot_course']) : '';
+    update_post_meta($dl_id, '_nias_spot_course', array_values(array_filter(explode(',', $raw), function ($id) {
+        return (bool) preg_match('/^[0-9a-f]{24}$/i', trim($id));
+    })));
 }
 
 function nias_spot_edd_admin_payment_box($pid)
@@ -1575,7 +1581,7 @@ function nias_spot_edd_admin_payment_box($pid)
 
 function nias_spot_edd_admin_payment_save($pid)
 {
-    if (!current_user_can('manage_options')) {
+    if (!is_admin() || wp_doing_autosave() || !current_user_can('manage_options')) {
         return;
     }
     $pay = edd_get_payment($pid);
@@ -1619,10 +1625,12 @@ function nias_spot_edd_admin_payment_save($pid)
     }
 
     if (!empty($_POST['nias-spot-retrieve'])) {
-        if (!preg_match('/^[0-9a-f]{24}$/i', $id = $_POST['nias-spot-id'])) {
+        $raw_id = isset($_POST['nias-spot-id']) ? trim((string) wp_unslash($_POST['nias-spot-id'])) : '';
+        if (!preg_match('/^[0-9a-f]{24}$/i', $raw_id)) {
             nias_spot_admin_notice('شناسه لایسنس اسپات پلیر باید یک رشته هگز ۲۴ کاراکتری باشد.', 'warning');
             return;
         }
+        $id = $raw_id;
         try {
             $rep = nias_spot_request_license_get($id);
             if (!($id = $rep['_id'] ?? null)) {
@@ -2253,8 +2261,12 @@ function nias_spot_woo_license_data_eval(?WC_Order $order) // $order & $user pre
     if (!$order) {
         return null;
     }
+    $code = nias_spot_license_code();
+    if (!is_string($code) || '' === trim($code)) {
+        return null;
+    }
     $user = $order->get_user();
-    return @eval('return ' . nias_spot_license_code() . ';');
+    return @eval('return ' . $code . ';');
 }
 
 /* =========================================================================
@@ -2320,8 +2332,12 @@ function nias_spot_edd_license_data_eval(?EDD_Payment $payment) // $payment & $u
     if (!$payment) {
         return null;
     }
+    $code = nias_spot_license_code();
+    if (!is_string($code) || '' === trim($code)) {
+        return null;
+    }
     $user = get_userdata(edd_get_payment_user_id($payment->ID));
-    return @eval('return ' . nias_spot_license_code() . ';');
+    return @eval('return ' . $code . ';');
 }
 
 /* =========================================================================

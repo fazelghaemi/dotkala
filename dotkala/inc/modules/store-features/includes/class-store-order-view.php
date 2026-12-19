@@ -114,7 +114,7 @@ class BebanStore_Order_View extends BebanStore_Feature {
             // Get feature settings
             $options = get_option('readystore_options', array());
             $feature_settings = isset($options['feature_settings']['order_view']) ? $options['feature_settings']['order_view'] : array();
-            $selected_style = isset($feature_settings['style']) ? $feature_settings['style'] : 'style1';
+            $selected_style = isset($feature_settings['style']) ? sanitize_html_class($feature_settings['style']) : 'style1';
 
             // Add the appropriate class based on selected style
             $classes[] = 'beban-order-view-' . $selected_style;
@@ -183,7 +183,8 @@ class BebanStore_Order_View extends BebanStore_Feature {
         
         $savings = '';
         if ($show_in_order_details) {
-            $savings = $this->calculate_order_savings($order) > 0 ? wc_price($this->calculate_order_savings($order)) : '';
+            $savings_amount = $this->calculate_order_savings($order);
+            $savings = $savings_amount > 0 ? wc_price($savings_amount) : '';
         }
         
         $payment_method = $order->get_payment_method_title();
@@ -220,12 +221,12 @@ class BebanStore_Order_View extends BebanStore_Feature {
                         <div class="beban-summary-boxs">
                             <div class="beban-summary-box">
                                 <span class="beban-summary-label">مبلغ سفارش:</span>
-                                <span class="beban-summary-value"><?php echo $subtotal; ?></span>
+                                <span class="beban-summary-value"><?php echo wp_kses_post($subtotal); ?></span>
                             </div>
                             <?php if ($savings) : ?>
                                 <div class="beban-summary-box">
                                     <span class="beban-summary-label">سود شما از این خرید:</span>
-                                    <span class="beban-summary-value"><?php echo $savings; ?></span>
+                                    <span class="beban-summary-value"><?php echo wp_kses_post($savings); ?></span>
                                 </div>
                             <?php endif; ?>
                             <div class="beban-summary-box">
@@ -293,13 +294,13 @@ class BebanStore_Order_View extends BebanStore_Feature {
                     ?>
                         <div class="beban-product-card">
                             <div class="beban-product-image">
-                                <?php echo $product_image; ?>
+                                <?php echo wp_kses_post($product_image); ?>
                             </div>
                             <div class="beban-product-details">
                                 <div class="beban-product-name">
                                     <a href="<?php echo esc_url($product_url); ?>"><?php echo esc_html($product_name); ?></a>
                                 </div>
-                                <div class="beban-product-total"><?php echo $total; ?></div>
+                                <div class="beban-product-total"><?php echo wp_kses_post($total); ?></div>
                                 <span class="beban-product-quantity"><?php echo esc_html($quantity); ?> عدد</span>
                             </div>
                         </div>

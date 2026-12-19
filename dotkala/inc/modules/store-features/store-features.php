@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 /* 
 Dotkala Feature: Dotkala Store
 Plugin URI: https://readystudio.ir/
@@ -370,17 +373,30 @@ class BebanStore {
      */
     private function output_css_as_file($css, $location) {
         $upload_dir = wp_upload_dir();
+        if (!empty($upload_dir['error']) || empty($upload_dir['basedir']) || empty($upload_dir['baseurl'])) {
+            $this->output_css_inline($css, $location);
+            return;
+        }
         $css_file_path = $upload_dir['basedir'] . '/dotkala-store-custom.css';
         $css_file_url = $upload_dir['baseurl'] . '/dotkala-store-custom.css';
-        
-        // Write CSS to file
-        file_put_contents($css_file_path, wp_strip_all_tags($css));
-        
+        $css = wp_strip_all_tags($css);
+
+        // Only rewrite the file when the saved CSS actually changed.
+        $needs_write = !file_exists($css_file_path);
+        if (!$needs_write) {
+            $existing = @file_get_contents($css_file_path);
+            $needs_write = (false === $existing || $existing !== $css);
+        }
+        if ($needs_write && false === @file_put_contents($css_file_path, $css, LOCK_EX)) {
+            $this->output_css_inline($css, $location);
+            return;
+        }
+
         // Output link tag directly (not using wp_enqueue_style)
-        $file_time = filemtime($css_file_path);
+        $file_time = @filemtime($css_file_path);
         $location_text = ($location === 'head') ? 'Head' : 'Body';
         echo "\n<!-- Dotkala Custom CSS (File - $location_text) -->\n";
-        echo '<link rel="stylesheet" id="dotkala-store-custom-css" href="' . esc_url($css_file_url . '?v=' . $file_time) . '" type="text/css" media="all">' . "\n";
+        echo '<link rel="stylesheet" id="dotkala-store-custom-css" href="' . esc_url($css_file_url . '?v=' . ($file_time ? $file_time : READYSTORE_VERSION)) . '" type="text/css" media="all">' . "\n";
     }
     
 }

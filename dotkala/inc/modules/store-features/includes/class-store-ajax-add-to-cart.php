@@ -31,11 +31,11 @@ class BebanStore_Ajax_Add_To_Cart extends BebanStore_Feature {
         // Add hooks if feature is enabled
         if ($this->is_enabled()) {
             $this->init_hooks();
+            add_action('wp_footer', array($this, 'render_cart_popup'));
         }
 
         add_action('wp_ajax_readystore_add_to_cart', array($this, 'ajax_add_to_cart'));
         add_action('wp_ajax_nopriv_readystore_add_to_cart', array($this, 'ajax_add_to_cart'));
-        add_action('wp_footer', array($this, 'render_cart_popup'));
     }
 
     /**
@@ -125,6 +125,12 @@ class BebanStore_Ajax_Add_To_Cart extends BebanStore_Feature {
     }
 
     public function ajax_add_to_cart() {
+        check_ajax_referer('readystore-ajax-add-to-cart', 'nonce');
+
+        if ( ! function_exists('WC') || ! WC()->cart ) {
+            wp_send_json_error(['message' => 'ووکامرس فعال نیست']);
+        }
+
         if (!isset($_POST['product_id']) || !is_numeric($_POST['product_id'])) {
             wp_send_json_error(['message' => 'شناسه محصول نامعتبر']);
         }
@@ -137,7 +143,7 @@ class BebanStore_Ajax_Add_To_Cart extends BebanStore_Feature {
         if ($variation_id) {
             foreach ($_POST as $key => $value) {
                 if (strpos($key, 'attribute_') === 0) {
-                    $variation[$key] = sanitize_text_field($value);
+                    $variation[sanitize_text_field(wp_unslash($key))] = sanitize_text_field(wp_unslash($value));
                 }
             }
         }
@@ -149,6 +155,9 @@ class BebanStore_Ajax_Add_To_Cart extends BebanStore_Feature {
 
         // Check stock availability before adding to cart
         $product_to_check = $variation_id ? wc_get_product($variation_id) : $product;
+        if (!$product_to_check) {
+            wp_send_json_error(['message' => 'محصول یافت نشد']);
+        }
         $stock_quantity = $product_to_check->get_stock_quantity();
         $max_quantity = $product_to_check->get_max_purchase_quantity();
         
@@ -178,7 +187,7 @@ class BebanStore_Ajax_Add_To_Cart extends BebanStore_Feature {
         if ($cart_item_key) {
             $image = wp_get_attachment_image_src(get_post_thumbnail_id($product_id), 'thumbnail');
             $image_url = $image ? $image[0] : wc_placeholder_img_src();
-            $price = $variation_id ? wc_get_product($variation_id)->get_price_html() : $product->get_price_html();
+            $price = $product_to_check->get_price_html();
             
             wp_send_json_success([
                 'image' => $image_url,
@@ -209,7 +218,7 @@ class BebanStore_Ajax_Add_To_Cart extends BebanStore_Feature {
                         $error_message = 'حداکثر تعداد مجاز این محصول ' . $stock_quantity . ' عدد است';
                     }
                 } else {
-                    $error_message = $notice;
+                    $error_message = wp_strip_all_tags($notice);
                 }
             }
             
@@ -218,6 +227,9 @@ class BebanStore_Ajax_Add_To_Cart extends BebanStore_Feature {
     }
 
     public function render_cart_popup() {
+        if (!function_exists('is_cart') || !function_exists('WC')) {
+            return;
+        }
         // Don't render popup on cart and checkout pages
         if (is_cart() || is_checkout()) {
             return;

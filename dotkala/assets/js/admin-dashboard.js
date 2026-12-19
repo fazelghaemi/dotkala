@@ -8,10 +8,13 @@
 	}
 
 	var main = root.querySelector('.dk-admin-main');
+	var search = root.querySelector('#dk-admin-search');
 	var routeMap = config.routes || {};
 	var canonicalRoutes = config.canonicalRoutes || [];
 	var loadedAssets = {};
 	var executedInline = {};
+	var formDirty = false;
+	var currentRoute = window.location.href;
 
 	Array.prototype.forEach.call(document.querySelectorAll('script'), function (script) {
 		if (!script.src && script.textContent.trim()) {
@@ -138,7 +141,41 @@
 		});
 	}
 
+	function filterSettings() {
+		if (!search) {
+			return;
+		}
+		var query = search.value.trim().toLocaleLowerCase();
+		Array.prototype.forEach.call(root.querySelectorAll('.dk-admin-link, .dk-admin-field'), function (item) {
+			var matches = query === '' || item.textContent.toLocaleLowerCase().indexOf(query) !== -1;
+			if (item.classList.contains('dk-admin-field')) {
+				item.classList.toggle('dk-search-hidden', !matches);
+			} else {
+				item.hidden = !matches;
+			}
+		});
+	}
+
+	function refreshConditionalFields() {
+		Array.prototype.forEach.call(main.querySelectorAll('[data-setting-condition]'), function (field) {
+			var condition;
+			try {
+				condition = JSON.parse(field.getAttribute('data-setting-condition'));
+			} catch (error) {
+				field.hidden = true;
+				return;
+			}
+			var control = main.querySelector('[name="dotkala[' + condition[0] + ']"]');
+			var value = control && control.type === 'checkbox' ? (control.checked ? '1' : '') : (control ? control.value : '');
+			var expected = Array.isArray(condition[1]) ? condition[1].map(String) : [String(condition[1])];
+			field.hidden = !control || expected.indexOf(value) === -1;
+		});
+	}
+
 	function navigate(href, pushState) {
+		if (pushState && formDirty && !window.confirm(config.unsavedChanges || 'You have unsaved changes. Leave without saving?')) {
+			return Promise.resolve(false);
+		}
 		var url = new URL(href, window.location.href);
 		main.setAttribute('aria-busy', 'true');
 		return fetch(url.href, {
@@ -157,10 +194,14 @@
 				throw new Error(config.loadingError || 'Unable to load settings.');
 			}
 			loadStyles(doc);
+			formDirty = false;
 			main.innerHTML = nextMain.innerHTML;
+			filterSettings();
+			refreshConditionalFields();
 			if (pushState) {
 				window.history.pushState({}, '', url.href);
 			}
+			currentRoute = url.href;
 			setActiveLink(url);
 			return loadScripts(doc);
 		}).catch(function () {
@@ -192,6 +233,125 @@
 		}
 		event.preventDefault();
 		navigate(url.href, true);
+	});
+
+	main.addEventListener('input', function (event) {
+		if (event.target.matches('input, textarea, select')) {
+			formDirty = true;
+		}
+	});
+
+	main.addEventListener('change', function (event) {
+		if (event.target.matches('input, textarea, select')) {
+			formDirty = true;
+			refreshConditionalFields();
+		}
+	});
+
+	window.addEventListener('beforeunload', function (event) {
+		if (!formDirty) {
+			return;
+		}
+		event.preventDefault();
+		event.returnValue = '';
+	});
+
+	if (search) {
+		search.addEventListener('input', filterSettings);
+		document.addEventListener('keydown', function (event) {
+			if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+				event.preventDefault();
+				search.focus();
+				search.select();
+			} else if (event.key === 'Escape' && document.activeElement === search) {
+				search.value = '';
+				filterSettings();
+				search.blur();
+			}
+		});
+	}
+
+	document.addEventListener('click', function (event) {
+		var addRepeater = event.target.closest('.dk-admin-repeater-add');
+		var removeRepeater = event.target.closest('.dk-admin-repeater-remove');
+		if (addRepeater) {
+			var repeater = addRepeater.closest('.dk-admin-repeater');
+			var template = repeater && repeater.querySelector('[data-repeater-template]');
+			var items = repeater && repeater.querySelector('.dk-admin-repeater-items');
+			if (template && items) {
+				var index = parseInt(repeater.getAttribute('data-next-index'), 10) || 0;
+				repeater.setAttribute('data-next-index', String(index + 1));
+				var row = template.content.cloneNode(true);
+				Array.prototype.forEach.call(row.querySelectorAll('[id], [name], [data-media-target]'), function (element) {
+					['id', 'name', 'data-media-target'].forEach(function (attribute) {
+						var value = element.getAttribute(attribute);
+						if (value) {
+							element.setAttribute(attribute, value.replace(/__INDEX__/g, String(index)));
+						}
+					});
+				});
+				items.appendChild(row);
+				formDirty = true;
+			}
+			return;
+		}
+		if (removeRepeater) {
+			var repeaterRow = removeRepeater.closest('.dk-admin-repeater-row');
+			if (repeaterRow) {
+				repeaterRow.remove();
+				formDirty = true;
+			}
+			return;
+		}
+
+		var selectButton = event.target.closest('.dk-admin-media-select');
+		var removeButton = event.target.closest('.dk-admin-media-remove');
+		if (!selectButton && !removeButton) {
+			return;
+		}
+		var targetId = (selectButton || removeButton).getAttribute('data-media-target');
+		var input = targetId && document.getElementById(targetId);
+		var field = input && (input.closest('.dk-admin-repeater-control') || input.closest('.dk-admin-field'));
+		var preview = field && field.querySelector('.dk-admin-media-preview');
+		if (!input || !field || !preview) {
+			return;
+		}
+		if (removeButton) {
+			input.value = '';
+			preview.replaceChildren();
+			removeButton.disabled = true;
+			formDirty = true;
+			return;
+		}
+		if (!window.wp || !window.wp.media) {
+			addNotice(config.mediaError || 'The media library is unavailable.', 'error');
+			return;
+		}
+		var frame = window.wp.media({
+			title: config.chooseImage || 'Choose image',
+			button: { text: config.useImage || 'Use image' },
+			library: { type: 'image' },
+			multiple: false
+		});
+		frame.on('select', function () {
+			var attachment = frame.state().get('selection').first().toJSON();
+			if (!attachment || !attachment.id || !attachment.url) {
+				addNotice(config.mediaError || 'The selected image is invalid.', 'error');
+				return;
+			}
+			input.value = attachment.id;
+			preview.replaceChildren();
+			var image = document.createElement('img');
+			image.src = attachment.sizes && attachment.sizes.thumbnail ? attachment.sizes.thumbnail.url : attachment.url;
+			image.alt = '';
+			preview.appendChild(image);
+			var remove = field.querySelector('.dk-admin-media-remove');
+			if (remove) {
+				remove.disabled = false;
+			}
+			formDirty = true;
+		});
+		frame.open();
 	});
 
 	document.addEventListener('submit', function (event) {
@@ -241,8 +401,20 @@
 			credentials: 'same-origin',
 			headers: { 'X-Requested-With': 'XMLHttpRequest' }
 		}).then(function (response) {
-			if (!response.ok || response.url.indexOf('wp-login.php') !== -1) {
+			if (response.url.indexOf('wp-login.php') !== -1) {
 				throw new Error(config.saveError || 'Unable to save settings.');
+			}
+			if (!response.ok) {
+				return response.text().then(function (body) {
+					var payload;
+					try {
+						payload = JSON.parse(body);
+					} catch (error) {
+						payload = null;
+					}
+					var message = payload && payload.data && payload.data.message;
+					throw new Error(message || config.saveError || 'Unable to save settings.');
+				});
 			}
 			var disposition = response.headers.get('Content-Disposition') || '';
 			if (disposition.toLowerCase().indexOf('attachment') !== -1) {
@@ -261,6 +433,18 @@
 				});
 			}
 			return response.text().then(function (body) {
+				try {
+					var payload = JSON.parse(body);
+					if (payload && payload.success === false) {
+						var message = payload.data && payload.data.message;
+						throw new Error(message || config.saveError || 'Unable to save settings.');
+					}
+				} catch (error) {
+					if (error instanceof SyntaxError) {
+						return { body: body };
+					}
+					throw error;
+				}
 				return { body: body };
 			});
 		}).then(function (result) {
@@ -272,24 +456,30 @@
 				addNotice(config.downloadReady || 'Your download is ready.', 'success');
 				return true;
 			}
+			formDirty = false;
 			return navigate(window.location.href, false);
 		}).then(function (loaded) {
 			if (!loaded) {
 				throw new Error(config.saveError || 'Unable to save settings.');
 			}
 			addNotice(config.saved || 'Settings saved.', 'success');
-		}).catch(function () {
+		}).catch(function (error) {
 			main.querySelectorAll('.dk-admin-ajax-notice').forEach(function (notice) { notice.remove(); });
-			addNotice(config.saveError || 'Unable to save settings.');
+			addNotice(error && error.message ? error.message : (config.saveError || 'Unable to save settings.'));
 		}).then(function () {
 			main.removeAttribute('aria-busy');
 		});
 	});
 
 	window.addEventListener('popstate', function () {
+		if (formDirty && !window.confirm(config.unsavedChanges || 'You have unsaved changes. Leave without saving?')) {
+			window.history.pushState({}, '', currentRoute);
+			return;
+		}
 		navigate(window.location.href, false);
 	});
 
+	refreshConditionalFields();
 	var initialUrl = centralUrl(window.location.href);
 	if (initialUrl && initialUrl.href !== window.location.href) {
 		window.history.replaceState({}, '', initialUrl.href);

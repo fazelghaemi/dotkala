@@ -41,15 +41,37 @@ function dotkala_rest_parse_ids( $value, $limit = 50 ) {
 }
 
 /**
+ * Guard for REST endpoints that depend on WooCommerce.
+ *
+ * @return true|WP_Error
+ */
+function dotkala_rest_require_woocommerce() {
+	if ( ! class_exists( 'WooCommerce' ) || ! function_exists( 'wc_get_product' ) ) {
+		return new WP_Error(
+			'dotkala_woocommerce_inactive',
+			__( 'WooCommerce is not active.', 'dotkala' ),
+			array( 'status' => 503 )
+		);
+	}
+
+	return true;
+}
+
+/**
  * Build the product query used by the shop grid and AJAX filters.
  *
  * @param WP_REST_Request $request Request.
- * @return WP_Query
+ * @return WP_Query|WP_Error
  */
 function dotkala_rest_shop_query( $request ) {
+	$woocommerce = dotkala_rest_require_woocommerce();
+	if ( is_wp_error( $woocommerce ) ) {
+		return $woocommerce;
+	}
+
 	$page     = max( 1, (int) $request->get_param( 'page' ) );
 	$per_page = (int) $request->get_param( 'per_page' );
-	$per_page = $per_page > 0 ? min( 24, $per_page ) : dotkala_products_per_page();
+	$per_page = $per_page > 0 ? min( 48, $per_page ) : dotkala_products_per_page();
 
 	$tax_query  = array();
 	$meta_query = array();
@@ -138,7 +160,7 @@ function dotkala_rest_shop_query( $request ) {
 		);
 	}
 
-	if ( '1' === (string) $request->get_param( 'featured' ) ) {
+	if ( '1' === (string) $request->get_param( 'featured' ) && ! empty( $visibility['featured'] ) ) {
 		$tax_query[] = array(
 			'taxonomy' => 'product_visibility',
 			'field'    => 'term_taxonomy_id',
@@ -329,7 +351,15 @@ add_action( 'rest_api_init', 'dotkala_register_rest_routes' );
  * @return WP_REST_Response
  */
 function dotkala_rest_shop( WP_REST_Request $request ) {
+	$woocommerce = dotkala_rest_require_woocommerce();
+	if ( is_wp_error( $woocommerce ) ) {
+		return $woocommerce;
+	}
+
 	$query = dotkala_rest_shop_query( $request );
+	if ( is_wp_error( $query ) ) {
+		return $query;
+	}
 
 	ob_start();
 	dotkala_render_products_loop( $query, dotkala_loop_columns() );
@@ -356,6 +386,11 @@ function dotkala_rest_shop( WP_REST_Request $request ) {
  * @return WP_REST_Response
  */
 function dotkala_rest_products( WP_REST_Request $request ) {
+	$woocommerce = dotkala_rest_require_woocommerce();
+	if ( is_wp_error( $woocommerce ) ) {
+		return $woocommerce;
+	}
+
 	$ids = dotkala_rest_parse_ids( $request->get_param( 'ids' ), 24 );
 
 	return new WP_REST_Response(
@@ -374,6 +409,11 @@ function dotkala_rest_products( WP_REST_Request $request ) {
  * @return WP_REST_Response|WP_Error
  */
 function dotkala_rest_quick_view( WP_REST_Request $request ) {
+	$woocommerce = dotkala_rest_require_woocommerce();
+	if ( is_wp_error( $woocommerce ) ) {
+		return $woocommerce;
+	}
+
 	$product = wc_get_product( (int) $request['id'] );
 
 	if ( ! $product || 'publish' !== $product->get_status() ) {
@@ -408,8 +448,9 @@ function dotkala_rest_quick_view( WP_REST_Request $request ) {
  */
 function dotkala_rest_search( WP_REST_Request $request ) {
 	$term = trim( (string) $request->get_param( 'q' ) );
+	$length = function_exists( 'mb_strlen' ) ? mb_strlen( $term ) : strlen( $term );
 
-	if ( strlen( $term ) < 2 ) {
+	if ( $length < 2 ) {
 		return new WP_REST_Response(
 			array(
 				'html'  => '',
@@ -446,7 +487,7 @@ function dotkala_rest_search( WP_REST_Request $request ) {
 			echo '<div class="dk-search-results__group"><h3>' . esc_html__( 'Products', 'dotkala' ) . '</h3><ul class="dk-search-results__list">';
 			while ( $products->have_posts() ) {
 				$products->the_post();
-				$product = wc_get_product( get_the_ID() );
+				$product = function_exists( 'wc_get_product' ) ? wc_get_product( get_the_ID() ) : null;
 				echo '<li><a href="' . esc_url( get_permalink() ) . '">';
 				echo wp_kses_post( get_the_post_thumbnail( get_the_ID(), 'thumbnail' ) );
 				echo '<span class="dk-search-results__text"><span class="dk-search-results__title">' . esc_html( get_the_title() ) . '</span>';
@@ -489,6 +530,11 @@ function dotkala_rest_search( WP_REST_Request $request ) {
  * @return WP_REST_Response
  */
 function dotkala_rest_compare( WP_REST_Request $request ) {
+	$woocommerce = dotkala_rest_require_woocommerce();
+	if ( is_wp_error( $woocommerce ) ) {
+		return $woocommerce;
+	}
+
 	$ids      = dotkala_rest_parse_ids( $request->get_param( 'ids' ), 4 );
 	$products = array();
 

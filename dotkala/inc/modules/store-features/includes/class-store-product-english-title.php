@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 /**
  * Product English Title Feature Class
  */
@@ -63,12 +66,12 @@ class BebanStore_Product_English_Title extends BebanStore_Shortcode_Feature {
      */
     public function save_english_title_field($product) {
         // Double check that feature is enabled
-        if (!$this->is_enabled()) {
+        if (!$this->is_enabled() || !is_admin() || wp_doing_autosave()) {
             return;
         }
 
         if (isset($_POST['_beban_product_english_title'])) {
-            $english_title = sanitize_text_field($_POST['_beban_product_english_title']);
+            $english_title = sanitize_text_field(wp_unslash($_POST['_beban_product_english_title']));
             $product->update_meta_data('_beban_product_english_title', $english_title);
         } else {
             $product->delete_meta_data('_beban_product_english_title');

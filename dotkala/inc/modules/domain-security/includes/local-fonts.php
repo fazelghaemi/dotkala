@@ -165,8 +165,8 @@ class RSDB_Local_Fonts {
         $css .= "  font-display: swap;\n";
         $css .= "}\n";
 
-        // اعمال به body
-        $css .= "body, * { font-family: '" . esc_attr( $name ) . "', sans-serif !important; }\n";
+        // اعمال به body؛ استفاده از * با !important فونت آیکون‌ها و افزونه‌ها را خراب می‌کرد.
+        $css .= "body, button, input, select, textarea { font-family: '" . esc_attr( $name ) . "', sans-serif; }\n";
 
         return $css;
     }

@@ -149,9 +149,14 @@ function rsdb_render_admin_page(): void {
         $_POST['action'] === 'rsdb_set_font' &&
         check_admin_referer( 'rsdb_set_font', '_rsdb_font_nonce' )
     ) {
-        $selected = sanitize_text_field( $_POST['rsdb_font_slug'] ?? '' );
-        update_option( RSDB_FONT_OPTION, $selected );
-        $active_font = $selected;
+        if ( ! empty( $_POST['rsdb_font_slug'] ) ) {
+            $selected     = sanitize_title( wp_unslash( $_POST['rsdb_font_slug'] ) );
+            $available    = $fonts_instance->get_available_fonts();
+            if ( isset( $available[ $selected ] ) ) {
+                update_option( RSDB_FONT_OPTION, $selected );
+                $active_font = $selected;
+            }
+        }
     }
 
     // پردازش نصب ReadyIcon
@@ -987,7 +992,7 @@ add_action( 'wp_ajax_rsdb_add_blocked', function () {
         wp_send_json_error( 'دسترسی غیرمجاز.' );
     }
 
-    $domain = trim( sanitize_text_field( $_POST['domain'] ?? '' ) );
+    $domain = strtolower( preg_replace( '/^www\./', '', trim( sanitize_text_field( wp_unslash( $_POST['domain'] ?? '' ) ) ) ) );
 
     if ( ! $domain || ! preg_match( '/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/', $domain ) ) {
         wp_send_json_error( 'دامنه معتبر نیست.' );
@@ -1012,7 +1017,7 @@ add_action( 'wp_ajax_rsdb_delete_blocked', function () {
         wp_send_json_error( 'دسترسی غیرمجاز.' );
     }
 
-    $domain = trim( sanitize_text_field( $_POST['domain'] ?? '' ) );
+    $domain = strtolower( preg_replace( '/^www\./', '', trim( sanitize_text_field( wp_unslash( $_POST['domain'] ?? '' ) ) ) ) );
     $b      = (array) get_option( RSDB_BLOCKED_OPTION, [] );
     $b      = array_values( array_filter( $b, fn( $d ) => $d !== $domain ) );
 
@@ -1030,14 +1035,17 @@ add_action( 'wp_ajax_rsdb_bulk_block', function () {
 
     $domains = array_map(
         'sanitize_text_field',
-        (array) ( $_POST['domains'] ?? [] )
+        (array) wp_unslash( $_POST['domains'] ?? [] )
     );
 
     $b = (array) get_option( RSDB_BLOCKED_OPTION, [] );
 
     foreach ( $domains as $d ) {
-        $d = trim( $d );
-        if ( $d && ! in_array( $d, $b, true ) ) {
+        $d = strtolower( preg_replace( '/^www\./', '', trim( $d ) ) );
+        if ( ! $d || ! preg_match( '/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/', $d ) ) {
+            continue;
+        }
+        if ( ! in_array( $d, $b, true ) ) {
             $b[] = $d;
         }
     }

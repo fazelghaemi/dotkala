@@ -1,5 +1,7 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 /**
  * Custom Quantity Control Feature
  */
@@ -48,7 +50,7 @@ class BebanStore_Quantity_Control extends BebanStore_Feature {
         // Hide default remove button if enabled
         add_action('wp_head', array($this, 'hide_default_remove_button'));
 
-        // Add AJAX handlers for cart item removal
+        // Add AJAX handlers for cart item removal (feature-specific action to avoid collisions)
         add_action('wp_ajax_readystore_remove_cart_item', array($this, 'ajax_remove_cart_item'));
         add_action('wp_ajax_nopriv_readystore_remove_cart_item', array($this, 'ajax_remove_cart_item'));
 
@@ -175,11 +177,15 @@ class BebanStore_Quantity_Control extends BebanStore_Feature {
     public function ajax_remove_cart_item() {
         check_ajax_referer('readystore_quantity_nonce', 'nonce');
 
-        if (!isset($_POST['cart_item_key'])) {
-            wp_send_json_error('Cart item key not provided.');
+        if (!function_exists('WC') || !WC()->cart) {
+            wp_send_json_error(array('message' => __('ووکامرس فعال نیست.', 'readystore')));
         }
 
-        $cart_item_key = sanitize_text_field($_POST['cart_item_key']);
+        if (!isset($_POST['cart_item_key'])) {
+            wp_send_json_error(array('message' => __('شناسه محصول نامعتبر است.', 'readystore')));
+        }
+
+        $cart_item_key = sanitize_text_field(wp_unslash($_POST['cart_item_key']));
 
         // Remove the cart item
         $removed = WC()->cart->remove_cart_item($cart_item_key);

@@ -157,13 +157,13 @@ class BebanStore_Wishlist extends BebanStore_Shortcode_Feature {
                     <div style="margin-bottom:20px;">
                         <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="80" height="80" x="0" y="0" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512" xml:space="preserve"><defs><linearGradient id="a" x1="107.83" x2="395" y1="312.8" y2="312.8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a9afc4"></stop><stop offset="1" stop-color="#d4d8e5"></stop></linearGradient><linearGradient id="b" x1="321.03" x2="395" y1="262.61" y2="262.61" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cacfdd"></stop><stop offset="1" stop-color="#eef0f1"></stop></linearGradient></defs><g><linearGradient id="a" x1="107.83" x2="395" y1="312.8" y2="312.8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a9afc4"></stop><stop offset="1" stop-color="#d4d8e5"></stop></linearGradient><linearGradient id="b" x1="321.03" x2="395" y1="262.61" y2="262.61" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cacfdd"></stop><stop offset="1" stop-color="#eef0f1"></stop></linearGradient><g data-name="Folder Empty"><path fill="#5E6175" d="M127.55 181.16a23.49 23.49 0 0 1-19-27.21 17.5 17.5 0 0 0-14.15-20.37c-12.72-2.6-21.22-14.83-19-27.28l5.91 1c-1.64 9.27 4.74 18.4 14.23 20.34a23.48 23.48 0 0 1 18.94 27.2 17.51 17.51 0 0 0 14.15 20.36zM183.81 178.23a33.76 33.76 0 0 1-1.68-47.74c10-10.28 10.36-28.34-1.37-39.28-13.32-13-14-34.46-1.67-47.76l4.39 4.08c-10.18 10.95-9.54 28.6 1.43 39.34 14.12 13.17 13.82 35.18 1.55 47.77a27.77 27.77 0 0 0 1.44 39.2zM244.48 207.84a39.36 39.36 0 0 1 9.46-54.84 33.41 33.41 0 0 0 8-46.52l4.91-3.45a39.41 39.41 0 0 1-9.47 54.86 33.35 33.35 0 0 0-8 46.52z" opacity="1" data-original="#5e6175"></path><path fill="url(&quot;#a&quot;)" d="m394.75 254.09-22.19 148.47a31.81 31.81 0 0 1-31.46 27.12h-1.59a18.79 18.79 0 0 0 18.39-22.58l-27.37-132.5a22.62 22.62 0 0 0-22.14-18H148.66l-13.35-22A22.61 22.61 0 0 0 116 223.73h-7.54a22.6 22.6 0 0 1 22-27.81h38.23a22.63 22.63 0 0 1 19.12 10.54l13.68 21.69h170.9a22.61 22.61 0 0 1 22.36 25.94z" opacity="1" data-original="url(#a)"></path><path fill="url(&quot;#b&quot;)" d="m394.75 254.09-6.43 43A86.65 86.65 0 0 1 321 228.15h51.36a22.61 22.61 0 0 1 22.39 25.94z" opacity="1" data-original="url(#b)"></path><path fill="#DEE1EC" d="M339.51 429.68H101.35a22.6 22.6 0 0 1-22.13-18L46 250.91a22.61 22.61 0 0 1 22.14-27.18H116a22.61 22.61 0 0 1 19.32 10.86l13.35 22h159.72a22.62 22.62 0 0 1 22.14 18L357.9 407.1a18.79 18.79 0 0 1-18.39 22.58z" opacity="1" data-original="#dee1ec"></path><g fill="#5E6175"><path d="M339.51 432.68H101.35a25.7 25.7 0 0 1-25.07-20.43l-33.2-160.73a25.61 25.61 0 0 1 25.08-30.79H116A25.74 25.74 0 0 1 137.87 233l12.48 20.52h158A25.73 25.73 0 0 1 333.47 274l27.37 132.5a21.78 21.78 0 0 1-21.33 26.18zM68.16 226.73A19.6 19.6 0 0 0 49 250.3L82.15 411a19.69 19.69 0 0 0 19.2 15.64h238.16a15.78 15.78 0 0 0 15.45-19l-27.37-132.5a19.69 19.69 0 0 0-19.21-15.65H147l-14.22-23.41a19.73 19.73 0 0 0-16.78-9.35z" fill="#5E6175" opacity="1" data-original="#5e6175"></path><path d="M341.1 432.68h-1.59v-6a15.78 15.78 0 0 0 15.45-19l-27.37-132.5a19.69 19.69 0 0 0-19.21-15.65H147l-14.22-23.41a19.73 19.73 0 0 0-16.78-9.39h-9.92l-.54-2.31a25.61 25.61 0 0 1 24.92-31.5h38.23a25.45 25.45 0 0 1 21.65 11.94l12.81 20.29h169.24a25.61 25.61 0 0 1 25.32 29.39c0 .1.5-3.3-22.18 148.47a35 35 0 0 1-34.43 29.67zM150.35 253.56h158A25.73 25.73 0 0 1 333.47 274l27.37 132.5a21.77 21.77 0 0 1-1.64 13.71 28.79 28.79 0 0 0 10.39-18.09l22.19-148.47a19.61 19.61 0 0 0-19.39-22.5H199.83l-14.57-23.09a19.51 19.51 0 0 0-16.58-9.14h-38.23A19.61 19.61 0 0 0 111 220.73h5A25.74 25.74 0 0 1 137.87 233zM137.563 327.64l32.854-32.854 11.128 11.128-32.854 32.854z" fill="#5E6175" opacity="1" data-original="#5e6175"></path><path d="m137.563 305.907 11.128-11.128 32.854 32.854-11.128 11.128zM214.041 327.641l32.855-32.854 11.128 11.128-32.854 32.855z" fill="#5E6175" opacity="1" data-original="#5e6175"></path><path d="m214.041 305.908 11.129-11.128 32.854 32.854-11.128 11.129zM253.11 377.28c-.87-.78-21.75-19.21-54.33-19.21s-53.47 18.43-54.34 19.21l-2.57 2.31 11.19 12.47 2.57-2.25a69.77 69.77 0 0 1 86.29 0l2.57 2.28 11.19-12.5z" fill="#5E6175" opacity="1" data-original="#5e6175"></path></g><circle cx="406.04" cy="212.47" r="69.96" fill="#F5F5F5" opacity="1" data-original="#f5f5f5"></circle><path fill="#5E6175" d="M406 285.43a73 73 0 1 1 73-73 73 73 0 0 1-73 73zm0-139.91a67 67 0 1 0 67 66.95 67 67 0 0 0-67-66.95zM316.66 149.05a9.62 9.62 0 1 1 9.62-9.62 9.62 9.62 0 0 1-9.62 9.62zm0-13.23a3.62 3.62 0 1 0 3.62 3.61 3.61 3.61 0 0 0-3.62-3.61zM361.75 125.5A13.21 13.21 0 1 1 375 112.29a13.22 13.22 0 0 1-13.25 13.21zm0-20.41a7.21 7.21 0 1 0 7.21 7.2 7.21 7.21 0 0 0-7.21-7.2zM50.23 448.461l13.743-13.744 4.242 4.242-13.744 13.744zM79.18 447.07h6v19.44h-6zM36 419.03h19.44v6H36z" opacity="1" data-original="#5e6175"></path><path fill="#E1830E" d="M413.77 229.15h-15.45A33 33 0 0 1 412 202.41a10.27 10.27 0 1 0-16.26-8.35h-15.41A25.71 25.71 0 1 1 421.05 215a17.52 17.52 0 0 0-7.28 14.15zM398.15 241.09h15.51v15.51h-15.51z" opacity="1" data-original="#e1830e"></path><path fill="#A9AFC4" d="M340.15 386.22h-6v-6h6zm-16 0h-6v-6h6zm-16 0h-6v-6h6zm-16 0h-6v-6h6zM360.94 380.22h6v6h-6zM406.49 386.22h-6v-6h6zm-16 0h-6v-6h6zM422.21 386.21h-6v-6h6zm0-16h-6v-6h6zm0-16h-6v-6h6zm0-16h-6v-6h6zm0-16h-6v-6h6zm0-16h-6v-6h6z" opacity="1" data-original="#a9afc4"></path></g></g></svg>
                     </div>
-                    <p style="color:#999;">' . $empty_message . '</p>
+                    <p style="color:#999;">' . esc_html($empty_message) . '</p>
                 </div>
             ';
         }
 
         // Get current page from URL parameter or shortcode attribute
-        $current_page = isset($_GET['wishlist_page']) ? max(1, intval($_GET['wishlist_page'])) : max(1, intval($atts['page']));
+        $current_page = isset($_GET['wishlist_page']) ? max(1, absint(wp_unslash($_GET['wishlist_page']))) : max(1, intval($atts['page']));
         $per_page = max(1, intval($atts['per_page']));
         
         // Calculate pagination
@@ -510,17 +510,16 @@ class BebanStore_Wishlist extends BebanStore_Shortcode_Feature {
 
             // Get settings
             $settings = $this->get_wishlist_settings();
-            
-            // Check if login is required
-            $require_login = isset($settings['require_login']) ? $settings['require_login'] : true;
-            
-            if ($require_login && !is_user_logged_in()) {
+
+            // A wishlist is stored in user meta, so it always requires a logged-in user.
+            // Allowing guests would write to the shared user_id 0 row.
+            if (!is_user_logged_in()) {
                 $login_message = isset($settings['login_required_message']) ? $settings['login_required_message'] : __('لطفاً ابتدا وارد حساب کاربری خود شوید.', 'readystore');
                 wp_send_json_error(array('message' => $login_message));
             }
 
             $product_id = isset($_POST['product_id']) ? intval($_POST['product_id']) : 0;
-            $action_type = isset($_POST['action_type']) ? sanitize_text_field($_POST['action_type']) : '';
+            $action_type = isset($_POST['action_type']) ? sanitize_text_field(wp_unslash($_POST['action_type'])) : '';
 
             if (!$product_id || !in_array($action_type, array('add', 'remove'), true)) {
                 wp_send_json_error(array('message' => __('درخواست نامعتبر است.', 'readystore')));
@@ -635,6 +634,10 @@ class BebanStore_Wishlist extends BebanStore_Shortcode_Feature {
     public function add_to_cart_from_wishlist_ajax() {
         try {
             check_ajax_referer('beban_wishlist_nonce', 'nonce');
+
+            if (!function_exists('WC') || !WC()->cart) {
+                wp_send_json_error(array('message' => __('ووکامرس فعال نیست.', 'readystore')));
+            }
             
             $product_id = isset($_POST['product_id']) ? intval($_POST['product_id']) : 0;
             $quantity = isset($_POST['quantity']) ? intval($_POST['quantity']) : 1;

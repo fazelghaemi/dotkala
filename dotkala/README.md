@@ -29,7 +29,8 @@ variation swatches, sticky add-to-cart, a cart drawer and a dark mode toggle.
 - **Wishlist and Compare pages** — create two pages and assign the **Wishlist** and
   **Compare** page templates. The theme's header icons link to them.
 - **Logo** — Customizer → Site Identity, or leave empty to use the site title.
-- **Colors, header, shop**: Dashboard > **Dotkala**. Design, header, shop, blog and footer settings save directly in the theme panel.
+- **Theme settings**: Dashboard > **Dotkala**. Search across settings with `Ctrl+K` (or `⌘K` on macOS); unsaved changes prompt before leaving a settings section. Design, header, shop, blog and footer settings save directly in the theme panel.
+- **General settings**: set standard and Retina favicon images, configure the page preloader, and optionally convert WooCommerce notices into toasts with per-device position and duration, close controls, progress, pause, drag, Escape, and entrance/exit animation settings.
 - **Elementor** — 73 Dotkala widgets cover store/product archives (21), single-product elements (17), cart/account/checkout (11), and blog/posts/archives (18), in addition to the hero, category cards, product collection and single-product widgets. WooCommerce widgets register only when WooCommerce is active. New product/post queries are capped at 12 results and reuse theme templates; the configurable collection retains its 24-item cap. Horizontal carousels use CSS without JavaScript.
 - **Color swatches** — edit a product attribute term (Products → Attributes → configure terms);
   the term screen has a color and an image field (`dk_color` / `dk_image` term meta). Terms
@@ -69,8 +70,10 @@ Cart/Checkout pages) were checked at the API and markup level, not clicked throu
 ## Features
 
 **Header and navigation**
-- Three header layouts (classic, centered, minimal), sticky header, top bar with message,
-  phone, email, store-locator and secondary menu.
+- Three header layouts (classic, centered, minimal), sticky header, a configurable top bar
+  with text, responsive imagery, rotating image slides, or a vertical text slider;
+  device/context rules, delayed and sticky display, close persistence, CTA, phone, email
+  and a secondary menu.
 - Mega menu with optional promo widget column; accessible submenu toggles and keyboard support.
 - Off-canvas mobile drawer, search overlay with live results.
 - Dark mode toggle (remembered per visitor), back-to-top button.

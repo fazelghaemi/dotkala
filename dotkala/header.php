@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * Site header.
  *
@@ -8,7 +11,7 @@
 $dotkala_layout = dotkala_option( 'header_layout' );
 ?>
 <!doctype html>
-<html <?php language_attributes(); ?> data-theme="<?php echo esc_attr( isset( $_COOKIE['dotkala_theme'] ) && 'dark' === $_COOKIE['dotkala_theme'] ? 'dark' : 'light' ); ?>">
+<html <?php language_attributes(); ?> data-theme="<?php echo esc_attr( ( isset( $_COOKIE['dotkala_theme'] ) && 'dark' === sanitize_text_field( wp_unslash( $_COOKIE['dotkala_theme'] ) ) ) ? 'dark' : 'light' ); ?>">
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">

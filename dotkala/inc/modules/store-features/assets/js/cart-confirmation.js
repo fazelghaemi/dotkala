@@ -76,7 +76,7 @@ jQuery(function($) {
 
         // Prepare AJAX data
         var ajaxData = {
-            action: 'readystore_remove_cart_item',
+            action: 'readystore_remove_cart_item_confirm',
             cart_item_key: cartItemKey,
             nonce: readystoreCart.nonce
         };

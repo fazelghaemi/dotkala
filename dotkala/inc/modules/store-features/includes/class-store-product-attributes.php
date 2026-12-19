@@ -45,7 +45,13 @@ class BebanStore_Product_Attributes extends BebanStore_Shortcode_Feature {
      */
     public function get_settings() {
         $options = get_option('readystore_options', array());
-        return isset($options['feature_settings']['product_attributes']) ? $options['feature_settings']['product_attributes'] : array();
+        $settings = isset($options['feature_settings']['product_attributes']) ? $options['feature_settings']['product_attributes'] : array();
+        return array_merge(array(
+            'max_attributes'  => 6,
+            'background_color' => '#f5f5f5',
+            'label_color'     => '#333333',
+            'text_color'      => '#666666',
+        ), $settings);
     }
 
     public function get_shortcode_callback() {

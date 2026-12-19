@@ -154,17 +154,15 @@ function readysms_build_send_payload($phone, $otp, $method) {
 
 /** Best-effort client IP address. */
 function readysms_get_client_ip() {
-    $keys = ['HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR'];
-    foreach ($keys as $key) {
-        if (empty($_SERVER[$key])) {
-            continue;
-        }
-        $raw = trim((string) $_SERVER[$key]);
-        // X-Forwarded-For may contain a list; take the first valid IP.
-        foreach (explode(',', $raw) as $candidate) {
-            $candidate = trim($candidate);
-            if (filter_var($candidate, FILTER_VALIDATE_IP)) {
-                return $candidate;
+    // REMOTE_ADDR is the only header clients cannot spoof; proxy headers are
+    // opt-in through a filter so rate limits stay effective by default.
+    $candidates = [isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : ''];
+    $candidates = apply_filters('readysms_client_ip_candidates', $candidates);
+    foreach ((array) $candidates as $candidate) {
+        foreach (explode(',', (string) $candidate) as $ip) {
+            $ip = trim($ip);
+            if (filter_var($ip, FILTER_VALIDATE_IP)) {
+                return $ip;
             }
         }
     }
@@ -251,8 +249,12 @@ function readysms_safe_redirect_url($candidate, $default) {
     if (!empty($candidate)) {
         $candidate_host = wp_parse_url($candidate, PHP_URL_HOST);
         $home_host      = wp_parse_url(home_url(), PHP_URL_HOST);
-        if ($candidate_host === null || $candidate_host === $home_host) {
-            return esc_url_raw($candidate);
+        $scheme         = strtolower((string) wp_parse_url($candidate, PHP_URL_SCHEME));
+        if (($candidate_host === null || strtolower((string) $candidate_host) === strtolower((string) $home_host)) && ('' === $scheme || in_array($scheme, ['http', 'https'], true))) {
+            $safe = wp_validate_redirect(esc_url_raw($candidate), '');
+            if ($safe) {
+                return $safe;
+            }
         }
     }
     return $default;
@@ -268,7 +270,7 @@ function readysms_dispatch_otp($international_phone, $payload, $api_key) {
     $response = wp_remote_post('https://api.msgway.com/send', $args);
 
     if (is_wp_error($response)) {
-        error_log('ReadySMS dispatch WP_Error: ' . $response->get_error_message() . ' | payload=' . wp_json_encode($payload));
+        error_log('ReadySMS dispatch WP_Error: ' . $response->get_error_message());
         if (function_exists('readysms_log')) {
             readysms_log('OTP dispatch WP_Error to ' . $international_phone . ': ' . $response->get_error_message(), 'error');
         }

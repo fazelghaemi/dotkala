@@ -18,8 +18,13 @@ function readysms_debug_enabled() {
 
 /** Absolute path of the internal log file. */
 function readysms_get_log_file() {
-    $dir = wp_upload_dir();
-    return trailingslashit($dir['basedir']) . 'readysms-debug.log';
+    $dir = trailingslashit(wp_upload_dir()['basedir']) . 'readysms-logs/';
+    if (!is_dir($dir)) {
+        wp_mkdir_p($dir);
+        @file_put_contents($dir . 'index.php', "<?php\n// Silence is golden.\n");
+        @file_put_contents($dir . '.htaccess', "Require all denied\nDeny from all\n");
+    }
+    return $dir . 'debug.log';
 }
 
 /**
@@ -116,12 +121,7 @@ function readysms_get_current_redirect_to() {
         return '';
     }
     $target = esc_url_raw(wp_unslash($_GET['redirect_to']));
-    $target_host = wp_parse_url($target, PHP_URL_HOST);
-    $home_host   = wp_parse_url(home_url(), PHP_URL_HOST);
-    if ($target_host === null || $target_host === $home_host) {
-        return $target;
-    }
-    return '';
+    return readysms_safe_redirect_url($target, '');
 }
 
 /* =========================================================================
@@ -142,7 +142,7 @@ function readysms_force_checkout_login() {
     // Destination after login = the current checkout URL.
     $checkout_url = function_exists('wc_get_checkout_url') ? wc_get_checkout_url() : home_url('/');
     $login_url    = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('myaccount') : wp_login_url($checkout_url);
-    $login_url    = add_query_arg('redirect_to', rawurlencode($checkout_url), $login_url);
+    $login_url    = add_query_arg('redirect_to', $checkout_url, $login_url);
 
     readysms_log('Guest redirected from checkout to login: ' . $checkout_url, 'info');
     wp_safe_redirect($login_url);

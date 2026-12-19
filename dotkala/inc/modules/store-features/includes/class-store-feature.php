@@ -1,5 +1,7 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 /**
  * Abstract base class for all BebanStore features
  */
@@ -55,6 +57,9 @@ abstract class BebanStore_Feature {
      * Check if the feature is enabled
      */
     public function is_enabled() {
+        if (!class_exists('WooCommerce')) {
+            return false;
+        }
         return isset($this->options[$this->feature_id]) && $this->options[$this->feature_id];
     }
 

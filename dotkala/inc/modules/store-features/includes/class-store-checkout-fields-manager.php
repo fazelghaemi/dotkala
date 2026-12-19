@@ -178,6 +178,9 @@ class BebanStore_Checkout_Fields_Manager extends BebanStore_Feature {
      * Validate checkout fields
      */
     public function validate_checkout_fields() {
+        if (!function_exists('WC') || !WC()->checkout || !WC()->cart) {
+            return;
+        }
         $settings = $this->get_settings();
         
         // Get checkout fields using the correct WooCommerce method
@@ -190,7 +193,9 @@ class BebanStore_Checkout_Fields_Manager extends BebanStore_Feature {
 
             // Check if billing fields exist and are required
             if (isset($checkout_fields['billing']) && isset($checkout_fields['billing'][$field])) {
-                if (empty($_POST['billing_' . $field])) {
+                $billing_key = 'billing_' . $field;
+                $billing_value = isset($_POST[$billing_key]) ? trim((string) wp_unslash($_POST[$billing_key])) : '';
+                if ('' === $billing_value) {
                     $field_label = $checkout_fields['billing'][$field]['label'] ?? $field;
                     wc_add_notice(
                         sprintf(__('لطفا فیلد %s را در بخش اطلاعات صورتحساب پر کنید.', 'readystore'), $field_label),
@@ -203,7 +208,9 @@ class BebanStore_Checkout_Fields_Manager extends BebanStore_Feature {
             if (isset($checkout_fields['shipping']) && isset($checkout_fields['shipping'][$field])) {
                 // Only validate shipping if shipping is needed
                 if (WC()->cart->needs_shipping()) {
-                    if (empty($_POST['shipping_' . $field])) {
+                    $shipping_key = 'shipping_' . $field;
+                    $shipping_value = isset($_POST[$shipping_key]) ? trim((string) wp_unslash($_POST[$shipping_key])) : '';
+                    if ('' === $shipping_value) {
                         $field_label = $checkout_fields['shipping'][$field]['label'] ?? $field;
                         wc_add_notice(
                             sprintf(__('لطفا فیلد %s را در بخش اطلاعات ارسال پر کنید.', 'readystore'), $field_label),

@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 /**
  * Tracking Code Feature
  * 
@@ -147,11 +150,16 @@ class BebanStore_Tracking_Code extends BebanStore_Feature {
      * Save tracking code (old WooCommerce)
      */
     public function save_tracking_code($order_id) {
+        // The WooCommerce order edit screen already verifies capability and nonce;
+        // also bail out on non-admin/autosave contexts.
+        if (!is_admin() || wp_doing_autosave()) {
+            return;
+        }
         if (isset($_POST['_beban_tracking_code'])) {
-            update_post_meta($order_id, '_beban_tracking_code', sanitize_text_field($_POST['_beban_tracking_code']));
+            update_post_meta($order_id, '_beban_tracking_code', sanitize_text_field(wp_unslash($_POST['_beban_tracking_code'])));
         }
         if (isset($_POST['_beban_postal_center'])) {
-            update_post_meta($order_id, '_beban_postal_center', sanitize_text_field($_POST['_beban_postal_center']));
+            update_post_meta($order_id, '_beban_postal_center', sanitize_text_field(wp_unslash($_POST['_beban_postal_center'])));
         }
     }
 
@@ -159,11 +167,21 @@ class BebanStore_Tracking_Code extends BebanStore_Feature {
      * Save tracking code (new WooCommerce with HPOS)
      */
     public function save_tracking_code_new($order, $updated_props) {
+        // This hook fires on every order save (checkout, payment callbacks, REST).
+        // Only accept meta-box input from authenticated admin order screens.
+        if (!is_admin() || wp_doing_autosave() || !is_object($order) || !method_exists($order, 'get_id')) {
+            return;
+        }
+        if (!current_user_can('edit_shop_orders')) {
+            return;
+        }
         if (isset($_POST['_beban_tracking_code'])) {
-            $order->update_meta_data('_beban_tracking_code', sanitize_text_field($_POST['_beban_tracking_code']));
+            $order->update_meta_data('_beban_tracking_code', sanitize_text_field(wp_unslash($_POST['_beban_tracking_code'])));
+            $order->save_meta_data();
         }
         if (isset($_POST['_beban_postal_center'])) {
-            $order->update_meta_data('_beban_postal_center', sanitize_text_field($_POST['_beban_postal_center']));
+            $order->update_meta_data('_beban_postal_center', sanitize_text_field(wp_unslash($_POST['_beban_postal_center'])));
+            $order->save_meta_data();
         }
     }
 

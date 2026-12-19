@@ -318,7 +318,7 @@ function dotkala_customize_register( $wp_customize ) {
 		'dotkala_shop_columns',
 		array(
 			'default'           => $defaults['shop_columns'],
-			'sanitize_callback' => 'dotkala_sanitize_number',
+			'sanitize_callback' => 'dotkala_sanitize_select',
 		)
 	);
 	$wp_customize->add_control(
@@ -441,7 +441,7 @@ function dotkala_customize_register( $wp_customize ) {
 		'dotkala_footer_columns',
 		array(
 			'default'           => $defaults['footer_columns'],
-			'sanitize_callback' => 'dotkala_sanitize_number',
+			'sanitize_callback' => 'dotkala_sanitize_select',
 		)
 	);
 	$wp_customize->add_control(

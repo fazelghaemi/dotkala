@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * Shop toolbar: result count, ordering, view mode and filter toggle.
  *

@@ -29,6 +29,7 @@ function dotkala_admin_assets( $hook ) {
 	if ( 'toplevel_page_dotkala-settings' !== $hook ) {
 		return;
 	}
+	wp_enqueue_media();
 	wp_enqueue_script( 'dotkala-admin-dashboard', DOTKALA_URI . '/assets/js/admin-dashboard.js', array(), DOTKALA_VERSION, true );
 	wp_localize_script(
 		'dotkala-admin-dashboard',
@@ -39,9 +40,13 @@ function dotkala_admin_assets( $hook ) {
 			'loading'      => __( 'Loading settings…', 'dotkala' ),
 			'loadingError' => __( 'The settings could not be loaded. Please try again.', 'dotkala' ),
 			'saving'       => __( 'Saving settings…', 'dotkala' ),
+			'unsavedChanges' => __( 'You have unsaved changes. Leave without saving?', 'dotkala' ),
 			'saved'        => __( 'Settings saved.', 'dotkala' ),
 			'saveError'    => __( 'Settings could not be saved. Please try again.', 'dotkala' ),
 			'downloadReady' => __( 'Your download is ready.', 'dotkala' ),
+			'chooseImage' => __( 'Choose image', 'dotkala' ),
+			'useImage' => __( 'Use image', 'dotkala' ),
+			'mediaError' => __( 'The selected image is invalid or the media library is unavailable.', 'dotkala' ),
 		)
 	);
 }
@@ -186,6 +191,7 @@ function dotkala_admin_dashboard() {
 		return;
 	}
 	$sections = array(
+		array( __( 'General', 'dotkala' ), 'general', 'Settings, Fine Tuning/settings.svg' ),
 		array( __( 'Design and colors', 'dotkala' ), 'design', 'Design, Tools/palette.svg' ),
 		array( __( 'Header', 'dotkala' ), 'header', 'Settings, Fine Tuning/widget.svg' ),
 		array( __( 'Shop', 'dotkala' ), 'shop', 'Shopping, Ecommerce/shop.svg' ),
@@ -198,6 +204,11 @@ function dotkala_admin_dashboard() {
 	<div class="wrap dk-admin" dir="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>" data-routes="<?php echo esc_attr( wp_json_encode( dotkala_admin_routes() ) ); ?>">
 		<header class="dk-admin-header">
 			<div><span class="dk-admin-mark" style="--dk-icon:url('<?php echo esc_url( dotkala_admin_icon_url( 'Shopping, Ecommerce/shop.svg' ) ); ?>')" aria-hidden="true"></span><h1><?php esc_html_e( 'Dotkala', 'dotkala' ); ?></h1><p><?php esc_html_e( 'Theme settings and features', 'dotkala' ); ?></p></div>
+			<div class="dk-admin-search">
+				<label class="screen-reader-text" for="dk-admin-search"><?php esc_html_e( 'Search settings', 'dotkala' ); ?></label>
+				<input id="dk-admin-search" type="search" placeholder="<?php echo esc_attr__( 'Search settings', 'dotkala' ); ?>" autocomplete="off">
+				<kbd>Ctrl K</kbd>
+			</div>
 			<a class="button button-primary" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View site', 'dotkala' ); ?></a>
 		</header>
 		<div class="dk-admin-layout">
@@ -227,8 +238,6 @@ function dotkala_admin_dashboard() {
 					<?php dotkala_admin_options_form( $current_section ); ?>
 				<?php else : ?>
 				<div class="dk-admin-welcome"><div><h2><?php esc_html_e( 'Welcome to Dotkala', 'dotkala' ); ?></h2><p><?php esc_html_e( 'Manage your storefront and its built-in tools from one place.', 'dotkala' ); ?></p></div><span class="dk-admin-version"><?php echo esc_html( DOTKALA_VERSION ); ?></span></div>
-				<label class="dk-admin-search-label" for="dk-admin-search"><?php esc_html_e( 'Search settings', 'dotkala' ); ?></label>
-				<input id="dk-admin-search" type="search" placeholder="<?php echo esc_attr__( 'Search settings', 'dotkala' ); ?>" oninput="document.querySelectorAll('.dk-admin-link').forEach(function(a){a.hidden=!a.textContent.toLocaleLowerCase().includes(this.value.toLocaleLowerCase())}.bind(this))">
 				<h2><?php esc_html_e( 'Built-in features', 'dotkala' ); ?></h2>
 				<div class="dk-admin-grid">
 				<?php

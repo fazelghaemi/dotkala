@@ -28,8 +28,17 @@ function dotkala_product_extras_fields() {
 add_action( 'woocommerce_product_options_general_product_data', 'dotkala_product_extras_fields' );
 
 function dotkala_save_product_extras( $product ) {
+	if ( ! $product instanceof WC_Product || wp_doing_autosave() ) {
+		return;
+	}
+
+	if ( ! current_user_can( 'edit_product', $product->get_id() ) ) {
+		return;
+	}
+
 	if ( isset( $_POST['_dotkala_video_url'] ) ) {
-		$product->update_meta_data( '_dotkala_video_url', esc_url_raw( wp_unslash( $_POST['_dotkala_video_url'] ) ) );
+		$video_url = esc_url_raw( wp_unslash( $_POST['_dotkala_video_url'] ) );
+		$product->update_meta_data( '_dotkala_video_url', $video_url );
 	}
 	if ( isset( $_POST['_dotkala_size_guide'] ) ) {
 		$product->update_meta_data( '_dotkala_size_guide', wp_kses_post( wp_unslash( $_POST['_dotkala_size_guide'] ) ) );

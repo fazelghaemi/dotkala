@@ -47,15 +47,15 @@
 	}
 
 	function seedList(name) {
-		var cookie = getCookie('dotkala_' + name).split(',').map(Number).filter(Boolean);
 		var server = (data[name] || []).map(Number).filter(Boolean);
-		var merged = [];
-		server.concat(cookie).forEach(function (id) {
-			if (merged.indexOf(id) === -1) {
-				merged.push(id);
-			}
-		});
-		return merged;
+
+		// Signed-in lists live in user meta; a stale device cookie must not
+		// resurrect items the shopper already removed.
+		if (data.isLoggedIn || server.length) {
+			return server;
+		}
+
+		return getCookie('dotkala_' + name).split(',').map(Number).filter(Boolean);
 	}
 
 	var lists = {
@@ -126,7 +126,8 @@
 	/* ---------------------------------------------------------------
 	 * Notifications
 	 * --------------------------------------------------------------- */
-	function notify(message, type) {
+	function notify(message, type, action, options) {
+		options = options || {};
 		var container = qs('.dk-toasts');
 
 		if (!container) {
@@ -137,17 +138,300 @@
 			document.body.appendChild(container);
 		}
 
+		var wooOptions = options.woo ? (settings.wooNotice || {}) : null;
+		var mobile = window.matchMedia && window.matchMedia('(max-width: 782px)').matches;
+		var position = wooOptions ? (mobile ? wooOptions.mobilePosition : wooOptions.desktopPosition) : 'bottom-center';
+		var validPositions = ['bottom-right', 'bottom-left', 'bottom-center', 'top-right', 'top-left', 'top-center', 'center'];
+		if (validPositions.indexOf(position) === -1) {
+			position = 'bottom-center';
+		}
+		container.className = 'dk-toasts dk-toasts--' + position;
+
 		var toast = document.createElement('div');
-		toast.className = 'dk-toast' + (type === 'error' ? ' dk-toast--error' : '');
+		var entrance = wooOptions ? wooOptions.transitionIn : '';
+		var validEntrances = ['slide', 'fade', 'fade-top', 'fade-bottom', 'fade-right', 'fade-left', 'bounce-top', 'bounce-bottom', 'flip'];
+		if (validEntrances.indexOf(entrance) === -1) {
+			entrance = 'slide';
+		}
+		toast.className = 'dk-toast' + (type === 'error' ? ' dk-toast--error' : '') + (wooOptions ? ' dk-toast--woo dk-toast--in-' + entrance : '');
+		if (wooOptions && wooOptions.drag) {
+			toast.classList.add('dk-toast--draggable');
+		}
+		if (wooOptions && wooOptions.closeOnClick) {
+			toast.classList.add('dk-toast--clickable');
+		}
 		toast.textContent = message;
+		if (action && action.href && action.label) {
+			var link = document.createElement('a');
+			link.className = 'dk-toast__action';
+			link.href = action.href;
+			link.textContent = action.label;
+			toast.appendChild(link);
+		}
+		var configuredTimeout = wooOptions ? Number(mobile ? wooOptions.mobileTimeout : wooOptions.desktopTimeout) : 0;
+		var timeout = wooOptions ? (isFinite(configuredTimeout) ? Math.max(0, configuredTimeout) * 1000 : 4000) : 2600;
+		var progress = null;
+		if (wooOptions && wooOptions.progressBar && timeout > 0) {
+			progress = document.createElement('span');
+			progress.className = 'dk-toast__progress';
+			progress.setAttribute('aria-hidden', 'true');
+			toast.appendChild(progress);
+		}
+		if (wooOptions && wooOptions.closeButton) {
+			var closeButton = document.createElement('button');
+			closeButton.className = 'dk-toast__close';
+			closeButton.type = 'button';
+			closeButton.setAttribute('aria-label', strings.close || 'Close');
+			closeButton.textContent = '\u00d7';
+			toast.appendChild(closeButton);
+		}
 		container.appendChild(toast);
 
-		window.setTimeout(function () {
+		var timer = null;
+		var remaining = timeout;
+		var startedAt = 0;
+		function dismiss() {
+			if (toast.classList.contains('is-leaving')) {
+				return;
+			}
+			window.clearTimeout(timer);
+			var exit = wooOptions ? wooOptions.transitionOut : '';
+			var validExits = ['fade', 'fade-top', 'fade-bottom', 'fade-right', 'fade-left', 'flip'];
+			if (validExits.indexOf(exit) === -1) {
+				exit = 'fade';
+			}
 			toast.classList.add('is-leaving');
+			if (wooOptions) {
+				toast.classList.add('dk-toast--out-' + exit);
+			}
 			window.setTimeout(function () {
 				toast.remove();
 			}, 300);
-		}, 2600);
+		}
+		toast.dkDismiss = dismiss;
+		function startTimer() {
+			if (remaining <= 0 || timer !== null) {
+				return;
+			}
+			startedAt = Date.now();
+			if (progress) {
+				progress.style.transitionDuration = remaining + 'ms';
+				window.requestAnimationFrame(function () {
+					progress.style.transform = 'scaleX(0)';
+				});
+			}
+			timer = window.setTimeout(dismiss, remaining);
+		}
+		function pauseTimer() {
+			if (timer === null) {
+				return;
+			}
+			window.clearTimeout(timer);
+			timer = null;
+			remaining = Math.max(0, remaining - (Date.now() - startedAt));
+			if (progress) {
+				progress.style.transitionDuration = '0ms';
+				progress.style.transform = 'scaleX(' + (remaining / timeout) + ')';
+			}
+		}
+		if (timeout > 0) {
+			startTimer();
+		}
+		if (wooOptions && wooOptions.pauseOnHover) {
+			on(toast, 'mouseenter', pauseTimer);
+			on(toast, 'mouseleave', startTimer);
+			on(toast, 'focusin', pauseTimer);
+			on(toast, 'focusout', function (event) {
+				if (!toast.contains(event.relatedTarget)) {
+					startTimer();
+				}
+			});
+		}
+		if (wooOptions && wooOptions.closeButton) {
+			on(toast.querySelector('.dk-toast__close'), 'click', dismiss);
+		}
+		if (wooOptions && wooOptions.closeOnClick) {
+			on(toast, 'click', function (event) {
+				if (!event.target.closest('a, button')) {
+					dismiss();
+				}
+			});
+		}
+		if (wooOptions && wooOptions.drag) {
+			var dragStart = null;
+			on(toast, 'pointerdown', function (event) {
+				dragStart = event.clientX;
+			});
+			on(toast, 'pointerup', function (event) {
+				if (dragStart !== null && Math.abs(event.clientX - dragStart) > 60) {
+					dismiss();
+				}
+				dragStart = null;
+			});
+			on(toast, 'pointercancel', function () {
+				dragStart = null;
+			});
+		}
+		if (wooOptions && wooOptions.closeOnEscape && !document.documentElement.hasAttribute('data-dk-notice-escape')) {
+			document.documentElement.setAttribute('data-dk-notice-escape', 'true');
+			on(document, 'keydown', function (event) {
+				if (event.key === 'Escape') {
+					var latestNotice = qs('.dk-toast--woo:not(.is-leaving)', container);
+					if (latestNotice && typeof latestNotice.dkDismiss === 'function') {
+						latestNotice.dkDismiss();
+					}
+				}
+			});
+		}
+	}
+
+	function replaceWooNotices(scope) {
+		if (!settings.wooNoticesToast || !scope || !scope.querySelectorAll) {
+			return;
+		}
+		qsa('.woocommerce-message, .woocommerce-error, .woocommerce-info', scope).forEach(function (notice) {
+			if (notice.getAttribute('data-dk-toasted') === 'true') {
+				return;
+			}
+			notice.setAttribute('data-dk-toasted', 'true');
+			var type = notice.classList.contains('woocommerce-error') ? 'error' : 'success';
+			var action = qs('a[href]', notice);
+			var actionData = null;
+			if (action) {
+				var actionUrl;
+				try {
+					actionUrl = new URL(action.href, window.location.href);
+				} catch (error) {
+					actionUrl = null;
+				}
+				if (actionUrl && actionUrl.origin === window.location.origin) {
+					actionData = { href: actionUrl.href, label: action.textContent.trim() };
+				}
+			}
+			notify(notice.textContent.trim(), type, actionData, { woo: true });
+			notice.remove();
+		});
+	}
+
+	if (settings.wooNoticesToast) {
+		replaceWooNotices(document);
+		var noticeObserver = new MutationObserver(function (mutations) {
+			mutations.forEach(function (mutation) {
+				Array.prototype.forEach.call(mutation.addedNodes, function (node) {
+					if (node.nodeType === 1) {
+						if (node.matches('.woocommerce-message, .woocommerce-error, .woocommerce-info')) {
+							replaceWooNotices(node.parentNode || document);
+						} else {
+							replaceWooNotices(node);
+						}
+					}
+				});
+			});
+		});
+		noticeObserver.observe(document.body, { childList: true, subtree: true });
+	}
+
+	var announcementBar = qs('[data-dk-topbar]');
+	if (announcementBar) {
+		function showAnnouncementBar() {
+			announcementBar.classList.remove('is-pending');
+			announcementBar.classList.add('is-visible');
+			announcementBar.setAttribute('aria-hidden', 'false');
+			updateAnnouncementMarquee();
+		}
+		function updateAnnouncementMarquee() {
+			qsa('[data-dk-marquee]', announcementBar).forEach(function (message) {
+				message.classList.toggle('is-overflowing', message.scrollWidth > message.clientWidth + 4);
+			});
+		}
+		qsa('[data-dk-topbar-slider]', announcementBar).forEach(function (slider) {
+			var slides = qsa('.dk-topbar__slide, .dk-topbar__text-slide', slider);
+			if (slides.length < 2) {
+				return;
+			}
+			if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				return;
+			}
+			var delay = Math.max(800, parseInt(slider.getAttribute('data-slide-delay'), 10) || 3000);
+			var current = 0;
+			var isText = slider.classList.contains('dk-topbar__text-slider');
+			var track = qs(isText ? '.dk-topbar__text-slides' : '.dk-topbar__slides', slider);
+			var paused = false;
+			if (!track) {
+				return;
+			}
+			window.setInterval(function () {
+				if (paused) {
+					return;
+				}
+				current = (current + 1) % slides.length;
+				slides.forEach(function (slide, index) {
+					var active = index === current;
+					slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+					qsa('a[href]', slide).forEach(function (link) {
+						if (active) {
+							link.removeAttribute('tabindex');
+						} else {
+							link.setAttribute('tabindex', '-1');
+						}
+					});
+				});
+				if (isText) {
+					track.style.transform = 'translateY(-' + (current * slides[0].getBoundingClientRect().height) + 'px)';
+				} else if (slider.classList.contains('dk-topbar__slider--fade')) {
+					slides.forEach(function (slide, index) {
+						slide.classList.toggle('is-active', index === current);
+					});
+				} else {
+					track.style.transform = 'translateX(-' + (current * 100) + '%)';
+				}
+			}, delay);
+			on(slider, 'mouseenter', function () { paused = true; });
+			on(slider, 'mouseleave', function () { paused = false; });
+			on(slider, 'focusin', function () { paused = true; });
+			on(slider, 'focusout', function (event) {
+				if (!slider.contains(event.relatedTarget)) {
+					paused = false;
+				}
+			});
+		});
+		var announcementDelay = parseInt(announcementBar.getAttribute('data-display-delay'), 10) || 0;
+		if (announcementDelay > 0) {
+			window.setTimeout(showAnnouncementBar, announcementDelay);
+		} else {
+			showAnnouncementBar();
+		}
+		on(window, 'resize', updateAnnouncementMarquee);
+		on(announcementBar.querySelector('[data-dk-topbar-close]'), 'click', function () {
+			if (announcementBar.getAttribute('data-remember-close') === '1') {
+				var rememberHours = Math.max(1, Math.min(720, parseInt(announcementBar.getAttribute('data-close-hours'), 10) || 24));
+				document.cookie = 'dotkala_topbar_closed=1; path=/; max-age=' + (rememberHours * 60 * 60) + '; SameSite=Lax';
+			}
+			announcementBar.setAttribute('aria-hidden', 'true');
+			announcementBar.classList.add('is-dismissed');
+			if (document.body.classList.contains('dk-topbar-sticky')) {
+				document.body.classList.add('dk-topbar-dismissed');
+			}
+			window.setTimeout(function () {
+				announcementBar.remove();
+			}, 300);
+		});
+	}
+
+	var pagePreloader = qs('[data-dk-preloader]');
+	if (pagePreloader) {
+		var hidePreloader = function () {
+			pagePreloader.classList.add('is-hidden');
+			window.setTimeout(function () {
+				pagePreloader.remove();
+			}, 250);
+		};
+		if (document.readyState === 'complete') {
+			hidePreloader();
+		} else {
+			on(window, 'load', hidePreloader, { once: true });
+			window.setTimeout(hidePreloader, 5000);
+		}
 	}
 
 	/* ---------------------------------------------------------------
@@ -334,7 +618,7 @@
 		modal.setAttribute('aria-hidden', 'true');
 		modal.innerHTML =
 			'<div class="dk-modal__backdrop" data-dk-close-modal></div>' +
-			'<div class="dk-modal__dialog" role="dialog" aria-modal="true" aria-label="Product details" tabindex="-1">' +
+			'<div class="dk-modal__dialog" role="dialog" aria-modal="true" aria-label="' + (strings.productDetails || 'Product details') + '" tabindex="-1">' +
 			'<button type="button" class="dk-modal__close" data-dk-close-modal aria-label="' + (strings.close || 'Close') + '">' + icon('close') + '</button>' +
 			'<div class="dk-modal__content"></div>' +
 			'</div>';
@@ -497,13 +781,13 @@
 			var minus = document.createElement('button');
 			minus.type = 'button';
 			minus.className = 'dk-qty-btn dk-qty-btn--minus';
-			minus.setAttribute('aria-label', 'Decrease quantity');
+			minus.setAttribute('aria-label', strings.decreaseQty || 'Decrease quantity');
 			minus.innerHTML = icon('minus');
 
 			var plus = document.createElement('button');
 			plus.type = 'button';
 			plus.className = 'dk-qty-btn dk-qty-btn--plus';
-			plus.setAttribute('aria-label', 'Increase quantity');
+			plus.setAttribute('aria-label', strings.increaseQty || 'Increase quantity');
 			plus.innerHTML = icon('plus');
 
 			wrapper.insertBefore(minus, input);

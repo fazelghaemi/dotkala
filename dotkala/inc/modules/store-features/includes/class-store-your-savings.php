@@ -219,9 +219,11 @@ class BebanStore_Your_Savings extends BebanStore_Feature {
      * AJAX update for "Your Savings" in the cart
      */
     public function ajax_update_cart_savings() {
-        // Verify nonce
-        if (!wp_verify_nonce($_POST['nonce'], 'beban_savings_nonce')) {
-            wp_send_json_error('Invalid nonce');
+        // Verify nonce (also requires WooCommerce cart below).
+        check_ajax_referer('beban_savings_nonce', 'nonce');
+
+        if (!function_exists('WC') || !WC()->cart) {
+            wp_send_json_error('WooCommerce is not active.');
         }
         
         $savings = $this->calculate_cart_savings();

@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 /**
  * Cleanup for Dotkala story data.
  * Removes plugin options + rolling analytics totals. Story posts are preserved.

@@ -1147,3 +1147,408 @@ msgid "%s product"
 msgid_plural "%s products"
 msgstr[0] "%s محصول"
 msgstr[1] "%s محصول"
+
+msgid "Add at least one image to the top bar slider."
+msgstr "حداقل یک تصویر به اسلایدر نوار اعلان اضافه کنید."
+
+msgid "Add at least one text item to the top bar slider."
+msgstr "حداقل یک آیتم متنی به اسلایدر نوار اعلان اضافه کنید."
+
+msgid "Add item"
+msgstr "افزودن آیتم"
+
+msgid "All devices"
+msgstr "همهٔ دستگاه‌ها"
+
+msgid "Allow dismissing WooCommerce notices by dragging"
+msgstr "اجازهٔ بستن اعلان ووکامرس با کشیدن"
+
+msgid "Alternative text"
+msgstr "متن جایگزین"
+
+msgid "Bottom center"
+msgstr "پایین وسط"
+
+msgid "Bottom left"
+msgstr "پایین چپ"
+
+msgid "Bottom right"
+msgstr "پایین راست"
+
+msgid "Bounce from bottom"
+msgstr "جهش از پایین"
+
+msgid "Bounce from top"
+msgstr "جهش از بالا"
+
+msgid "Center of screen"
+msgstr "وسط صفحه"
+
+msgid "Center top bar text"
+msgstr "وسط‌چین کردن متن نوار اعلان"
+
+msgid "Choose image"
+msgstr "انتخاب تصویر"
+
+msgid "Close WooCommerce notice when clicked"
+msgstr "بستن اعلان ووکامرس با کلیک"
+
+msgid "Close WooCommerce notices with Escape"
+msgstr "بستن اعلان ووکامرس با کلید Escape"
+
+msgid "Close announcement bar"
+msgstr "بستن نوار اعلان"
+
+msgid "Contain"
+msgstr "نمایش کامل"
+
+msgid "Cover"
+msgstr "پوشش"
+
+msgid "Desktop image"
+msgstr "تصویر دسکتاپ"
+
+msgid "Desktop only"
+msgstr "فقط دسکتاپ"
+
+msgid "Dots"
+msgstr "نقطه‌ای"
+
+msgid "Double ring"
+msgstr "حلقهٔ دوتایی"
+
+msgid "Each image slider item needs a desktop or mobile image."
+msgstr "برای هر آیتم اسلایدر، تصویر دسکتاپ یا موبایل انتخاب کنید."
+
+msgid "Enable page preloader"
+msgstr "فعال‌سازی پیش‌بارگذار صفحه"
+
+msgid "Enable top bar"
+msgstr "فعال‌سازی نوار اعلان"
+
+msgid "Fade"
+msgstr "محو شدن"
+
+msgid "Fade from bottom"
+msgstr "محو از پایین"
+
+msgid "Fade from left"
+msgstr "محو از چپ"
+
+msgid "Fade from right"
+msgstr "محو از راست"
+
+msgid "Fade from top"
+msgstr "محو از بالا"
+
+msgid "Fade to bottom"
+msgstr "محو به پایین"
+
+msgid "Fade to left"
+msgstr "محو به چپ"
+
+msgid "Fade to right"
+msgstr "محو به راست"
+
+msgid "Fade to top"
+msgstr "محو به بالا"
+
+msgid "Favicon image"
+msgstr "تصویر فاوآیکون"
+
+msgid "Full-width image slider"
+msgstr "اسلایدر تصویر تمام‌عرض"
+
+msgid "General"
+msgstr "عمومی"
+
+msgid "Hide top bar on content IDs"
+msgstr "پنهان‌کردن نوار اعلان در شناسه‌های محتوا"
+
+msgid "Hide top bar on product categories or tags"
+msgstr "پنهان‌کردن نوار اعلان در دسته‌ها یا برچسب‌های محصول"
+
+msgid "Hide top bar on selected page types"
+msgstr "پنهان‌کردن نوار اعلان در نوع صفحات انتخاب‌شده"
+
+msgid "Horizontal flip"
+msgstr "چرخش افقی"
+
+msgid "Hours to keep the top bar closed"
+msgstr "مدت بسته‌ماندن نوار اعلان (ساعت)"
+
+msgid "Icon image"
+msgstr "تصویر آیکن"
+
+msgid "Left center"
+msgstr "وسط چپ"
+
+msgid "Link"
+msgstr "پیوند"
+
+msgid "Loading page"
+msgstr "در حال بارگذاری صفحه"
+
+msgid "Mobile and tablet only"
+msgstr "فقط موبایل و تبلت"
+
+msgid "Mobile image"
+msgstr "تصویر موبایل"
+
+msgid "Open top bar links in a new tab"
+msgstr "بازکردن پیوندهای نوار اعلان در زبانهٔ جدید"
+
+msgid "Original size"
+msgstr "اندازهٔ اصلی"
+
+msgid "Parskala slide"
+msgstr "اسلاید پارس‌کالا"
+
+msgid "Pause WooCommerce notice on hover"
+msgstr "توقف زمان اعلان ووکامرس هنگام بردن نشانگر روی آن"
+
+msgid "Please enter a valid color."
+msgstr "یک رنگ معتبر وارد کنید."
+
+msgid "Please enter a valid number."
+msgstr "یک عدد معتبر وارد کنید."
+
+msgid "Please select a valid image."
+msgstr "یک تصویر معتبر انتخاب کنید."
+
+msgid "Please select a valid option."
+msgstr "یک گزینهٔ معتبر انتخاب کنید."
+
+msgid "Preloader background color"
+msgstr "رنگ پس‌زمینهٔ پیش‌بارگذار"
+
+msgid "Preloader color"
+msgstr "رنگ پیش‌بارگذار"
+
+msgid "Preloader image"
+msgstr "تصویر پیش‌بارگذار"
+
+msgid "Preloader image bottom margin (px)"
+msgstr "فاصلهٔ پایین تصویر پیش‌بارگذار (پیکسل)"
+
+msgid "Preloader image height (px)"
+msgstr "ارتفاع تصویر پیش‌بارگذار (پیکسل)"
+
+msgid "Preloader image left margin (px)"
+msgstr "فاصلهٔ چپ تصویر پیش‌بارگذار (پیکسل)"
+
+msgid "Preloader image right margin (px)"
+msgstr "فاصلهٔ راست تصویر پیش‌بارگذار (پیکسل)"
+
+msgid "Preloader image top margin (px)"
+msgstr "فاصلهٔ بالای تصویر پیش‌بارگذار (پیکسل)"
+
+msgid "Preloader image width (px)"
+msgstr "عرض تصویر پیش‌بارگذار (پیکسل)"
+
+msgid "Preloader style"
+msgstr "سبک پیش‌بارگذار"
+
+msgid "Pulse"
+msgstr "ضربانی"
+
+msgid "Remember closing the top bar"
+msgstr "به‌خاطر سپردن بستن نوار اعلان"
+
+msgid "Remove image"
+msgstr "حذف تصویر"
+
+msgid "Remove item"
+msgstr "حذف آیتم"
+
+msgid "Responsive image or GIF"
+msgstr "تصویر یا GIF واکنش‌گرا"
+
+msgid "Retina favicon image"
+msgstr "تصویر فاوآیکون رتینا"
+
+msgid "Right center"
+msgstr "وسط راست"
+
+msgid "Scroll long top bar message"
+msgstr "حرکت‌دادن متن بلند نوار اعلان"
+
+msgid "Select a desktop or mobile image for the top bar."
+msgstr "برای نوار اعلان، تصویر دسکتاپ یا موبایل انتخاب کنید."
+
+msgid "Show WooCommerce notice close button"
+msgstr "نمایش دکمهٔ بستن اعلان ووکامرس"
+
+msgid "Show WooCommerce notice progress bar"
+msgstr "نمایش نوار پیشرفت اعلان ووکامرس"
+
+msgid "Show WooCommerce notices as toasts"
+msgstr "نمایش پیام‌های ووکامرس به‌صورت اعلان"
+
+msgid "Show top bar action button"
+msgstr "نمایش دکمهٔ اقدام نوار اعلان"
+
+msgid "Show top bar close button"
+msgstr "نمایش دکمهٔ بستن نوار اعلان"
+
+msgid "Show top bar on desktop only (legacy)"
+msgstr "نمایش نوار اعلان فقط در دسکتاپ (قدیمی)"
+
+msgid "Show top bar on homepage only (legacy)"
+msgstr "نمایش نوار اعلان فقط در صفحهٔ نخست (قدیمی)"
+
+msgid "Slide"
+msgstr "اسلاید"
+
+msgid "Spinner"
+msgstr "چرخان"
+
+msgid "Sticky top bar"
+msgstr "چسبان‌کردن نوار اعلان"
+
+msgid "Stretch"
+msgstr "کشیده"
+
+msgid "Text"
+msgstr "متن"
+
+msgid "The selected image is invalid or the media library is unavailable."
+msgstr "تصویر انتخاب‌شده نامعتبر است یا کتابخانهٔ رسانه در دسترس نیست."
+
+msgid "Top bar background color"
+msgstr "رنگ پس‌زمینهٔ نوار اعلان"
+
+msgid "Top bar background image (legacy)"
+msgstr "تصویر پس‌زمینهٔ نوار اعلان (قدیمی)"
+
+msgid "Top bar button background color"
+msgstr "رنگ پس‌زمینهٔ دکمهٔ نوار اعلان"
+
+msgid "Top bar button link"
+msgstr "پیوند دکمهٔ نوار اعلان"
+
+msgid "Top bar button text"
+msgstr "متن دکمهٔ نوار اعلان"
+
+msgid "Top bar button text color"
+msgstr "رنگ متن دکمهٔ نوار اعلان"
+
+msgid "Top bar close button color"
+msgstr "رنگ دکمهٔ بستن نوار اعلان"
+
+msgid "Top bar content type"
+msgstr "نوع محتوای نوار اعلان"
+
+msgid "Top bar desktop height (px)"
+msgstr "ارتفاع نوار اعلان در دسکتاپ (پیکسل)"
+
+msgid "Top bar desktop image or GIF"
+msgstr "تصویر یا GIF نوار اعلان در دسکتاپ"
+
+msgid "Top bar device visibility"
+msgstr "دستگاه‌های نمایش نوار اعلان"
+
+msgid "Top bar display delay (ms)"
+msgstr "تأخیر نمایش نوار اعلان (میلی‌ثانیه)"
+
+msgid "Top bar image alternative text"
+msgstr "متن جایگزین تصویر نوار اعلان"
+
+msgid "Top bar image background color"
+msgstr "رنگ پس‌زمینهٔ تصویر نوار اعلان"
+
+msgid "Top bar image fit"
+msgstr "نحوهٔ نمایش تصویر نوار اعلان"
+
+msgid "Top bar image link"
+msgstr "پیوند تصویر نوار اعلان"
+
+msgid "Top bar image position"
+msgstr "جایگاه تصویر نوار اعلان"
+
+msgid "Top bar image slide duration (ms)"
+msgstr "مدت انیمیشن اسلاید تصویر نوار اعلان (میلی‌ثانیه)"
+
+msgid "Top bar image slide interval (ms)"
+msgstr "فاصلهٔ تعویض اسلاید تصویر نوار اعلان (میلی‌ثانیه)"
+
+msgid "Top bar image slider effect"
+msgstr "افکت اسلایدر تصویر نوار اعلان"
+
+msgid "Top bar image slider items"
+msgstr "آیتم‌های اسلایدر تصویر نوار اعلان"
+
+msgid "Top bar message scroll speed (seconds)"
+msgstr "سرعت حرکت متن نوار اعلان (ثانیه)"
+
+msgid "Top bar mobile height (px)"
+msgstr "ارتفاع نوار اعلان در موبایل (پیکسل)"
+
+msgid "Top bar mobile image or GIF"
+msgstr "تصویر یا GIF نوار اعلان در موبایل"
+
+msgid "Top bar open and close animation duration (ms)"
+msgstr "مدت انیمیشن باز و بسته‌شدن نوار اعلان (میلی‌ثانیه)"
+
+msgid "Top bar text color"
+msgstr "رنگ متن نوار اعلان"
+
+msgid "Top bar text slide duration (ms)"
+msgstr "مدت انیمیشن متن نوار اعلان (میلی‌ثانیه)"
+
+msgid "Top bar text slide interval (ms)"
+msgstr "فاصلهٔ تعویض متن نوار اعلان (میلی‌ثانیه)"
+
+msgid "Top bar text slider height (px)"
+msgstr "ارتفاع اسلایدر متنی نوار اعلان (پیکسل)"
+
+msgid "Top bar text slider items"
+msgstr "آیتم‌های اسلایدر متنی نوار اعلان"
+
+msgid "Top bar z-index"
+msgstr "لایهٔ نمایش نوار اعلان (z-index)"
+
+msgid "Top center"
+msgstr "بالا وسط"
+
+msgid "Top left"
+msgstr "بالا چپ"
+
+msgid "Top right"
+msgstr "بالا راست"
+
+msgid "Use image"
+msgstr "استفاده از تصویر"
+
+msgid "Vertical text slider"
+msgstr "اسلایدر عمودی متن"
+
+msgid "WooCommerce notice duration on desktop (seconds)"
+msgstr "مدت نمایش اعلان در دسکتاپ (ثانیه)"
+
+msgid "WooCommerce notice duration on mobile (seconds)"
+msgstr "مدت نمایش اعلان در موبایل (ثانیه)"
+
+msgid "WooCommerce notice entrance animation"
+msgstr "انیمیشن ورود اعلان ووکامرس"
+
+msgid "WooCommerce notice exit animation"
+msgstr "انیمیشن خروج اعلان ووکامرس"
+
+msgid "WooCommerce notice position on desktop"
+msgstr "جایگاه اعلان ووکامرس در دسکتاپ"
+
+msgid "WooCommerce notice position on mobile"
+msgstr "جایگاه اعلان ووکامرس در موبایل"
+
+msgid "You have unsaved changes. Leave without saving?"
+msgstr "تغییرات ذخیره‌نشده دارید. بدون ذخیره خارج می‌شوید؟"
+
+msgid "Decrease quantity"
+msgstr "کاهش تعداد"
+
+msgid "Increase quantity"
+msgstr "افزایش تعداد"
+
+msgid "Product details"
+msgstr "جزئیات محصول"

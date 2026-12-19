@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 // شورت کد برای نمایش گواهینامه
 function nias_button_certificate_shortcode($atts) {
     // دریافت پارامترهای شورت کد

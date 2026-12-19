@@ -22,13 +22,12 @@ class BebanStore_Express_Shipping extends BebanStore_Shortcode_Feature {
         // Add hooks if feature is enabled
         if ($this->is_enabled()) {
             $this->init_hooks();
-        }
+            add_action('woocommerce_before_shop_loop_item_title', array($this, 'display_express_shipping_badge'));
+            add_action('woocommerce_single_product_summary', array($this, 'display_express_shipping_badge'));
 
-        add_action('woocommerce_before_shop_loop_item_title', array($this, 'display_express_shipping_badge'));
-        add_action('woocommerce_single_product_summary', array($this, 'display_express_shipping_badge'));
-        
-        // Add hook for cart display - check inside the method
-        add_action('woocommerce_cart_item_name', array($this, 'display_express_shipping_badge_in_cart'), 10, 3);
+            // Add hook for cart display - check inside the method
+            add_action('woocommerce_cart_item_name', array($this, 'display_express_shipping_badge_in_cart'), 10, 3);
+        }
     }
 
     /**
@@ -83,6 +82,9 @@ class BebanStore_Express_Shipping extends BebanStore_Shortcode_Feature {
      * Save express shipping checkbox
      */
     public function save_express_shipping_checkbox($product) {
+        if (!is_admin() || wp_doing_autosave()) {
+            return;
+        }
         $product->update_meta_data('_beban_express_shipping', isset($_POST['_beban_express_shipping']) ? 'yes' : 'no');
     }
 

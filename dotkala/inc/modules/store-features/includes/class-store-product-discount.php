@@ -58,7 +58,11 @@ class BebanStore_Product_Discount extends BebanStore_Shortcode_Feature {
      */
     public function get_settings() {
         $options = get_option('readystore_options', array());
-        return isset($options['feature_settings']['product_discount']) ? $options['feature_settings']['product_discount'] : array();
+        $settings = isset($options['feature_settings']['product_discount']) ? $options['feature_settings']['product_discount'] : array();
+        return array_merge(array(
+            'background_color' => '#ef394e',
+            'text_color'       => '#ffffff',
+        ), (array) $settings);
     }
 
     public function get_shortcode_callback() {
@@ -88,6 +92,9 @@ class BebanStore_Product_Discount extends BebanStore_Shortcode_Feature {
 
             foreach ($variations as $variation) {
                 $variation_obj = wc_get_product($variation['variation_id']);
+                if (!$variation_obj) {
+                    continue;
+                }
                 $original_price = $variation_obj->get_regular_price();
                 $sale_price = $variation_obj->get_sale_price();
 
@@ -240,7 +247,8 @@ class BebanStore_Product_Discount extends BebanStore_Shortcode_Feature {
      * Get discount HTML
      */
     private function get_discount_html($discount_percentage, $settings) {
-        $text_color = esc_attr($settings['text_color']);
+        $background_color = isset($settings['background_color']) ? $settings['background_color'] : '#ef394e';
+        $text_color = esc_attr(isset($settings['text_color']) ? $settings['text_color'] : '#ffffff');
         $percent_svg = '<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none"><path d="M3.51562 9.43164L10.0156 2.93164" stroke=\'' . $text_color . '\' stroke-width="2px" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M9.46875 8.89062H9.48132" stroke=\'' . $text_color . '\' stroke-width="3px" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4.05134 3.47331H4.06107" stroke=\'' . $text_color . '\' stroke-width="3px" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
         
         return sprintf(
@@ -248,7 +256,7 @@ class BebanStore_Product_Discount extends BebanStore_Shortcode_Feature {
                 <span class="beban-discount-value-number">%s</span>
                 <span class="beban-discount-value-icon">%s</span>
             </span>',
-            esc_attr($settings['background_color']),
+            esc_attr($background_color),
             $text_color,
             esc_html($discount_percentage),
             $percent_svg

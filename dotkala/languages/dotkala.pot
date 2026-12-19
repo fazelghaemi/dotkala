@@ -1144,3 +1144,408 @@ msgid "%s product"
 msgid_plural "%s products"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Add at least one image to the top bar slider."
+msgstr ""
+
+msgid "Add at least one text item to the top bar slider."
+msgstr ""
+
+msgid "Add item"
+msgstr ""
+
+msgid "All devices"
+msgstr ""
+
+msgid "Allow dismissing WooCommerce notices by dragging"
+msgstr ""
+
+msgid "Alternative text"
+msgstr ""
+
+msgid "Bottom center"
+msgstr ""
+
+msgid "Bottom left"
+msgstr ""
+
+msgid "Bottom right"
+msgstr ""
+
+msgid "Bounce from bottom"
+msgstr ""
+
+msgid "Bounce from top"
+msgstr ""
+
+msgid "Center of screen"
+msgstr ""
+
+msgid "Center top bar text"
+msgstr ""
+
+msgid "Choose image"
+msgstr ""
+
+msgid "Close WooCommerce notice when clicked"
+msgstr ""
+
+msgid "Close WooCommerce notices with Escape"
+msgstr ""
+
+msgid "Close announcement bar"
+msgstr ""
+
+msgid "Contain"
+msgstr ""
+
+msgid "Cover"
+msgstr ""
+
+msgid "Desktop image"
+msgstr ""
+
+msgid "Desktop only"
+msgstr ""
+
+msgid "Dots"
+msgstr ""
+
+msgid "Double ring"
+msgstr ""
+
+msgid "Each image slider item needs a desktop or mobile image."
+msgstr ""
+
+msgid "Enable page preloader"
+msgstr ""
+
+msgid "Enable top bar"
+msgstr ""
+
+msgid "Fade"
+msgstr ""
+
+msgid "Fade from bottom"
+msgstr ""
+
+msgid "Fade from left"
+msgstr ""
+
+msgid "Fade from right"
+msgstr ""
+
+msgid "Fade from top"
+msgstr ""
+
+msgid "Fade to bottom"
+msgstr ""
+
+msgid "Fade to left"
+msgstr ""
+
+msgid "Fade to right"
+msgstr ""
+
+msgid "Fade to top"
+msgstr ""
+
+msgid "Favicon image"
+msgstr ""
+
+msgid "Full-width image slider"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Hide top bar on content IDs"
+msgstr ""
+
+msgid "Hide top bar on product categories or tags"
+msgstr ""
+
+msgid "Hide top bar on selected page types"
+msgstr ""
+
+msgid "Horizontal flip"
+msgstr ""
+
+msgid "Hours to keep the top bar closed"
+msgstr ""
+
+msgid "Icon image"
+msgstr ""
+
+msgid "Left center"
+msgstr ""
+
+msgid "Link"
+msgstr ""
+
+msgid "Loading page"
+msgstr ""
+
+msgid "Mobile and tablet only"
+msgstr ""
+
+msgid "Mobile image"
+msgstr ""
+
+msgid "Open top bar links in a new tab"
+msgstr ""
+
+msgid "Original size"
+msgstr ""
+
+msgid "Parskala slide"
+msgstr ""
+
+msgid "Pause WooCommerce notice on hover"
+msgstr ""
+
+msgid "Please enter a valid color."
+msgstr ""
+
+msgid "Please enter a valid number."
+msgstr ""
+
+msgid "Please select a valid image."
+msgstr ""
+
+msgid "Please select a valid option."
+msgstr ""
+
+msgid "Preloader background color"
+msgstr ""
+
+msgid "Preloader color"
+msgstr ""
+
+msgid "Preloader image"
+msgstr ""
+
+msgid "Preloader image bottom margin (px)"
+msgstr ""
+
+msgid "Preloader image height (px)"
+msgstr ""
+
+msgid "Preloader image left margin (px)"
+msgstr ""
+
+msgid "Preloader image right margin (px)"
+msgstr ""
+
+msgid "Preloader image top margin (px)"
+msgstr ""
+
+msgid "Preloader image width (px)"
+msgstr ""
+
+msgid "Preloader style"
+msgstr ""
+
+msgid "Pulse"
+msgstr ""
+
+msgid "Remember closing the top bar"
+msgstr ""
+
+msgid "Remove image"
+msgstr ""
+
+msgid "Remove item"
+msgstr ""
+
+msgid "Responsive image or GIF"
+msgstr ""
+
+msgid "Retina favicon image"
+msgstr ""
+
+msgid "Right center"
+msgstr ""
+
+msgid "Scroll long top bar message"
+msgstr ""
+
+msgid "Select a desktop or mobile image for the top bar."
+msgstr ""
+
+msgid "Show WooCommerce notice close button"
+msgstr ""
+
+msgid "Show WooCommerce notice progress bar"
+msgstr ""
+
+msgid "Show WooCommerce notices as toasts"
+msgstr ""
+
+msgid "Show top bar action button"
+msgstr ""
+
+msgid "Show top bar close button"
+msgstr ""
+
+msgid "Show top bar on desktop only (legacy)"
+msgstr ""
+
+msgid "Show top bar on homepage only (legacy)"
+msgstr ""
+
+msgid "Slide"
+msgstr ""
+
+msgid "Spinner"
+msgstr ""
+
+msgid "Sticky top bar"
+msgstr ""
+
+msgid "Stretch"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "The selected image is invalid or the media library is unavailable."
+msgstr ""
+
+msgid "Top bar background color"
+msgstr ""
+
+msgid "Top bar background image (legacy)"
+msgstr ""
+
+msgid "Top bar button background color"
+msgstr ""
+
+msgid "Top bar button link"
+msgstr ""
+
+msgid "Top bar button text"
+msgstr ""
+
+msgid "Top bar button text color"
+msgstr ""
+
+msgid "Top bar close button color"
+msgstr ""
+
+msgid "Top bar content type"
+msgstr ""
+
+msgid "Top bar desktop height (px)"
+msgstr ""
+
+msgid "Top bar desktop image or GIF"
+msgstr ""
+
+msgid "Top bar device visibility"
+msgstr ""
+
+msgid "Top bar display delay (ms)"
+msgstr ""
+
+msgid "Top bar image alternative text"
+msgstr ""
+
+msgid "Top bar image background color"
+msgstr ""
+
+msgid "Top bar image fit"
+msgstr ""
+
+msgid "Top bar image link"
+msgstr ""
+
+msgid "Top bar image position"
+msgstr ""
+
+msgid "Top bar image slide duration (ms)"
+msgstr ""
+
+msgid "Top bar image slide interval (ms)"
+msgstr ""
+
+msgid "Top bar image slider effect"
+msgstr ""
+
+msgid "Top bar image slider items"
+msgstr ""
+
+msgid "Top bar message scroll speed (seconds)"
+msgstr ""
+
+msgid "Top bar mobile height (px)"
+msgstr ""
+
+msgid "Top bar mobile image or GIF"
+msgstr ""
+
+msgid "Top bar open and close animation duration (ms)"
+msgstr ""
+
+msgid "Top bar text color"
+msgstr ""
+
+msgid "Top bar text slide duration (ms)"
+msgstr ""
+
+msgid "Top bar text slide interval (ms)"
+msgstr ""
+
+msgid "Top bar text slider height (px)"
+msgstr ""
+
+msgid "Top bar text slider items"
+msgstr ""
+
+msgid "Top bar z-index"
+msgstr ""
+
+msgid "Top center"
+msgstr ""
+
+msgid "Top left"
+msgstr ""
+
+msgid "Top right"
+msgstr ""
+
+msgid "Use image"
+msgstr ""
+
+msgid "Vertical text slider"
+msgstr ""
+
+msgid "WooCommerce notice duration on desktop (seconds)"
+msgstr ""
+
+msgid "WooCommerce notice duration on mobile (seconds)"
+msgstr ""
+
+msgid "WooCommerce notice entrance animation"
+msgstr ""
+
+msgid "WooCommerce notice exit animation"
+msgstr ""
+
+msgid "WooCommerce notice position on desktop"
+msgstr ""
+
+msgid "WooCommerce notice position on mobile"
+msgstr ""
+
+msgid "You have unsaved changes. Leave without saving?"
+msgstr ""
+
+msgid "Decrease quantity"
+msgstr ""
+
+msgid "Increase quantity"
+msgstr ""
+
+msgid "Product details"
+msgstr ""
