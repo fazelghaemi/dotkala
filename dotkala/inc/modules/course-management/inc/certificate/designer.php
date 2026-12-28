@@ -428,7 +428,7 @@ function nias_cert_ajax_tpl_create()
     }
     // Import: a design exported from this or another site (sanitized like any save).
     $design = nias_cert_preset($preset);
-    if (!empty($_POST['design'])) {
+    if (!empty($_POST['design']) && is_string($_POST['design'])) {
         $imported = json_decode(wp_unslash($_POST['design']), true);
         if (!is_array($imported) || !isset($imported['elements'])) {
             wp_send_json_error(array('message' => __('Invalid template file.', 'nias-course-widget')));
@@ -454,7 +454,7 @@ function nias_cert_ajax_tpl_save()
 {
     nias_cert_designer_guard();
     $id     = nias_cert_designer_request_id();
-    $design = isset($_POST['design']) ? json_decode(wp_unslash($_POST['design']), true) : null;
+    $design = isset($_POST['design']) && is_string($_POST['design']) ? json_decode(wp_unslash($_POST['design']), true) : null;
     if (!is_array($design)) {
         wp_send_json_error(array('message' => __('Invalid template data.', 'nias-course-widget')));
     }
@@ -524,7 +524,7 @@ function nias_cert_handle_preview()
 
     // Unsaved design posted from the editor wins over the stored one.
     $design = null;
-    if (!empty($_POST['design'])) {
+    if (!empty($_POST['design']) && is_string($_POST['design'])) {
         $design = nias_cert_sanitize_design(json_decode(wp_unslash($_POST['design']), true));
     } elseif (!empty($_GET['tpl'])) {
         $design = nias_cert_get_design((int) $_GET['tpl']);

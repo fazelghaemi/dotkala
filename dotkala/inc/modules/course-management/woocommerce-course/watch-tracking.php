@@ -150,7 +150,7 @@ function nias_watch_ajax_sync()
     if (!nias_progress_user_allowed($user_id, $product_id)) {
         wp_send_json_error(array('message' => 'no access'), 403);
     }
-    $items = isset($_POST['items']) ? json_decode(wp_unslash($_POST['items']), true) : null; // phpcs:ignore -- validated below
+    $items = isset($_POST['items']) && is_string($_POST['items']) ? json_decode(wp_unslash($_POST['items']), true) : null; // phpcs:ignore -- validated below
     if (!is_array($items)) {
         wp_send_json_error(array('message' => 'bad items'), 400);
     }

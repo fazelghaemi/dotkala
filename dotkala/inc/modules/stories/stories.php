@@ -1384,7 +1384,7 @@ if (!class_exists('StoryPro_Stories_Pro')) {
             if (!$id || get_post_status($id) !== 'publish') {
                 wp_send_json_error(array('message' => 'استوری یافت نشد.'));
             }
-            $content = isset($_POST['text']) ? trim(wp_strip_all_tags(wp_unslash($_POST['text']))) : '';
+            $content = isset($_POST['text']) && is_scalar($_POST['text']) ? trim(wp_strip_all_tags(wp_unslash((string) $_POST['text']))) : '';
             if ($content === '') {
                 wp_send_json_error(array('message' => 'متن نظر خالی است.'));
             }
@@ -1401,7 +1401,7 @@ if (!class_exists('StoryPro_Stories_Pro')) {
                 if (empty($options['comments_allow_guest'])) {
                     wp_send_json_error(array('message' => 'برای ثبت نظر ابتدا وارد شوید.'));
                 }
-                $author = isset($_POST['name']) ? trim(wp_strip_all_tags(wp_unslash($_POST['name']))) : '';
+                $author = isset($_POST['name']) && is_scalar($_POST['name']) ? trim(wp_strip_all_tags(wp_unslash((string) $_POST['name']))) : '';
                 if ($author === '') { $author = 'کاربر مهمان'; }
                 if (function_exists('mb_substr') && mb_strlen($author) > 40) { $author = mb_substr($author, 0, 40); }
                 $email   = '';

@@ -490,7 +490,7 @@ function nias_quiz_ajax_save()
         wp_send_json_error(array('message' => __('Quiz not found.', 'nias-course-widget')));
     }
     nias_quiz_ajax_guard_item($id);
-    $raw   = isset($_POST['quiz']) ? json_decode(wp_unslash($_POST['quiz']), true) : array();
+    $raw   = isset($_POST['quiz']) && is_string($_POST['quiz']) ? json_decode(wp_unslash($_POST['quiz']), true) : array();
     $model = nias_quiz_sanitize_model($raw);
     // An instructor can only link the quiz to one of their own courses.
     if (!current_user_can('manage_options') && $model['courseId'] && !in_array((int) $model['courseId'], nias_inst_course_ids(get_current_user_id()), true)) {

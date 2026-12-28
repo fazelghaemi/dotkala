@@ -149,7 +149,8 @@ class BebanStore_Settings {
      */
     public function ajax_save_settings() {
         // Check nonce
-        if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'readystore_save_settings')) {
+        $nonce = isset($_POST['nonce']) && is_string($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
+        if (!$nonce || !wp_verify_nonce($nonce, 'readystore_save_settings')) {
             wp_send_json_error('Invalid nonce');
             return;
         }

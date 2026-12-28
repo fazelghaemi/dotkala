@@ -275,11 +275,12 @@ function readysms_render_admin_nav_tabs($current_page_slug = 'readysms-settings'
     ];
     echo '<div class="dokme-container" style="margin:30px 0 20px;">';
     // Ensure the main page slug is correctly identified if $_GET['page'] is empty
-    if (empty($current_page_slug) && strpos($_SERVER['REQUEST_URI'], 'page=readysms-settings') !== false) {
+    $request_uri = isset($_SERVER['REQUEST_URI']) && is_string($_SERVER['REQUEST_URI']) ? sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'])) : '';
+    if (empty($current_page_slug) && strpos($request_uri, 'page=readysms-settings') !== false) {
         $current_page_slug = 'readysms-settings';
-    } elseif (empty($current_page_slug) && strpos($_SERVER['REQUEST_URI'], 'admin.php') !== false && strpos($_SERVER['REQUEST_URI'], 'page=') === false) {
+    } elseif (empty($current_page_slug) && strpos($request_uri, 'admin.php') !== false && strpos($request_uri, 'page=') === false) {
          // Heuristic for main admin page of the plugin if no page query is set (might occur for toplevel_page)
-        if(strpos($_SERVER['REQUEST_URI'], 'admin.php?page=readysms-settings') !== false || strpos($_SERVER['REQUEST_URI'], '/wp-admin/admin.php?page=readysms-settings') !==false ) {
+        if(strpos($request_uri, 'admin.php?page=readysms-settings') !== false || strpos($request_uri, '/wp-admin/admin.php?page=readysms-settings') !==false ) {
              $current_page_slug = 'readysms-settings';
         }
     }

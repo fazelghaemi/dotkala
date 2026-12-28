@@ -158,7 +158,7 @@ function nias_inst_course_save()
         'content'   => function_exists('nias_course_kses_limited') ? nias_course_kses_limited(wp_unslash(isset($_POST['content']) ? $_POST['content'] : '')) : wp_kses_post(wp_unslash(isset($_POST['content']) ? $_POST['content'] : '')),
         'thumbnail' => $thumb,
     );
-    $price = isset($_POST['price']) ? trim(preg_replace('~[^\d.]~', '', strtr(wp_unslash($_POST['price']), array('۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9', ',' => '', '٬' => '')))) : null;
+    $price = isset($_POST['price']) && is_scalar($_POST['price']) ? trim(preg_replace('~[^\d.]~', '', strtr(wp_unslash($_POST['price']), array('۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9', ',' => '', '٬' => '')))) : null;
 
     if (!$pid) {
         // New course: product with WooCommerce, «دوره» without.

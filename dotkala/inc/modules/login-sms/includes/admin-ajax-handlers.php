@@ -265,7 +265,7 @@ add_action('wp_ajax_ready_admin_get_template_info', function () {
         wp_send_json_error(__('شما مجوز کافی ندارید.', 'readysms'), 403);
     }
 
-    if (!isset($_POST['template_id_to_test']) || empty(trim($_POST['template_id_to_test']))) {
+    if (!isset($_POST['template_id_to_test']) || !is_scalar($_POST['template_id_to_test']) || trim((string) wp_unslash($_POST['template_id_to_test'])) === '') {
         wp_send_json_error(__('شناسه قالب (Template ID) وارد نشده است.', 'readysms'));
     }
     $template_id_to_test = sanitize_text_field(trim(wp_unslash($_POST['template_id_to_test'])));

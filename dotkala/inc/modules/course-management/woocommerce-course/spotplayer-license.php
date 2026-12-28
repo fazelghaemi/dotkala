@@ -2112,7 +2112,12 @@ function nias_spot_shop_success($data, $product = '', $course = null)
 
 function nias_spot_url_handler()
 {
-    $p = str_replace(parse_url(get_home_url(), PHP_URL_PATH), '', $_SERVER['REQUEST_URI']);
+    $request_uri = isset($_SERVER['REQUEST_URI']) && is_string($_SERVER['REQUEST_URI']) ? wp_unslash($_SERVER['REQUEST_URI']) : '';
+    if ($request_uri === '') {
+        return;
+    }
+    $home_path = (string) wp_parse_url(get_home_url(), PHP_URL_PATH);
+    $p = $home_path !== '' ? str_replace($home_path, '', $request_uri) : $request_uri;
     $s = substr($p, 0, 9);
     if ($s === '/niasspot') {
         nias_spot_shop_x();
@@ -2124,11 +2129,13 @@ function nias_spot_url_handler()
 
 function nias_spot_shop_x()
 {
-    if (substr($_SERVER['REQUEST_URI'], 0, strlen(parse_url(get_home_url(), PHP_URL_PATH) . '/niasspotx')) !== parse_url(get_home_url(), PHP_URL_PATH) . '/niasspotx') {
+    $request_uri = isset($_SERVER['REQUEST_URI']) && is_string($_SERVER['REQUEST_URI']) ? wp_unslash($_SERVER['REQUEST_URI']) : '';
+    $home_path   = (string) wp_parse_url(get_home_url(), PHP_URL_PATH);
+    if ($request_uri === '' || substr($request_uri, 0, strlen($home_path . '/niasspotx')) !== $home_path . '/niasspotx') {
         return;
     }
-    $cookie = isset($_COOKIE['X']) ? $_COOKIE['X'] : '';
-    if ($cookie && (microtime(true) * 1000) > hexdec(substr($cookie, 24, 12))) {
+    $cookie = isset($_COOKIE['X']) && is_string($_COOKIE['X']) ? $_COOKIE['X'] : '';
+    if ($cookie !== '' && preg_match('/^[\x21-\x7E]{1,4096}$/', $cookie) && (microtime(true) * 1000) > hexdec(substr($cookie, 24, 12))) {
         $response = wp_remote_head('https://app.spotplayer.ir/', array(
             'headers'   => array('cookie' => 'X=' . $cookie),
             'sslverify' => true, // the API key / license cookie travel in these requests
@@ -2136,8 +2143,8 @@ function nias_spot_shop_x()
         if (!is_wp_error($response)) {
             $cookies = wp_remote_retrieve_cookies($response);
             foreach ($cookies as $c) {
-                if ($c->name === 'X') {
-                    setcookie('X', $c->value, time() + 9e9, '/', parse_url(get_home_url(), PHP_URL_HOST), true, false);
+                if (isset($c->name, $c->value) && $c->name === 'X' && is_string($c->value) && preg_match('/^[\x21-\x7E]+$/', $c->value)) {
+                    setcookie('X', $c->value, time() + 9e9, '/', (string) wp_parse_url(get_home_url(), PHP_URL_HOST), true, false);
                 }
             }
         }

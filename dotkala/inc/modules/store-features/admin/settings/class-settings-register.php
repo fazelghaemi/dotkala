@@ -178,7 +178,7 @@ class BebanStore_Settings_Register {
             $feature_settings = $this->get_feature_settings();
             
             foreach ($input['feature_settings'] as $feature_id => $settings) {
-                if (!isset($feature_settings[$feature_id]) || !$feature_settings[$feature_id]['has_settings']) {
+                if (!is_array($settings) || !isset($feature_settings[$feature_id]) || !$feature_settings[$feature_id]['has_settings']) {
                     continue;
                 }
 
@@ -201,7 +201,7 @@ class BebanStore_Settings_Register {
                     }
 
                     // For other field types, only process if value exists in input
-                    if (isset($settings[$setting_id])) {
+                    if (isset($settings[$setting_id]) && is_scalar($settings[$setting_id])) {
                         switch ($setting['type']) {
                             case 'text':
                                 $sanitized['feature_settings'][$feature_id][$setting_id] = sanitize_text_field($settings[$setting_id]);
@@ -257,14 +257,15 @@ class BebanStore_Settings_Register {
         }
 
         // Sanitize custom CSS
-        if (isset($input['custom_css'])) {
+        if (isset($input['custom_css']) && is_string($input['custom_css'])) {
             $sanitized['custom_css'] = wp_strip_all_tags($input['custom_css']);
         }
         
         // Sanitize CSS location
         if (isset($input['css_location'])) {
             $allowed_locations = array('inline_head', 'inline_body', 'file_head', 'file_body');
-            $sanitized['css_location'] = in_array($input['css_location'], $allowed_locations) ? $input['css_location'] : 'inline_head';
+            $location = is_string($input['css_location']) ? sanitize_key(wp_unslash($input['css_location'])) : '';
+            $sanitized['css_location'] = in_array($location, $allowed_locations, true) ? $location : 'inline_head';
         }
         
         return $sanitized;

@@ -306,7 +306,7 @@ function nias_quiz_ajax_submit()
         wp_send_json_error(array('message' => __('You must enrol in the course to take this quiz', 'nias-course-widget'), 'code' => 'no_access'), 403);
     }
 
-    $answers = isset($_POST['answers']) ? json_decode(wp_unslash($_POST['answers']), true) : array();
+    $answers = isset($_POST['answers']) && is_string($_POST['answers']) ? json_decode(wp_unslash($_POST['answers']), true) : array();
     $answers = is_array($answers) ? $answers : array();
 
     // Modules may close a quiz for now (e.g. its drip lesson has not opened).
