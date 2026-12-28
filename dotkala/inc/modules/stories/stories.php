@@ -72,7 +72,6 @@ if (!class_exists('StoryPro_Stories_Pro')) {
             add_shortcode('my_stories', array($this, 'render_shortcode')); // Legacy
             add_shortcode('storypro_stories_pro', array($this, 'render_shortcode'));
             add_shortcode('storypro_pro', array($this, 'render_shortcode'));
-            add_shortcode('storypro_story_submit', array($this, 'render_submit_shortcode')); // Legacy
             add_shortcode('storypro_story_submit', array($this, 'render_submit_shortcode'));
         }
 
@@ -155,14 +154,14 @@ if (!class_exists('StoryPro_Stories_Pro')) {
                 'submit_allow_video_url'      => 1,
                 'submit_max_image_size'       => 20,
                 'story_expire_days'           => 0,
-                'engagement_mode'             => 'simulated',
+                'engagement_mode'             => 'real',
                 'sim_views_min'               => 1000,
                 'sim_views_max'               => 1800,
-                'submit_require_payment'      => 1,
+                'submit_require_payment'      => 0,
                 'submit_price'                => 350000,
                 'submit_allow_express'        => 1,
                 'submit_express_fee'          => 100000,
-                'zarinpal_merchant_id'        => '406c54ac-643e-4ec4-9fbd-72f1f6547118',
+                'zarinpal_merchant_id'        => '',
                 'zarinpal_sandbox'            => 0,
                 'paid_story_status'           => 'pending',
                 'coupons'                     => array(),
@@ -179,6 +178,14 @@ if (!class_exists('StoryPro_Stories_Pro')) {
 
         private function bool($value) {
             return !empty($value) ? 1 : 0;
+        }
+
+        private function can_submit($options) {
+            $paid = !empty($options['submit_require_payment']);
+            if (empty($options['enable_user_submission']) || ($paid && empty($options['zarinpal_merchant_id']))) {
+                return false;
+            }
+            return is_user_logged_in() || !empty($options['guest_submission']) || $paid;
         }
 
         public function register_story_post_type() {
@@ -511,8 +518,8 @@ if (!class_exists('StoryPro_Stories_Pro')) {
         }
 
         public function frontend_assets() {
-            wp_register_style('cc-stories-frontend', STORYPRO_URL . 'assets/css/frontend.css', array(), self::VERSION);
-            wp_register_script('cc-stories-frontend', STORYPRO_URL . 'assets/js/frontend.js', array(), self::VERSION, true);
+            wp_register_style('cc-stories-frontend', STORYPRO_URL . 'assets/css/frontend.css', array(), self::VERSION . '.' . filemtime(STORYPRO_PATH . 'assets/css/frontend.css'));
+            wp_register_script('cc-stories-frontend', STORYPRO_URL . 'assets/js/frontend.js', array(), self::VERSION . '.' . filemtime(STORYPRO_PATH . 'assets/js/frontend.js'), true);
         }
 
         public function add_admin_menu() {
@@ -545,11 +552,12 @@ if (!class_exists('StoryPro_Stories_Pro')) {
 
         public function admin_assets($hook) {
             $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+            $css_version = self::VERSION . '.' . filemtime(STORYPRO_PATH . 'assets/css/admin.css');
 
             // Source post / product edit screens: media uploader + meta box styles.
             if ($screen && in_array($screen->post_type, array_merge($this->get_story_source_post_types(), array('storypro_story')), true) && in_array($hook, array('post.php', 'post-new.php'), true)) {
                 wp_enqueue_media();
-                wp_enqueue_style('cc-stories-admin', STORYPRO_URL . 'assets/css/admin.css', array(), self::VERSION);
+                wp_enqueue_style('cc-stories-admin', STORYPRO_URL . 'assets/css/admin.css', array(), $css_version);
                 wp_enqueue_script('cc-stories-admin', STORYPRO_URL . 'assets/js/admin.js', array('jquery'), self::VERSION, true);
                 return;
             }
@@ -562,7 +570,7 @@ if (!class_exists('StoryPro_Stories_Pro')) {
 
             wp_enqueue_style('wp-color-picker');
             wp_enqueue_script('wp-color-picker');
-            wp_enqueue_style('cc-stories-admin', STORYPRO_URL . 'assets/css/admin.css', array('wp-color-picker'), self::VERSION);
+            wp_enqueue_style('cc-stories-admin', STORYPRO_URL . 'assets/css/admin.css', array('wp-color-picker'), $css_version);
             wp_enqueue_script('cc-stories-admin', STORYPRO_URL . 'assets/js/admin.js', array('jquery', 'wp-color-picker'), self::VERSION, true);
 
             $stats = $this->get_dashboard_stats();
@@ -976,7 +984,10 @@ if (!class_exists('StoryPro_Stories_Pro')) {
                 wp_send_json_error(array('message' => 'درخواست نامعتبر است. صفحه را تازه کنید و دوباره تلاش کنید.'));
             }
             $require_payment = !empty($options['submit_require_payment']);
-            if (!is_user_logged_in() && empty($options['guest_submission']) && !$require_payment) {
+            if ($require_payment && empty($options['zarinpal_merchant_id'])) {
+                wp_send_json_error(array('message' => 'درگاه پرداخت انتشار استوری هنوز تنظیم نشده است.'));
+            }
+            if (!$this->can_submit($options)) {
                 wp_send_json_error(array('message' => 'برای ارسال استوری باید وارد حساب کاربری شوید.'));
             }
 
@@ -2400,7 +2411,7 @@ if (!class_exists('StoryPro_Stories_Pro')) {
 
             // Real mode: show genuine tracked views + real user likes only (no fabrication).
             // Real views require the "آمار بازدید/کلیک" (enable_analytics) option to be on.
-            $mode = isset($options['engagement_mode']) ? $options['engagement_mode'] : 'simulated';
+            $mode = isset($options['engagement_mode']) ? $options['engagement_mode'] : 'real';
             if ($mode === 'real') {
                 $real_views = absint(get_post_meta($post_id, '_storypro_story_views', true));
                 return array('views' => $real_views, 'likes' => $real_likes);
@@ -2891,9 +2902,18 @@ if (!class_exists('StoryPro_Stories_Pro')) {
 
         public function render_shortcode($atts = array()) {
             $options = $this->get_options();
+            $atts = shortcode_atts(array('limit' => 0, 'compact' => 0), $atts);
+            if (absint($atts['limit'])) {
+                $options['max_visible_stories'] = min($options['max_visible_stories'], absint($atts['limit']));
+            }
+            if (!empty($atts['compact'])) {
+                $options['show_section_header'] = 0;
+            }
             $stories = $this->build_stories($options);
+            $can_submit = $this->can_submit($options);
+            $add_tile_enabled = !empty($options['show_add_story_tile']) && $can_submit;
 
-            if (empty($stories)) {
+            if (empty($stories) && !$add_tile_enabled) {
                 return '';
             }
 
@@ -2975,14 +2995,14 @@ if (!class_exists('StoryPro_Stories_Pro')) {
 
             if (!empty($options['show_archive']) && count($stories) > $max_visible_stories) {
                 $cards_html .= '<button type="button" class="itd-sp-card itd-sp-view-all" data-open-archive="1" aria-label="مشاهده همه استوری‌ها">'
-                    . '<span class="itd-sp-view-all-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></span>'
+                    . '<span class="itd-sp-view-all-icon">' . dotkala_icon('grid') . '</span>'
                     . '<span class="itd-sp-view-all-text">مشاهده همه</span></button>';
             }
 
             // "Add your story" tile at the start of the rail.
-            if (!empty($options['enable_user_submission']) && !empty($options['show_add_story_tile'])) {
+            if ($add_tile_enabled) {
                 $add_tile = '<button type="button" class="itd-sp-card itd-sp-add" data-open-submit="1" aria-label="افزودن استوری">'
-                    . '<span class="itd-sp-add-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>'
+                    . '<span class="itd-sp-add-ic">' . dotkala_icon('plus') . '</span>'
                     . '<span class="itd-sp-add-text">افزودن استوری</span></button>';
                 $cards_html = $add_tile . $cards_html;
             }
@@ -3013,8 +3033,14 @@ if (!class_exists('StoryPro_Stories_Pro')) {
                 'nonce'             => wp_create_nonce('storypro_story_track'),
                 'sponsoredLabel'    => $sponsored_label,
                 'submitNonce'       => wp_create_nonce('storypro_story_submit'),
-                'canSubmit'         => (is_user_logged_in() || !empty($options['guest_submission']) || !empty($options['submit_require_payment'])),
+                'canSubmit'         => $can_submit,
                 'submitSuccessKeep' => 2200,
+                'icons'             => array(
+                    'mute'   => dotkala_icon('sound-off'),
+                    'sound'  => dotkala_icon('sound-on'),
+                    'view'   => dotkala_icon('eye'),
+                    'heart'  => dotkala_icon('heart'),
+                ),
             );
 
             // Brand CSS variables (also set on viewer + archive so they survive the body-portal move).
@@ -3090,7 +3116,7 @@ if (!class_exists('StoryPro_Stories_Pro')) {
                     <div class="itd-sp-smodal-panel">
                         <div class="itd-sp-smodal-head">
                             <div><h3><?php echo esc_html($options['submit_shortcode_title']); ?></h3><p><?php echo esc_html($options['submit_intro']); ?></p></div>
-                            <button type="button" class="itd-sp-icon-btn" data-close-submit="1" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                            <button type="button" class="itd-sp-icon-btn" data-close-submit="1" aria-label="بستن"><?php echo dotkala_icon('close'); ?></button>
                         </div>
 
                         <div class="itd-sp-submit-msg" data-submit-msg="1" hidden></div>
@@ -3178,10 +3204,10 @@ if (!class_exists('StoryPro_Stories_Pro')) {
                                 <span class="itd-sp-author-text"><b><?php echo esc_html($site_name); ?></b><i data-date="1"></i></span>
                             </div>
                             <div class="itd-sp-head-actions">
-                                <button type="button" class="itd-sp-icon-btn" data-mute="1" aria-label="صدا" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg></button>
-                                <button type="button" class="itd-sp-icon-btn" data-download="1" aria-label="دانلود" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg></button>
-                                <button type="button" class="itd-sp-icon-btn itd-sp-pausebtn" data-toggle-pause="1" aria-label="توقف/ادامه"><span class="itd-i-pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span><span class="itd-i-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg></span><span class="itd-sr" data-timer-text="1"><?php echo esc_html(absint($options['timer_seconds'])); ?></span></button>
-                                <button type="button" class="itd-sp-icon-btn" data-close="1" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                                <button type="button" class="itd-sp-icon-btn" data-mute="1" aria-label="صدا" hidden><?php echo dotkala_icon('sound-off'); ?></button>
+                                <button type="button" class="itd-sp-icon-btn" data-download="1" aria-label="دانلود" hidden><?php echo dotkala_icon('download'); ?></button>
+                                <button type="button" class="itd-sp-icon-btn itd-sp-pausebtn" data-toggle-pause="1" aria-label="توقف/ادامه"><span class="itd-i-pause"><?php echo dotkala_icon('pause'); ?></span><span class="itd-i-play"><?php echo dotkala_icon('play'); ?></span><span class="itd-sr" data-timer-text="1"><?php echo esc_html(absint($options['timer_seconds'])); ?></span></button>
+                                <button type="button" class="itd-sp-icon-btn" data-close="1" aria-label="بستن"><?php echo dotkala_icon('close'); ?></button>
                             </div>
                         </div>
 
@@ -3197,7 +3223,7 @@ if (!class_exists('StoryPro_Stories_Pro')) {
                             <a href="#" class="itd-sp-cta" data-link="1" data-default-cta="<?php echo esc_attr($options['cta_text']); ?>"><?php echo esc_html($options['cta_text']); ?> <span>←</span></a>
                             <?php if (!empty($options['enable_comments'])) : ?>
                             <button type="button" class="itd-sp-comment-prompt no-capture" data-comments-open="1">
-                                <span class="itd-sp-cp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+                                <span class="itd-sp-cp-icon"><?php echo dotkala_icon('message'); ?></span>
                                 <span class="itd-sp-cp-text">نظر خود را بنویسید…</span>
                                 <i class="itd-sp-cp-count" data-comment-count="1"></i>
                             </button>
@@ -3205,8 +3231,8 @@ if (!class_exists('StoryPro_Stories_Pro')) {
                         </div>
                     </div>
 
-                    <button type="button" class="itd-sp-nav itd-sp-prev no-capture" data-prev="1" aria-label="قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-                    <button type="button" class="itd-sp-nav itd-sp-next no-capture" data-next="1" aria-label="بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <button type="button" class="itd-sp-nav itd-sp-prev no-capture" data-prev="1" aria-label="قبلی"><?php echo dotkala_icon('chevron-right'); ?></button>
+                    <button type="button" class="itd-sp-nav itd-sp-next no-capture" data-next="1" aria-label="بعدی"><?php echo dotkala_icon('chevron-left'); ?></button>
 
                     <div class="itd-sp-loading" data-loading="1"><div class="itd-sp-loading-box"><span class="itd-sp-spinner"></span><b>در حال آماده‌سازی...</b></div></div>
 <?php if (!empty($options['enable_comments'])) : ?>
@@ -3214,14 +3240,14 @@ if (!class_exists('StoryPro_Stories_Pro')) {
                         <div class="itd-sp-comments-scrim" data-comments-close="1"></div>
                         <div class="itd-sp-comments-panel">
                             <div class="itd-sp-comments-grab" data-comments-close="1"><span></span></div>
-                            <div class="itd-sp-comments-head"><b>نظرات</b><span class="itd-sp-comments-num" data-comments-count="1"></span><button type="button" class="itd-sp-comments-x" data-comments-close="1" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+                            <div class="itd-sp-comments-head"><b>نظرات</b><span class="itd-sp-comments-num" data-comments-count="1"></span><button type="button" class="itd-sp-comments-x" data-comments-close="1" aria-label="بستن"><?php echo dotkala_icon('close'); ?></button></div>
                             <div class="itd-sp-comments-list" data-comments-list="1"></div>
                             <div class="itd-sp-comments-foot">
-                                <div class="itd-sp-creplybar" data-reply-bar="1" hidden><span>پاسخ به <b data-reply-name="1"></b></span><button type="button" class="itd-sp-creply-cancel" data-reply-cancel="1" aria-label="لغو پاسخ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+                                <div class="itd-sp-creplybar" data-reply-bar="1" hidden><span>پاسخ به <b data-reply-name="1"></b></span><button type="button" class="itd-sp-creply-cancel" data-reply-cancel="1" aria-label="لغو پاسخ"><?php echo dotkala_icon('close'); ?></button></div>
                                 <div class="itd-sp-cinput-box">
                                     <?php if (!is_user_logged_in()) : ?><input type="text" class="itd-sp-cname" data-comment-name="1" placeholder="نام" maxlength="40"><?php endif; ?>
                                     <textarea class="itd-sp-cinput" data-comment-input="1" placeholder="نظرت را بنویس…" maxlength="500" rows="1"></textarea>
-                                    <button type="button" class="itd-sp-csend" data-comment-send="1" aria-label="ارسال"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.5-7.5c.9-.4.9-1.6 0-2L3.4 3.6c-.7-.3-1.5.2-1.5 1l.9 5.4c.1.5.5.9 1 .9l8.2.6-8.2.6c-.5 0-.9.4-1 .9l-.9 5.4c-.1.8.7 1.3 1.4 1z"/></svg></button>
+                                    <button type="button" class="itd-sp-csend" data-comment-send="1" aria-label="ارسال"><?php echo dotkala_icon('send'); ?></button>
                                 </div>
                                 <div class="itd-sp-cmsg" data-comment-msg="1" hidden></div>
                             </div>
@@ -3230,7 +3256,7 @@ if (!class_exists('StoryPro_Stories_Pro')) {
 <?php endif; ?>
                 </div>
 
-                <script type="application/json" class="itd-sp-json" data-stories-json="1"><?php echo wp_json_encode(array('stories' => $stories, 'config' => $config)); ?></script>
+                <script type="application/json" class="itd-sp-json" data-stories-json="1"><?php echo wp_json_encode(array('stories' => $stories, 'config' => $config), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
             </div>
             <?php
             return ob_get_clean();

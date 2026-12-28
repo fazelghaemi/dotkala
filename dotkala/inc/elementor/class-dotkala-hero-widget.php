@@ -191,9 +191,9 @@ class Dotkala_Elementor_Hero_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Text alignment', 'dotkala' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => array(
-					'start'  => array( 'title' => esc_html__( 'Start', 'dotkala' ), 'icon' => 'eicon-text-align-left' ),
-					'center' => array( 'title' => esc_html__( 'Center', 'dotkala' ), 'icon' => 'eicon-text-align-center' ),
-					'end'    => array( 'title' => esc_html__( 'End', 'dotkala' ), 'icon' => 'eicon-text-align-right' ),
+					'start'  => array( 'title' => esc_html__( 'Start', 'dotkala' ), 'icon' => 'dk-eicon dk-eicon-align-start' ),
+					'center' => array( 'title' => esc_html__( 'Center', 'dotkala' ), 'icon' => 'dk-eicon dk-eicon-align-center' ),
+					'end'    => array( 'title' => esc_html__( 'End', 'dotkala' ), 'icon' => 'dk-eicon dk-eicon-align-end' ),
 				),
 				'default'   => 'start',
 				'selectors' => array(

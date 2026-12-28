@@ -12,6 +12,7 @@ function dotkala_admin_field_groups() {
 				'template_post' => array( __( 'Single post template', 'dotkala' ), 'select', dotkala_builder_template_choices() ),
 				'template_post_archive' => array( __( 'Post archive template', 'dotkala' ), 'select', dotkala_builder_template_choices() ),
 				'template_search' => array( __( 'Search results template', 'dotkala' ), 'select', dotkala_builder_template_choices() ),
+				'template_not_found' => array( __( '404 page template', 'dotkala' ), 'select', dotkala_builder_template_choices() ),
 			),
 		),
 		'general' => array(

@@ -52,6 +52,7 @@ add_filter('plugin_action_links_' . READYSTORE_PLUGIN_BASENAME, function($links)
 // Load required files
 // Base classes first
 require_once READYSTORE_PLUGIN_DIR . 'includes/class-store-feature.php';
+require_once READYSTORE_PLUGIN_DIR . 'includes/class-store-save-for-later.php';
 require_once READYSTORE_PLUGIN_DIR . 'includes/class-store-shortcode-feature.php';
 
 // Feature classes
@@ -240,6 +241,7 @@ class BebanStore {
             'order_view' => 'BebanStore_Order_View',
             'checkout_fields_manager' => 'BebanStore_Checkout_Fields_Manager',
             'your_savings' => 'BebanStore_Your_Savings',
+            'save_for_later_cart' => 'Dotkala_Store_Save_For_Later',
             'wishlist' => 'BebanStore_Wishlist',
             'custom_font' => 'BebanStore_Custom_Font',
             'add_to_cart_button_text' => 'BebanStore_Add_To_Cart_Button_Text',

@@ -19,6 +19,10 @@ variation swatches, sticky add-to-cart, a cart drawer and a dark mode toggle.
    **Appearance → Themes → Add New**).
 2. Activate **Dotkala**.
 3. Install and activate **WooCommerce** and let it create the Shop, Cart, Checkout and My Account pages.
+4. To use the starter storefront, activate **Elementor**, then open **Tools → Dotkala starter layouts**.
+   The installer creates 11 pages and six reusable Elementor templates and assigns the homepage,
+   commerce pages and dynamic layouts. It preserves existing content and reuses previously installed
+   documents. Configure the shop menus under **Appearance → Menus**.
 
 ## First-run setup
 
@@ -40,7 +44,7 @@ variation swatches, sticky add-to-cart, a cart drawer and a dark mode toggle.
 ## Dynamic Elementor layouts
 
 In **Dotkala → Dynamic Elementor layouts**, assign published saved Elementor templates
-to single products, the shop/product taxonomies, single posts, post archives and search results. Build these layouts
+to single products, the shop/product taxonomies, single posts, post archives, search results and the 404 page. Build these layouts
 with Dotkala widgets. The **Shop Catalog and Filters** widget keeps the original shop
 query, AJAX filters, ordering, pagination and mobile filter panel in one editable layout.
 Product gallery, summary and tabs use native WooCommerce output and forms.
@@ -48,7 +52,7 @@ Product gallery, summary and tabs use native WooCommerce output and forms.
 Choosing **Default theme layout** restores the native PHP design. Missing, draft,
 password-protected or empty template documents fall back to that design automatically.
 Local development utility `tools/design-dynamic-templates.php` creates five managed
-templates, backs up previous assignments and never overwrites unrelated templates.
+templates and the 404 layout, backs up previous assignments and never overwrites unrelated templates.
 Pass location names (for example `post_archive search`) to build only those layouts.
 The **Current Archive and Search Results** widget uses the main WordPress query,
 including taxonomy filters, search terms and pagination; it does not replace those results
@@ -105,10 +109,12 @@ Cart/Checkout pages) were checked at the API and markup level, not clicked throu
 - Quick view modal, sticky add-to-cart bar on product pages, countdown for scheduled sales,
   trust badges under the add-to-cart button, related products.
 - Product video and size guide tabs, configured per product in WooCommerce's General product data.
+- Select related products under **Product data → Linked products**. An empty selection uses WooCommerce's automatic recommendations.
 
 **Cart and checkout**
 - Slide-out cart drawer with quantity, subtotal and free-shipping progress.
 - AJAX add-to-cart and cart fragment updates (`dk-cart-count`, mini cart inner).
+- **Save for later** is enabled in **Dotkala → Store features → Cart**. Shoppers can move simple products and individual variations between the cart and a list for the current WooCommerce session. Restoring an item uses the original quantity and runs WooCommerce's current purchasing and stock checks.
 
 **Shopper lists**
 - Wishlist and compare pages (guests: cookie-backed; signed-in shoppers: saved to user meta

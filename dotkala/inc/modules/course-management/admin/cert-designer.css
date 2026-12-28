@@ -8,7 +8,7 @@
     --muted: #7b8497;
     --danger: #e5484d;
     color: var(--ink);
-    font-family: Vazirmatn, Tahoma, sans-serif;
+    font-family: var(--dkds-font-family,inherit), Tahoma, sans-serif;
     margin: 16px 20px 40px 0;
     position: relative;
 }
@@ -138,7 +138,7 @@ textarea.ncd-input { height: auto; padding: 8px 10px; line-height: 1.7; }
 .ncd-el.selected.locked { outline-color: #f59e0b; }
 .ncd-el.ncd-empty-shape { outline: 1px dashed #b3bbcc; }
 .ncd-text {
-    direction: rtl; font-family: Vazirmatn, Tahoma, sans-serif; white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere;
+    direction: rtl; font-family: var(--dkds-font-family,inherit), Tahoma, sans-serif; white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere;
     width: 100%; pointer-events: none;
 }
 .ncd-el-text.fit { overflow: hidden; }
@@ -248,7 +248,7 @@ textarea.ncd-input { height: auto; padding: 8px 10px; line-height: 1.7; }
 .ncd-ctx {
     position: fixed; display: none; z-index: 100001; min-width: 210px; direction: rtl;
     background: #fff; border: 1px solid #e3e7ef; border-radius: 12px; padding: 6px;
-    box-shadow: 0 16px 40px rgba(20, 30, 60, .18); font-family: Vazirmatn, Tahoma, sans-serif;
+    box-shadow: 0 16px 40px rgba(20, 30, 60, .18); font-family: var(--dkds-font-family,inherit), Tahoma, sans-serif;
 }
 .ncd-ctx.open { display: block; }
 .ncd-ctx .ncd-menu-item { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 14px; border: 0; background: none; padding: 8px 10px; border-radius: 8px; font-size: 13px; cursor: pointer; color: #1f2a30; font-family: inherit; }
@@ -271,7 +271,7 @@ textarea.ncd-input { height: auto; padding: 8px 10px; line-height: 1.7; }
 .ncd-size-badge {
     position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap;
     background: var(--acc); color: #fff; font-size: 10.5px; padding: 1px 7px; border-radius: 6px; pointer-events: none; direction: ltr;
-    font-family: Vazirmatn, Tahoma, sans-serif;
+    font-family: var(--dkds-font-family,inherit), Tahoma, sans-serif;
 }
 .ncd-el.ncd-el-line .ncd-size-badge { top: calc(100% + 10px); }
 
@@ -285,7 +285,7 @@ textarea.ncd-input { height: auto; padding: 8px 10px; line-height: 1.7; }
 .ncd-qr-ink { position: absolute; inset: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .ncd-bars { width: 100%; line-height: 0; pointer-events: none; }
 .ncd-bars svg { display: block; width: 100%; height: 100%; }
-.ncd-bars-t { text-align: center; direction: ltr; line-height: 1; letter-spacing: .05em; font-family: Vazirmatn, Tahoma, sans-serif; pointer-events: none; white-space: nowrap; overflow: hidden; }
+.ncd-bars-t { text-align: center; direction: ltr; line-height: 1; letter-spacing: .05em; font-family: var(--dkds-font-family,inherit), Tahoma, sans-serif; pointer-events: none; white-space: nowrap; overflow: hidden; }
 
 /* Layers: drag to reorder */
 .ncd-layer { position: relative; }

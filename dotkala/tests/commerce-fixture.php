@@ -10,11 +10,41 @@ if ( ! in_array( wp_parse_url( home_url(), PHP_URL_HOST ), array( 'localhost', '
 	exit( 1 );
 }
 $manifest = sys_get_temp_dir() . '/dotkala-commerce-fixture.json';
+$mode = $argv[1] ?? '';
+if ( in_array( $mode, array( 'saved-cart-classic', 'saved-cart-stock' ), true ) ) {
+	$data = is_file( $manifest ) ? json_decode( file_get_contents( $manifest ), true ) : array();
+	if ( empty( $data['saved_cart_classic_id'] ) ) {
+		exit( 1 );
+	}
+	if ( 'saved-cart-classic' === $mode ) {
+		update_option( 'woocommerce_cart_page_id', $data['saved_cart_classic_id'] );
+	} else {
+		$variation = wc_get_product( $data['small_variation_id'] );
+		$variation->set_manage_stock( true );
+		$variation->set_stock_quantity( (int) ( $argv[2] ?? 1 ) );
+		$variation->save();
+	}
+	exit;
+}
 if ( 'cleanup' === ( $argv[1] ?? '' ) ) {
 	$data = is_file( $manifest ) ? json_decode( file_get_contents( $manifest ), true ) : array();
 	if ( array_key_exists( 'coming_soon', $data ) ) {
 		if ( null === $data['coming_soon'] ) { delete_option( 'woocommerce_coming_soon' ); }
 		else { update_option( 'woocommerce_coming_soon', $data['coming_soon'] ); }
+	}
+	if ( isset( $data['saved_cart_classic_id'] ) ) {
+		update_option( 'woocommerce_cart_page_id', $data['original_cart_id'] );
+		$options = (array) get_option( 'readystore_options', array() );
+		if ( array_key_exists( 'original_saved_cart_setting', $data ) ) {
+			$options['save_for_later_cart'] = $data['original_saved_cart_setting'];
+		} else {
+			unset( $options['save_for_later_cart'] );
+		}
+		if ( $options || $data['original_store_options_exist'] ) {
+			update_option( 'readystore_options', $options );
+		} else {
+			delete_option( 'readystore_options' );
+		}
 	}
 	foreach ( (array) ( $data['ids'] ?? array() ) as $id ) {
 		if ( 'yes' === get_post_meta( $id, '_dotkala_test_fixture', true ) ) {
@@ -64,7 +94,11 @@ foreach ( array( 'Small' => '110000', 'Large' => '140000' ) as $size => $price )
 	$variation->set_virtual( true );
 	$variation->set_status( 'publish' );
 	$variation->update_meta_data( '_dotkala_test_fixture', 'yes' );
-	$data['ids'][] = $variation->save();
+	$variation_id = $variation->save();
+	$data['ids'][] = $variation_id;
+	if ( 'Small' === $size ) {
+		$data['small_variation_id'] = $variation_id;
+	}
 }
 WC_Product_Variable::sync( $parent_id );
 $data['variable_url'] = $variable->get_permalink();
@@ -95,6 +129,29 @@ if ( class_exists( '\Elementor\Plugin' ) ) {
 	$data['elementor_url'] = get_permalink( $page_id );
 }
 $data['coming_soon'] = get_option( 'woocommerce_coming_soon', null );
+if ( 'saved-cart' === $mode ) {
+	$classic_id = wp_insert_post( array(
+		'post_type'    => 'page',
+		'post_status'  => 'publish',
+		'post_title'   => 'Dotkala classic cart test',
+		'post_content' => '[woocommerce_cart]',
+	) );
+	update_post_meta( $classic_id, '_dotkala_test_fixture', 'yes' );
+	$data['ids'][] = $classic_id;
+	$data['saved_cart_classic_id'] = $classic_id;
+	$data['saved_cart_classic_url'] = get_permalink( $classic_id );
+	$data['original_cart_id'] = get_option( 'woocommerce_cart_page_id' );
+	$store_options = get_option( 'readystore_options', null );
+	$data['original_store_options_exist'] = null !== $store_options;
+	if ( array_key_exists( 'save_for_later_cart', (array) $store_options ) ) {
+		$data['original_saved_cart_setting'] = $store_options['save_for_later_cart'];
+	}
+}
 file_put_contents( $manifest, wp_json_encode( $data ) );
+if ( 'saved-cart' === $mode ) {
+	$options = (array) $store_options;
+	$options['save_for_later_cart'] = true;
+	update_option( 'readystore_options', $options );
+}
 update_option( 'woocommerce_coming_soon', 'no' );
 echo wp_json_encode( $data );

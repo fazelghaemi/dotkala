@@ -61,14 +61,32 @@ class Dotkala_Elementor_Story_Strip extends Dotkala_Elementor_Marketplace_Widget
 	public function get_title() { return __( 'Story category strip', 'dotkala' ); }
 	protected function register_controls() {
 		$this->start_controls_section( 'content', array( 'label' => __( 'Content', 'dotkala' ) ) );
-		$this->add_control( 'source', array( 'label' => __( 'Source', 'dotkala' ), 'type' => \Elementor\Controls_Manager::SELECT, 'options' => array( 'categories' => __( 'Categories', 'dotkala' ), 'products' => __( 'Products', 'dotkala' ) ), 'default' => 'categories' ) );
+		$this->add_control( 'source', array(
+			'label' => __( 'Source', 'dotkala' ),
+			'type' => \Elementor\Controls_Manager::SELECT,
+			'options' => array(
+				'categories' => __( 'Categories', 'dotkala' ),
+				'products'   => __( 'Products', 'dotkala' ),
+				'stories'    => __( 'Published stories', 'dotkala' ),
+				'auto'       => __( 'Stories with product fallback', 'dotkala' ),
+			),
+			'default' => 'categories',
+		) );
 		$this->add_control( 'limit', array( 'label' => __( 'Count', 'dotkala' ), 'type' => \Elementor\Controls_Manager::NUMBER, 'min' => 1, 'max' => 16, 'default' => 12 ) );
 		$this->end_controls_section();
 	}
 	protected function render() {
-		if ( ! taxonomy_exists( 'product_cat' ) ) { return; }
 		$limit = min( 16, max( 1, absint( $this->get_settings_for_display( 'limit' ) ) ) );
-		if ( 'products' === $this->get_settings_for_display( 'source' ) && function_exists( 'wc_get_products' ) ) {
+		$source = $this->get_settings_for_display( 'source' );
+		if ( in_array( $source, array( 'stories', 'auto' ), true ) ) {
+			$stories = shortcode_exists( 'storypro_pro' ) ? do_shortcode( '[storypro_pro compact="1" limit="' . $limit . '"]' ) : '';
+			if ( '' !== trim( $stories ) || 'stories' === $source ) {
+				echo $stories; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered module output.
+				return;
+			}
+		}
+		if ( ! taxonomy_exists( 'product_cat' ) ) { return; }
+		if ( in_array( $source, array( 'products', 'auto' ), true ) && function_exists( 'wc_get_products' ) ) {
 			$products = wc_get_products( array( 'limit' => $limit, 'status' => 'publish', 'visibility' => 'catalog' ) );
 			echo '<nav class="dk-market-stories" aria-label="' . esc_attr__( 'Discover products', 'dotkala' ) . '">';
 			foreach ( $products as $product ) {

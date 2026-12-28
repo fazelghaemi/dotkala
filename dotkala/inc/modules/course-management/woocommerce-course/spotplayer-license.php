@@ -1452,7 +1452,7 @@ function nias_spot_build_update_payload($courses)
 
 function nias_spot_woo_admin_order_save($oid)
 {
-    if (!is_admin() || wp_doing_autosave() || !current_user_can('manage_options')) {
+    if (!is_admin() || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || !current_user_can('manage_options')) {
         return;
     }
     $ord = wc_get_order($oid);
@@ -1560,7 +1560,7 @@ function nias_spot_edd_admin_dl($dl_id)
 
 function nias_spot_edd_admin_dl_save($dl_id)
 {
-    if (!is_admin() || wp_doing_autosave() || !current_user_can('manage_options')) {
+    if (!is_admin() || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || !current_user_can('manage_options')) {
         return;
     }
     $raw = isset($_POST['nias_spot_course']) ? (string) wp_unslash($_POST['nias_spot_course']) : '';
@@ -1581,7 +1581,7 @@ function nias_spot_edd_admin_payment_box($pid)
 
 function nias_spot_edd_admin_payment_save($pid)
 {
-    if (!is_admin() || wp_doing_autosave() || !current_user_can('manage_options')) {
+    if (!is_admin() || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || !current_user_can('manage_options')) {
         return;
     }
     $pay = edd_get_payment($pid);

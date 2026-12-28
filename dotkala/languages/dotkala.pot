@@ -1591,3 +1591,68 @@ msgstr ""
 msgid "Answer"
 msgstr ""
 
+msgid "Save for later"
+msgstr ""
+
+msgid "Your cart session has expired. Reload the cart and try again."
+msgstr ""
+
+msgid "This item cannot be saved for later."
+msgstr ""
+
+msgid "Remove an item from your saved list before adding another."
+msgstr ""
+
+msgid "This product is no longer available."
+msgstr ""
+
+msgid "The saved item could not be returned to the cart."
+msgstr ""
+
+msgid "Items in your cart"
+msgstr ""
+
+msgid "Save item"
+msgstr ""
+
+msgid "Saved items"
+msgstr ""
+
+msgid "Unavailable product"
+msgstr ""
+
+msgid "Return to cart"
+msgstr ""
+
+msgid "Remove saved item"
+msgstr ""
+
+msgid "Selected related products"
+msgstr ""
+
+msgid "404 page template"
+msgstr ""
+
+msgid "Choose which products appear in the related products section. Leave empty for automatic suggestions."
+msgstr ""
+
+msgid "Dotkala starter layouts"
+msgstr ""
+
+msgid "Activate Elementor and WooCommerce and assign a WooCommerce shop page before installing the layouts."
+msgstr ""
+
+msgid "The starter layouts are active. Open Pages or Elementor to edit them."
+msgstr ""
+
+msgid "Install the Dotkala storefront pages and templates and assign the homepage, cart, checkout and account pages. Existing page and template content is preserved."
+msgstr ""
+
+msgid "Install and activate layouts"
+msgstr ""
+
+msgid "A starter layout installation is already running."
+msgstr ""
+
+msgid "The starter layout file could not be loaded."
+msgstr ""

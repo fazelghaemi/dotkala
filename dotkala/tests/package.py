@@ -11,6 +11,8 @@ destination.parent.mkdir(parents=True, exist_ok=True)
 with ZipFile(destination, 'w', ZIP_DEFLATED) as archive:
     for source in sorted(theme.rglob('*')):
         relative = source.relative_to(theme)
+        if relative.parts[0] in {'tools', 'tests'}:
+            continue
         # Private reference material and authenticated-site captures are not
         # marketplace deliverables. Keep them only in the working tree.
         if relative.parts[0] == 'doc' and source.name not in {'RELEASE-1.3.0.md', 'INSTALL.md', 'LICENSES.md', 'CHANGELOG.md'}:
@@ -20,7 +22,8 @@ with ZipFile(destination, 'w', ZIP_DEFLATED) as archive:
 with ZipFile(destination) as archive:
     names = archive.namelist()
     assert not any('\\' in name for name in names)
-    for required in ('style.css', 'functions.php', 'doc/RELEASE-1.3.0.md'):
+    assert not any(name.startswith((f'{theme.name}/tools/', f'{theme.name}/tests/')) for name in names)
+    for required in ('style.css', 'functions.php', 'doc/RELEASE-1.3.0.md', 'assets/demo/starter-layouts.json'):
         assert f'{theme.name}/{required}' in names
     assert archive.testzip() is None
 print(f'PASS: {len(names)} portable entries; archive integrity verified: {destination}')

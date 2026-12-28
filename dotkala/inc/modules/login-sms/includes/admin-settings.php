@@ -17,7 +17,7 @@ function readysms_enqueue_admin_assets($hook_suffix) {
     if (strpos($current_page, 'readysms-') !== 0 && !$is_dotkala_sms_page) {
         return;
     }
-    wp_enqueue_style('readysms-font', READYSMS_URL . 'assets/css/font.css', array(), READYSMS_VERSION);
+    wp_enqueue_style('readysms-font', READYSMS_URL . 'assets/css/font.css', array('dotkala-ds-base'), READYSMS_VERSION . '.' . filemtime(READYSMS_DIR . 'assets/css/font.css'));
     $plugin_page_slug_base = 'readysms-settings';
     $load_assets = false;
 
@@ -55,7 +55,7 @@ function readysms_enqueue_admin_assets($hook_suffix) {
         wp_enqueue_media();
     }
 
-    wp_enqueue_style('readysms-admin-panel-style', READYSMS_URL . 'assets/css/panel.css', array('readysms-font'), READYSMS_VERSION);
+    wp_enqueue_style('readysms-admin-panel-style', READYSMS_URL . 'assets/css/panel.css', array('readysms-font'), READYSMS_VERSION . '.' . filemtime(READYSMS_DIR . 'assets/css/panel.css'));
     wp_enqueue_style('readysms-front-style', READYSMS_URL . 'assets/css/custom-login.css', array('readysms-font'), READYSMS_VERSION);
     wp_enqueue_style('readysms-elementor-widget', READYSMS_URL . 'assets/css/elementor-widget.css', array('readysms-front-style'), READYSMS_VERSION);
     wp_enqueue_style('readysms-auth-design', READYSMS_URL . 'assets/css/auth-design.css', array('readysms-elementor-widget'), READYSMS_VERSION);

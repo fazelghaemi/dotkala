@@ -66,7 +66,7 @@ class BebanStore_Product_English_Title extends BebanStore_Shortcode_Feature {
      */
     public function save_english_title_field($product) {
         // Double check that feature is enabled
-        if (!$this->is_enabled() || !is_admin() || wp_doing_autosave()) {
+        if (!$this->is_enabled() || !is_admin() || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE )) {
             return;
         }
 

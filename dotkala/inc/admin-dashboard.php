@@ -23,7 +23,7 @@ function dotkala_admin_assets( $hook ) {
 	wp_register_style( 'dotkala-admin-navigation', false, array(), DOTKALA_VERSION );
 	wp_enqueue_style( 'dotkala-admin-navigation' );
 	wp_add_inline_style( 'dotkala-admin-navigation', '#toplevel_page_dotkala-settings .wp-submenu{display:none!important}#toplevel_page_dotkala-settings.wp-has-submenu>a:after{display:none}' );
-	if ( 'toplevel_page_dotkala-settings' !== $hook && 0 !== strpos( $hook, 'dotkala_page_' ) ) {
+	if ( 'toplevel_page_dotkala-settings' !== $hook && 'tools_page_dotkala-starter-layouts' !== $hook && 0 !== strpos( $hook, 'dotkala_page_' ) ) {
 		return;
 	}
 	$admin_css_path = DOTKALA_DIR . '/assets/css/admin.css';

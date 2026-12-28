@@ -1024,11 +1024,9 @@ function nias_instructor_dashboard_styles()
     }
     $printed = true;
 
-    $font = function_exists('nias_course_font_face_css') ? nias_course_font_face_css() : '';
     ob_start(); ?>
     <style>
-        <?php echo $font; ?>
-        .nias-idash{font-family:'Vazirmatn',system-ui,-apple-system,sans-serif;background:#eef1f4;color:#2b363c;border-radius:18px;padding:22px;direction:rtl;text-align:right;-webkit-font-smoothing:antialiased;line-height:1.7;box-sizing:border-box}
+        .nias-idash{font-family:var(--dkds-font-family,inherit),system-ui,-apple-system,sans-serif;background:#eef1f4;color:#2b363c;border-radius:18px;padding:22px;direction:rtl;text-align:right;-webkit-font-smoothing:antialiased;line-height:1.7;box-sizing:border-box}
         .nias-idash *{box-sizing:border-box}
         .nias-idash svg{flex:none}
         .nias-idash a{text-decoration:none}

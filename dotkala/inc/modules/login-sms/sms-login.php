@@ -44,7 +44,7 @@ if (did_action('elementor/loaded')) {
  */
 function readysms_enqueue_front_scripts() {
     if (!is_admin()) {
-        wp_enqueue_style('readysms-font', READYSMS_URL . 'assets/css/font.css', array(), READYSMS_VERSION);
+        wp_enqueue_style('readysms-font', READYSMS_URL . 'assets/css/font.css', array('dotkala-ds-base'), READYSMS_VERSION . '.' . filemtime(READYSMS_DIR . 'assets/css/font.css'));
         wp_enqueue_style(
             'readysms-front-style',
             READYSMS_URL . 'assets/css/custom-login.css',

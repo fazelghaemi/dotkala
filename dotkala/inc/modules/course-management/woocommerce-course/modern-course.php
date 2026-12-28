@@ -3025,7 +3025,7 @@ function nias_modern_course_button_shortcode($atts)
 add_action('wp_footer', 'nias_modern_course_sticky_button');
 function nias_modern_course_sticky_button()
 {
-    if (nias_modern_course_mode() !== 'auto') {
+    if (nias_modern_course_mode() !== 'auto' || !empty($_GET[NIAS_MODERN_QV])) {
         return;
     }
     if (!function_exists('is_product') || !is_product()) {
@@ -3078,7 +3078,7 @@ function nias_modern_course_takeover()
         return;
     }
     $product_id = get_queried_object_id();
-    if (!$product_id || !nias_is_course_post($product_id)) {
+    if (!$product_id || !nias_is_course_post($product_id) || post_password_required($product_id)) {
         return;
     }
 
@@ -3092,44 +3092,44 @@ function nias_modern_course_takeover()
 
     $title = get_the_title($product_id);
     nocache_headers();
+    add_filter('wp_robots', static function ($robots) {
+        unset($robots['follow']);
+        $robots['noindex'] = true;
+        $robots['nofollow'] = true;
+        return $robots;
+    });
     ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex,nofollow">
-    <title><?php echo esc_html($title); ?></title>
+    <?php wp_head(); ?>
     <style>
-        /* Focused (standalone) view has no theme, so load Vazir for a consistent
-           Persian look (the shortcode/auto in-page mode still inherits the theme font). */
-        @font-face{font-family:'Vazir';src:url('<?php echo esc_url(NIAS_FONTS_URL . 'Vazir.ttf'); ?>') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-        @font-face{font-family:'Vazir';src:url('<?php echo esc_url(NIAS_FONTS_URL . 'Vazir-Medium.ttf'); ?>') format('truetype');font-weight:500;font-style:normal;font-display:swap}
-        @font-face{font-family:'Vazir';src:url('<?php echo esc_url(NIAS_FONTS_URL . 'Vazir-Bold.ttf'); ?>') format('truetype');font-weight:700;font-style:normal;font-display:swap}
-        html,body{margin:0;padding:0;background:#eef1f4}
-        body{font-family:'Vazir',system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
-        .nmc-sa-bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;background:#fff;border-bottom:1px solid #e9ecef;padding:12px 18px;font-family:inherit}
-        .nmc-sa-back{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:#1e83f0;text-decoration:none;background:#eef4fe;border-radius:10px;padding:9px 16px}
-        .nmc-sa-back:hover{background:#e0ecfd}
-        .nmc-sa-title{font-size:15px;font-weight:800;color:#1f2a30;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .dk-course-player{margin:0;background:var(--dkds-bg);font-family:var(--dkds-font-family)}
+        .nmc-sa-bar{position:sticky;top:var(--wp-admin--admin-bar--height,0px);z-index:10;display:flex;align-items:center;gap:12px;background:var(--dkds-color-surface);border-bottom:1px solid var(--st-neutral-t1-5-default);padding:12px 16px}
+        .nmc-sa-back{flex-shrink:0}
+        .nmc-sa-title{font-size:var(--dkds-text-md);font-weight:var(--dkds-font-semibold);color:var(--dkds-color-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
         .nmc-sa-page{max-width:1888px;margin:0 auto}
     </style>
 </head>
-<body dir="rtl">
+<body <?php body_class('dk-course-player'); ?> dir="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>">
+    <?php wp_body_open(); ?>
     <div class="nmc-sa-bar">
-        <a class="nmc-sa-back" href="<?php echo esc_url($back); ?>">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        <a class="dk-btn button--ghost nmc-sa-back" href="<?php echo esc_url($back); ?>">
+            <?php echo dotkala_icon(is_rtl() ? 'chevron-right' : 'chevron-left'); ?>
             <span><?php echo esc_html__('Back to the product page', 'nias-course-widget'); ?></span>
         </a>
         <span class="nmc-sa-title"><?php echo esc_html($title); ?></span>
     </div>
-    <div class="nmc-sa-page"><?php
+    <main class="nmc-sa-page"><?php
         echo $html; // already escaped/sanitized inside the renderer
         // Linked quiz (آزمون‌ساز) shown inside the focused modern-course view.
         if (function_exists('nias_quiz_render_for_course')) {
             echo nias_quiz_render_for_course($product_id);
             echo apply_filters('nias_modern_course_extra', '', $product_id); // phpcs:ignore -- module blocks (reviews …)
         }
-    ?></div>
+    ?></main>
+    <?php wp_footer(); ?>
 </body>
 </html>
     <?php

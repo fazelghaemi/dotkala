@@ -21,6 +21,22 @@ $managed = get_option( 'dotkala_designed_templates', array() );
 $archive_widgets = array( 'dotkala-blog-archive-title', 'dotkala-blog-archive-description', 'dotkala-current-post-results', 'dotkala-blog-pagination' );
 $layouts['post_archive'] = array( 'title' => 'دات‌کالا — آرشیو نوشته‌ها', 'data' => array( dk_layout_container( array_map( 'dk_layout_widget', $archive_widgets ) ) ) );
 $layouts['search'] = array( 'title' => 'دات‌کالا — نتایج جست‌وجو', 'data' => array( dk_layout_container( array_map( 'dk_layout_widget', array( 'dotkala-blog-archive-title', 'dotkala-current-post-results', 'dotkala-blog-pagination' ) ) ) ) );
+$not_found_hero = dk_layout_widget( 'dotkala-hero' );
+$not_found_hero['settings'] = array(
+	'eyebrow' => '۴۰۴',
+	'title' => 'صفحه پیدا نشد',
+	'title_tag' => 'h1',
+	'layout' => 'centered',
+	'min_height' => array( 'unit' => 'px', 'size' => 320 ),
+	'min_height_mobile' => array( 'unit' => 'px', 'size' => 260 ),
+	'description' => 'از جست‌وجو استفاده کنید یا به صفحهٔ اصلی فروشگاه برگردید.',
+	'primary_text' => 'بازگشت به صفحهٔ اصلی',
+	'primary_link' => array( 'url' => home_url( '/' ) ),
+);
+$layouts['not_found'] = array(
+	'title' => 'دات‌کالا — صفحه پیدا نشد',
+	'data' => array( dk_layout_container( array( $not_found_hero, dk_layout_widget( 'dotkala-blog-search' ) ), 'dk-builder-not-found' ) ),
+);
 $requested = array_slice( $argv, 1 );
 if ( $requested ) { $layouts = array_intersect_key( $layouts, array_flip( $requested ) ); }
 if ( false === get_option( 'dotkala_template_design_backup', false ) ) {

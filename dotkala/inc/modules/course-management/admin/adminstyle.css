@@ -52,7 +52,7 @@
       }
 
       body.toplevel_page_nias-course-settings *:not(#wpadminbar *, body.toplevel_page_nias-course-settings i , body.toplevel_page_nias-course-settings [role=treeitem] span[aria-hidden] , body.toplevel_page_nias-course-settings .dashicons) {
-          font-family: 'Vazirmatn' !important;
+          font-family: var(--dkds-font-family,inherit) !important;
       }
 
       .h_iframe-aparat_embed_frame {
@@ -119,11 +119,11 @@
     }
     
     .nias-course-product-option h1, .nias-course-product-option h2, .nias-course-product-option h3, .nias-course-product-option h4, .nias-course-product-option h5, .nias-course-product-option h6 {
-        font-family: vazirmatn!important;
+        font-family: var(--dkds-font-family,inherit)!important;
         font-weight: 600;
     }
     .nias-course-product-option {
-        font-family: vazirmatn!important;
+        font-family: var(--dkds-font-family,inherit)!important;
     }
     
 .toplevel_page_nias-course-settings .toplevel_page_nias-course-settings img{
@@ -181,7 +181,7 @@
 
 body.toplevel_page_nias-course-settings{
 body *:not(#wpadminbar *,i){
-  font-family: 'Vazirmatn'!important;
+  font-family: var(--dkds-font-family,inherit)!important;
 }
 }
 .h_iframe-aparat_embed_frame {
@@ -198,7 +198,7 @@ body *:not(#wpadminbar *,i){
     color: #16182a;
     min-height: calc(100vh - 32px);
     padding-bottom: 80px;
-    font-family: 'Vazirmatn', sans-serif;
+    font-family: var(--dkds-font-family,inherit);
 }
 .nias-settings-app a { box-shadow: none; }
 
@@ -406,4 +406,53 @@ body *:not(#wpadminbar *,i){
 }
 @media (max-width: 600px) {
     .nias-set-aside { flex-direction: column; }
+}
+/* Course settings share the Dotkala surfaces, controls and type scale. */
+.dk-admin .nias-settings-app {
+    margin: 0;
+    background: var(--dkds-bg);
+    color: var(--dkds-color-text);
+    font-family: var(--dkds-font-family);
+}
+.dk-admin .nias-settings-app :is(.nias-card, .nias-set-bar) {
+    background: var(--dkds-surface);
+    border-color: var(--st-neutral-t1-5-default);
+    box-shadow: none;
+}
+.dk-admin .nias-brand-logo {
+    background: var(--dkds-accent);
+    color: var(--fg-neutral-t3-0-default);
+    box-shadow: none;
+}
+.dk-admin .nias-tab { font-weight: var(--dkds-font-medium); }
+.dk-admin .nias-tab.active { border-color: var(--dkds-accent); color: var(--dkds-accent); }
+.dk-admin .nias-switch-track { width: 36px; height: 20px; background: var(--st-neutral-t1-4-default); }
+.dk-admin .nias-switch-knob {
+    inset-block-start: 2px;
+    inset-inline-start: 2px;
+    right: auto;
+    width: 16px;
+    height: 16px;
+    box-shadow: none;
+    transition: inset-inline-start .22s;
+}
+.dk-admin .nias-switch-cb:checked ~ .nias-switch-track { background: var(--dkds-accent); }
+.dk-admin .nias-switch-cb:checked ~ .nias-switch-track .nias-switch-knob { inset-inline-start: 18px; right: auto; }
+.dk-admin .nias-switch-cb:focus-visible ~ .nias-switch-track { outline: 2px solid var(--st-neutral-focus); outline-offset: 2px; box-shadow: none; }
+.dk-admin .nias-settings-app :is(.nias-btn-primary, .nias-btn-soft, .nias-btn-danger) {
+    min-height: 40px;
+    border-radius: var(--dkds-radius-lg);
+    padding: 6px 16px;
+    font-weight: var(--dkds-font-medium);
+    box-shadow: none;
+}
+.dk-admin .nias-settings-app .nias-btn-primary {
+    background: var(--dkds-accent);
+    color: var(--fg-neutral-t3-0-default);
+}
+.dk-admin .nias-settings-app .nias-btn-primary:hover { background: var(--dkds-accent-hover); }
+.dk-admin .nias-settings-app :is(.nias-input, .nias-select) {
+    min-height: 40px;
+    border-radius: var(--dkds-radius-md);
+    font-weight: var(--dkds-font-normal);
 }

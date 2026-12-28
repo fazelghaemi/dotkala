@@ -30,6 +30,7 @@ $dotkala_includes = array(
 	'inc/modules.php',
 	'inc/elementor.php',
 	'inc/theme-builder.php',
+	'inc/starter-layouts.php',
 	'inc/admin-options.php',
 	'inc/admin-dashboard.php',
 );

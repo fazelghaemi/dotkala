@@ -1,0 +1,888 @@
+{
+    "pages": {
+        "faq": {
+            "title": "پرسش‌های متداول",
+            "elements": [
+                {
+                    "id": "dkmain",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "gap": {
+                            "unit": "px",
+                            "size": 32
+                        },
+                        "padding": {
+                            "unit": "px",
+                            "top": "24",
+                            "right": "0",
+                            "bottom": "48",
+                            "left": "0",
+                            "isLinked": false
+                        }
+                    },
+                    "elements": [
+                        {
+                            "id": "5e6389e",
+                            "elType": "widget",
+                            "widgetType": "dotkala-faq",
+                            "settings": {
+                                "heading": "پاسخ پرسش‌های شما",
+                                "items": [
+                                    {
+                                        "question": "چطور سفارش ثبت کنم؟",
+                                        "answer": "محصول را انتخاب کنید، گزینه‌های آن را مشخص کنید و به سبد خرید اضافه کنید. سپس نشانی و روش ارسال را در مرحله پرداخت تکمیل کنید."
+                                    },
+                                    {
+                                        "question": "هزینه ارسال چطور محاسبه می‌شود؟",
+                                        "answer": "روش‌ها و هزینه‌های ارسال پس از تکمیل نشانی در مرحله پرداخت نمایش داده می‌شوند."
+                                    },
+                                    {
+                                        "question": "چطور وضعیت سفارش را ببینم؟",
+                                        "answer": "از بخش سفارش‌های حساب کاربری یا صفحه پیگیری سفارش، با شماره سفارش و ایمیل ثبت‌شده وضعیت آن را مشاهده کنید."
+                                    },
+                                    {
+                                        "question": "چطور محصولات را مقایسه کنم؟",
+                                        "answer": "دکمه مقایسه را روی کارت محصولات انتخاب کنید؛ سپس صفحه مقایسه را باز کنید تا مشخصات آن‌ها را کنار هم ببینید."
+                                    }
+                                ]
+                            },
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        },
+        "tracking": {
+            "title": "پیگیری سفارش",
+            "elements": [
+                {
+                    "id": "dkmain",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "gap": {
+                            "unit": "px",
+                            "size": 32
+                        },
+                        "padding": {
+                            "unit": "px",
+                            "top": "24",
+                            "right": "0",
+                            "bottom": "48",
+                            "left": "0",
+                            "isLinked": false
+                        }
+                    },
+                    "elements": [
+                        {
+                            "id": "c15fa18",
+                            "elType": "widget",
+                            "widgetType": "dotkala-order-tracking",
+                            "settings": {
+                                "heading": "وضعیت سفارش شما"
+                            },
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        },
+        "home": {
+            "title": "خانه",
+            "elements": [
+                {
+                    "id": "dkmarket",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "gap": {
+                            "unit": "px",
+                            "size": 24
+                        },
+                        "padding": {
+                            "unit": "px",
+                            "top": "0",
+                            "right": "0",
+                            "bottom": "48",
+                            "left": "0",
+                            "isLinked": false
+                        }
+                    },
+                    "elements": [
+                        {
+                            "id": "c7048f4",
+                            "elType": "widget",
+                            "widgetType": "dotkala-story-strip",
+                            "settings": {
+                                "limit": 12,
+                                "source": "auto"
+                            },
+                            "elements": []
+                        },
+                        {
+                            "id": "f7604f9",
+                            "elType": "widget",
+                            "widgetType": "dotkala-market-banner",
+                            "settings": {
+                                "slides": [
+                                    {
+                                        "title": "انتخاب‌های تازه، خریدی متفاوت",
+                                        "description": "دنیایی از انتخاب، برای هر روز شما",
+                                        "button": "مشاهده محصولات",
+                                        "image": {
+                                            "url": "{{assets}}/images/marketplace-hero-v1.png"
+                                        },
+                                        "link": {
+                                            "url": "{{shop}}"
+                                        }
+                                    },
+                                    {
+                                        "title": "همراه سبک زندگی شما",
+                                        "description": "انتخاب‌های کاربردی برای روزهای پیش رو",
+                                        "button": "کشف تازه‌ها",
+                                        "image": {
+                                            "url": "{{assets}}/images/marketplace-fashion-v1.png"
+                                        },
+                                        "link": {
+                                            "url": "{{shop}}"
+                                        }
+                                    }
+                                ],
+                                "heading_tag": "h1"
+                            },
+                            "elements": []
+                        },
+                        {
+                            "id": "9215299",
+                            "elType": "widget",
+                            "widgetType": "dotkala-service-grid",
+                            "settings": {
+                                "layout": "shortcuts",
+                                "items": [
+                                    {
+                                        "title": "فروشگاه",
+                                        "description": "",
+                                        "icon": "cart",
+                                        "link": {
+                                            "url": "{{shop}}"
+                                        }
+                                    },
+                                    {
+                                        "title": "پیشنهادهای ویژه",
+                                        "description": "",
+                                        "icon": "tag",
+                                        "link": {
+                                            "url": "{{home}}#offers"
+                                        }
+                                    },
+                                    {
+                                        "title": "مقایسه",
+                                        "description": "",
+                                        "icon": "compare",
+                                        "link": {
+                                            "url": "{{page:compare}}"
+                                        }
+                                    },
+                                    {
+                                        "title": "علاقه‌مندی‌ها",
+                                        "description": "",
+                                        "icon": "heart",
+                                        "link": {
+                                            "url": "{{page:wishlist}}"
+                                        }
+                                    },
+                                    {
+                                        "title": "پیگیری سفارش",
+                                        "description": "",
+                                        "icon": "truck",
+                                        "link": {
+                                            "url": "{{page:tracking}}"
+                                        }
+                                    },
+                                    {
+                                        "title": "حساب من",
+                                        "description": "",
+                                        "icon": "user",
+                                        "link": {
+                                            "url": "{{page:account}}"
+                                        }
+                                    },
+                                    {
+                                        "title": "راهنمای خرید",
+                                        "description": "",
+                                        "icon": "check",
+                                        "link": {
+                                            "url": "{{page:faq}}"
+                                        }
+                                    },
+                                    {
+                                        "title": "مجله فروشگاه",
+                                        "description": "",
+                                        "icon": "list",
+                                        "link": {
+                                            "url": "{{page:blog}}"
+                                        }
+                                    }
+                                ]
+                            },
+                            "elements": []
+                        },
+                        {
+                            "id": "e91649e",
+                            "elType": "widget",
+                            "widgetType": "dotkala-offer-rail",
+                            "settings": {
+                                "heading": "پیشنهادهای ویژه",
+                                "source": "recent",
+                                "scheme": "pink",
+                                "limit": 10,
+                                "_element_id": "offers"
+                            },
+                            "elements": []
+                        },
+                        {
+                            "id": "6b4b848",
+                            "elType": "widget",
+                            "widgetType": "dotkala-offer-rail",
+                            "settings": {
+                                "heading": "انتخاب‌های تازه",
+                                "source": "recent",
+                                "scheme": "dark",
+                                "limit": 10
+                            },
+                            "elements": []
+                        },
+                        {
+                            "id": "8c19013",
+                            "elType": "widget",
+                            "widgetType": "dotkala-category-cards",
+                            "settings": {
+                                "heading": "خرید بر اساس دسته‌بندی",
+                                "limit": 8
+                            },
+                            "elements": []
+                        },
+                        {
+                            "id": "8ce7e5c",
+                            "elType": "widget",
+                            "widgetType": "dotkala-offer-rail",
+                            "settings": {
+                                "heading": "منتخب فروشگاه",
+                                "source": "popular",
+                                "scheme": "plain",
+                                "limit": 10
+                            },
+                            "elements": []
+                        },
+                        {
+                            "id": "cb056bc",
+                            "elType": "widget",
+                            "widgetType": "dotkala-blog-post-grid",
+                            "settings": {
+                                "heading": "تازه‌های مجله",
+                                "limit": 3
+                            },
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        },
+        "wishlist": {
+            "title": "علاقه‌مندی‌های من",
+            "elements": [
+                {
+                    "id": "dkmain",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "gap": {
+                            "unit": "px",
+                            "size": 32
+                        },
+                        "padding": {
+                            "unit": "px",
+                            "top": "24",
+                            "right": "0",
+                            "bottom": "48",
+                            "left": "0",
+                            "isLinked": false
+                        }
+                    },
+                    "elements": [
+                        {
+                            "id": "0e33067",
+                            "elType": "widget",
+                            "widgetType": "dotkala-wishlist",
+                            "settings": [],
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        },
+        "compare": {
+            "title": "مقایسه محصولات",
+            "elements": [
+                {
+                    "id": "dkmain",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "gap": {
+                            "unit": "px",
+                            "size": 32
+                        },
+                        "padding": {
+                            "unit": "px",
+                            "top": "24",
+                            "right": "0",
+                            "bottom": "48",
+                            "left": "0",
+                            "isLinked": false
+                        }
+                    },
+                    "elements": [
+                        {
+                            "id": "ca983b4",
+                            "elType": "widget",
+                            "widgetType": "dotkala-compare",
+                            "settings": [],
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        },
+        "account": {
+            "title": "حساب کاربری",
+            "elements": [
+                {
+                    "id": "dkmain",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "gap": {
+                            "unit": "px",
+                            "size": 32
+                        },
+                        "padding": {
+                            "unit": "px",
+                            "top": "24",
+                            "right": "0",
+                            "bottom": "48",
+                            "left": "0",
+                            "isLinked": false
+                        }
+                    },
+                    "elements": [
+                        {
+                            "id": "9ac9770",
+                            "elType": "widget",
+                            "widgetType": "dotkala-customer-account",
+                            "settings": [],
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        },
+        "cart": {
+            "title": "سبد خرید",
+            "elements": [
+                {
+                    "id": "dkmain",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "gap": {
+                            "unit": "px",
+                            "size": 32
+                        },
+                        "padding": {
+                            "unit": "px",
+                            "top": "24",
+                            "right": "0",
+                            "bottom": "48",
+                            "left": "0",
+                            "isLinked": false
+                        }
+                    },
+                    "elements": [
+                        {
+                            "id": "408f74f",
+                            "elType": "widget",
+                            "widgetType": "dotkala-cart",
+                            "settings": [],
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        },
+        "checkout": {
+            "title": "تکمیل سفارش",
+            "elements": [
+                {
+                    "id": "dkmain",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "gap": {
+                            "unit": "px",
+                            "size": 32
+                        },
+                        "padding": {
+                            "unit": "px",
+                            "top": "24",
+                            "right": "0",
+                            "bottom": "48",
+                            "left": "0",
+                            "isLinked": false
+                        }
+                    },
+                    "elements": [
+                        {
+                            "id": "bb77fa7",
+                            "elType": "widget",
+                            "widgetType": "dotkala-checkout",
+                            "settings": [],
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        },
+        "blog": {
+            "title": "مجله فروشگاه",
+            "elements": [
+                {
+                    "id": "dkmain",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "gap": {
+                            "unit": "px",
+                            "size": 32
+                        },
+                        "padding": {
+                            "unit": "px",
+                            "top": "24",
+                            "right": "0",
+                            "bottom": "48",
+                            "left": "0",
+                            "isLinked": false
+                        }
+                    },
+                    "elements": [
+                        {
+                            "id": "fe06690",
+                            "elType": "widget",
+                            "widgetType": "dotkala-blog-categories",
+                            "settings": [],
+                            "elements": []
+                        },
+                        {
+                            "id": "b22f0d0",
+                            "elType": "widget",
+                            "widgetType": "dotkala-blog-post-grid",
+                            "settings": {
+                                "limit": 12
+                            },
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        },
+        "about": {
+            "title": "درباره فروشگاه",
+            "elements": [
+                {
+                    "id": "dkmain",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "gap": {
+                            "unit": "px",
+                            "size": 32
+                        },
+                        "padding": {
+                            "unit": "px",
+                            "top": "24",
+                            "right": "0",
+                            "bottom": "48",
+                            "left": "0",
+                            "isLinked": false
+                        }
+                    },
+                    "elements": [
+                        {
+                            "id": "1481eab",
+                            "elType": "widget",
+                            "widgetType": "dotkala-editorial",
+                            "settings": {
+                                "heading": "{{store_name}}",
+                                "body": "محصولات فروشگاه را بررسی کنید و با مقایسه مشخصات، گزینه مناسب خود را انتخاب کنید. جزئیات سفارش، روش ارسال و مبلغ نهایی پیش از ثبت خرید نمایش داده می‌شوند."
+                            },
+                            "elements": []
+                        },
+                        {
+                            "id": "65f5f2d",
+                            "elType": "widget",
+                            "widgetType": "dotkala-category-cards",
+                            "settings": {
+                                "heading": "کشف دسته‌بندی‌ها"
+                            },
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        },
+        "contact": {
+            "title": "ارتباط با فروشگاه",
+            "elements": [
+                {
+                    "id": "dkmain",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "gap": {
+                            "unit": "px",
+                            "size": 32
+                        },
+                        "padding": {
+                            "unit": "px",
+                            "top": "24",
+                            "right": "0",
+                            "bottom": "48",
+                            "left": "0",
+                            "isLinked": false
+                        }
+                    },
+                    "elements": [
+                        {
+                            "id": "52d5278",
+                            "elType": "widget",
+                            "widgetType": "dotkala-store-contact",
+                            "settings": [],
+                            "elements": []
+                        },
+                        {
+                            "id": "4c638d3",
+                            "elType": "widget",
+                            "widgetType": "dotkala-order-tracking",
+                            "settings": {
+                                "heading": "پیگیری خرید"
+                            },
+                            "elements": []
+                        },
+                        {
+                            "id": "05da18b",
+                            "elType": "widget",
+                            "widgetType": "dotkala-faq",
+                            "settings": {
+                                "heading": "راهنمای سفارش",
+                                "items": [
+                                    {
+                                        "question": "چطور سفارش ثبت کنم؟",
+                                        "answer": "محصول را انتخاب کنید، گزینه‌های آن را مشخص کنید و به سبد خرید اضافه کنید. سپس نشانی و روش ارسال را در مرحله پرداخت تکمیل کنید."
+                                    },
+                                    {
+                                        "question": "هزینه ارسال چطور محاسبه می‌شود؟",
+                                        "answer": "روش‌ها و هزینه‌های ارسال پس از تکمیل نشانی در مرحله پرداخت نمایش داده می‌شوند."
+                                    },
+                                    {
+                                        "question": "چطور وضعیت سفارش را ببینم؟",
+                                        "answer": "از بخش سفارش‌های حساب کاربری یا صفحه پیگیری سفارش، با شماره سفارش و ایمیل ثبت‌شده وضعیت آن را مشاهده کنید."
+                                    },
+                                    {
+                                        "question": "چطور محصولات را مقایسه کنم؟",
+                                        "answer": "دکمه مقایسه را روی کارت محصولات انتخاب کنید؛ سپس صفحه مقایسه را باز کنید تا مشخصات آن‌ها را کنار هم ببینید."
+                                    }
+                                ]
+                            },
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "templates": {
+        "product": {
+            "title": "دات‌کالا — صفحه محصول",
+            "elements": [
+                {
+                    "id": "075558e",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": ""
+                    },
+                    "elements": [
+                        {
+                            "id": "f4b73ef",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "dk-builder-product-grid"
+                            },
+                            "elements": [
+                                {
+                                    "id": "1c7a849",
+                                    "elType": "widget",
+                                    "widgetType": "dotkala-product-gallery",
+                                    "settings": [],
+                                    "elements": []
+                                },
+                                {
+                                    "id": "376f038",
+                                    "elType": "widget",
+                                    "widgetType": "dotkala-product-summary",
+                                    "settings": [],
+                                    "elements": []
+                                }
+                            ]
+                        },
+                        {
+                            "id": "706f7db",
+                            "elType": "widget",
+                            "widgetType": "dotkala-product-after-summary",
+                            "settings": [],
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        },
+        "shop": {
+            "title": "دات‌کالا — فروشگاه و دسته‌بندی",
+            "elements": [
+                {
+                    "id": "d0ddf1e",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": ""
+                    },
+                    "elements": [
+                        {
+                            "id": "39cec14",
+                            "elType": "widget",
+                            "widgetType": "dotkala-product-archive-title",
+                            "settings": [],
+                            "elements": []
+                        },
+                        {
+                            "id": "d22c631",
+                            "elType": "widget",
+                            "widgetType": "dotkala-product-archive-description",
+                            "settings": [],
+                            "elements": []
+                        },
+                        {
+                            "id": "ca81c74",
+                            "elType": "widget",
+                            "widgetType": "dotkala-shop-catalog",
+                            "settings": [],
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        },
+        "post": {
+            "title": "دات‌کالا — صفحه نوشته",
+            "elements": [
+                {
+                    "id": "44ad662",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": ""
+                    },
+                    "elements": [
+                        {
+                            "id": "3528b02",
+                            "elType": "widget",
+                            "widgetType": "dotkala-post-title",
+                            "settings": [],
+                            "elements": []
+                        },
+                        {
+                            "id": "a086b40",
+                            "elType": "widget",
+                            "widgetType": "dotkala-post-meta",
+                            "settings": [],
+                            "elements": []
+                        },
+                        {
+                            "id": "8730a4c",
+                            "elType": "widget",
+                            "widgetType": "dotkala-post-featured-image",
+                            "settings": [],
+                            "elements": []
+                        },
+                        {
+                            "id": "a3e0e83",
+                            "elType": "widget",
+                            "widgetType": "dotkala-post-content",
+                            "settings": [],
+                            "elements": []
+                        },
+                        {
+                            "id": "df95f1f",
+                            "elType": "widget",
+                            "widgetType": "dotkala-post-author",
+                            "settings": [],
+                            "elements": []
+                        },
+                        {
+                            "id": "4c08f89",
+                            "elType": "widget",
+                            "widgetType": "dotkala-post-navigation",
+                            "settings": [],
+                            "elements": []
+                        },
+                        {
+                            "id": "04b2842",
+                            "elType": "widget",
+                            "widgetType": "dotkala-post-comments",
+                            "settings": [],
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        },
+        "post_archive": {
+            "title": "دات‌کالا — آرشیو نوشته‌ها",
+            "elements": [
+                {
+                    "id": "b879bbd",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": ""
+                    },
+                    "elements": [
+                        {
+                            "id": "0e800dc",
+                            "elType": "widget",
+                            "widgetType": "dotkala-blog-archive-title",
+                            "settings": [],
+                            "elements": []
+                        },
+                        {
+                            "id": "666e80e",
+                            "elType": "widget",
+                            "widgetType": "dotkala-blog-archive-description",
+                            "settings": [],
+                            "elements": []
+                        },
+                        {
+                            "id": "729730a",
+                            "elType": "widget",
+                            "widgetType": "dotkala-current-post-results",
+                            "settings": [],
+                            "elements": []
+                        },
+                        {
+                            "id": "12ff1e5",
+                            "elType": "widget",
+                            "widgetType": "dotkala-blog-pagination",
+                            "settings": [],
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        },
+        "search": {
+            "title": "دات‌کالا — نتایج جست‌وجو",
+            "elements": [
+                {
+                    "id": "6e53a50",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": ""
+                    },
+                    "elements": [
+                        {
+                            "id": "6c9a336",
+                            "elType": "widget",
+                            "widgetType": "dotkala-blog-archive-title",
+                            "settings": [],
+                            "elements": []
+                        },
+                        {
+                            "id": "dd4afe1",
+                            "elType": "widget",
+                            "widgetType": "dotkala-current-post-results",
+                            "settings": [],
+                            "elements": []
+                        },
+                        {
+                            "id": "afd6f6b",
+                            "elType": "widget",
+                            "widgetType": "dotkala-blog-pagination",
+                            "settings": [],
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        },
+        "not_found": {
+            "title": "دات‌کالا — صفحه پیدا نشد",
+            "elements": [
+                {
+                    "id": "272d2b3",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "dk-builder-not-found"
+                    },
+                    "elements": [
+                        {
+                            "id": "5575d79",
+                            "elType": "widget",
+                            "widgetType": "dotkala-hero",
+                            "settings": {
+                                "eyebrow": "۴۰۴",
+                                "title": "صفحه پیدا نشد",
+                                "title_tag": "h1",
+                                "layout": "centered",
+                                "min_height": {
+                                    "unit": "px",
+                                    "size": 320
+                                },
+                                "min_height_mobile": {
+                                    "unit": "px",
+                                    "size": 260
+                                },
+                                "description": "از جست‌وجو استفاده کنید یا به صفحهٔ اصلی فروشگاه برگردید.",
+                                "primary_text": "بازگشت به صفحهٔ اصلی",
+                                "primary_link": {
+                                    "url": "{{page:home}}"
+                                }
+                            },
+                            "elements": []
+                        },
+                        {
+                            "id": "d05b766",
+                            "elType": "widget",
+                            "widgetType": "dotkala-blog-search",
+                            "settings": [],
+                            "elements": []
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

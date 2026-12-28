@@ -132,6 +132,7 @@ class BebanStore_Settings_Register {
             'order_view',
             'checkout_fields_manager',
             'your_savings',
+            'save_for_later_cart',
             'wishlist',
             'custom_font',
             'add_to_cart_button_text',

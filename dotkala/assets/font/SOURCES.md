@@ -7,4 +7,4 @@ Local assets used to match the Sorkhab reference on 2026-12-21:
 
 The font families, variable weight ranges and Unicode coverage are declared in `assets/css/design-system/dk-base.css`. The Persian font excludes ASCII digits, following the reference; Inter supplies Latin text and digits. The theme serves these files locally and makes no runtime requests to the reference site.
 
-Redistribution clearance must be supplied by the publisher before a marketplace release. A public download URL is provenance, not a license grant.
+The Dotkala publisher confirmed redistribution permission for the included YekanBakh files on 2026-12-28.

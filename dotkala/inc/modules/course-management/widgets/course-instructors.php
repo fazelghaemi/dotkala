@@ -25,7 +25,7 @@ class Nias_course_instructors extends \Elementor\Widget_Base
 
     public function get_icon()
     {
-        return 'eicon-person';
+        return 'dk-eicon dk-eicon-user';
     }
 
     public function get_categories()

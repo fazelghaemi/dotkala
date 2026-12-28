@@ -30,7 +30,7 @@ foreach ( $products as $index => $product ) {
 	$tiles[] = array( 'title' => $product->get_name(), 'description' => 'انتخابی برای شما', 'image' => array( 'id' => $product->get_image_id() ), 'color' => array( '#f2dfeb', '#f8e7d8', '#e5e8f1', '#f2ddd8' )[ $index ], 'link' => array( 'url' => $product->get_permalink() ) );
 }
 $widgets = array(
-	dotkala_market_widget( 'dotkala-story-strip', array( 'limit' => 12, 'source' => 'products' ) ),
+	dotkala_market_widget( 'dotkala-story-strip', array( 'limit' => 12, 'source' => 'auto' ) ),
 	dotkala_market_widget( 'dotkala-market-banner', array( 'slides' => $slides, 'heading_tag' => 'h1' ) ),
 	dotkala_market_widget( 'dotkala-service-grid', array( 'layout' => 'shortcuts', 'items' => $shortcuts ) ),
 	dotkala_market_widget( 'dotkala-offer-rail', array( 'heading' => 'پیشنهادهای ویژه', 'source' => 'recent', 'scheme' => 'pink', 'limit' => 10, '_element_id' => 'offers' ) ),

@@ -50,7 +50,7 @@ class BebanStore_Feature_Settings_Factory {
             'wishlist',
             'custom_font',
             'add_to_cart_button_text',
-            'save_for_later_cart', // Pro feature preview
+            'save_for_later_cart',
             'toast_customization', // Pro feature preview
             'product_mentions_in_content', // Pro feature preview
             'recommended_products', // Pro feature preview
@@ -189,7 +189,7 @@ class BebanStore_Feature_Settings_Factory {
             'wishlist',
             'custom_font',
             'add_to_cart_button_text',
-            'save_for_later_cart', // Pro feature preview
+            'save_for_later_cart',
             'toast_customization', // Pro feature preview
             'product_mentions_in_content', // Pro feature preview
             'recommended_products', // Pro feature preview

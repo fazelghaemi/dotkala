@@ -45,7 +45,10 @@
           if (!url) return;
           pending++;
           card.classList.add("is-loading");
-          var done = function () { thumbDone(card); };
+          var finished = false;
+          var done = function () {
+            if (!finished) { finished = true; thumbDone(card); }
+          };
           var img = new Image();
           img.onload = done;
           img.onerror = done;
@@ -83,7 +86,7 @@
 
     var stories = payload.stories || [];
     var config = payload.config || {};
-    if (!stories.length) return;
+    if (!stories.length && !config.canSubmit) return;
 
     var viewer       = root.querySelector("[data-viewer]");
     var archiveModal = root.querySelector("[data-archive-modal]");
@@ -135,10 +138,10 @@
     var baseDur = parseInt(config.timerSeconds || 7, 10);
     var curDur = baseDur;
 
-    var SVG_MUTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>';
-    var SVG_UNMUTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8a5 5 0 010 8M19 5a9 9 0 010 14"/></svg>';
-    var SVG_VIEW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
-    var SVG_HEART = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.3 2 5 5.3 5c2 0 3.3 1.1 4.7 2.8C11.4 6.1 12.7 5 14.7 5 18 5 19.6 8.3 22 11.7 19.5 16.4 12 21 12 21z"/></svg>';
+    var SVG_MUTE = config.icons && config.icons.mute || "";
+    var SVG_UNMUTE = config.icons && config.icons.sound || "";
+    var SVG_VIEW = config.icons && config.icons.view || "";
+    var SVG_HEART = config.icons && config.icons.heart || "";
     function fmtNum(n) {
       n = Number(n) || 0;
       try { return n.toLocaleString('fa-IR'); } catch (e) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬'); }
@@ -383,6 +386,7 @@
       stageEl.style.transform = "";
     }
     function open(i) {
+      if (!stories[i]) return;
       viewer.classList.remove("is-closing", "is-expanded");
       expanded = false;
       resetStage();
@@ -463,7 +467,7 @@
       if (!stageEl) return;
       var h = document.createElement("div");
       h.className = "itd-sp-like-pop";
-      h.innerHTML = '<span class="itd-sp-like-ring"></span><svg viewBox="0 0 24 24"><defs><radialGradient id="itdHg" cx="32%" cy="26%" r="85%"><stop offset="0" stop-color="#ffd1de"/><stop offset="42%" stop-color="#ff5c86"/><stop offset="100%" stop-color="#e60c52"/></radialGradient></defs><path fill="url(#itdHg)" d="M12 21.3l-1.55-1.42C5.4 15.3 2 12.2 2 8.5 2 5.5 4.4 3.2 7.4 3.2c1.7 0 3.3.8 4.6 2.1 1.3-1.3 2.9-2.1 4.6-2.1 3 0 5.4 2.3 5.4 5.3 0 3.7-3.4 6.8-8.45 11.4L12 21.3z"/></svg>';
+      h.innerHTML = '<span class="itd-sp-like-ring"></span>' + SVG_HEART;
       var rect = stageEl.getBoundingClientRect();
       h.style.left = (x - rect.left) + "px";
       h.style.top = (y - rect.top) + "px";
@@ -850,10 +854,15 @@
           else if (item.type === "video") badge = '<span class="b">ویدیو</span>';
           var thumb = item.thumb || item.image || "";
           var meta = (config.showViews && item.display_views ? "👁 " + fmtNum(item.display_views) + " · " : "") + (item.date || "");
-          var visual = (railShape === "circle")
-            ? '<span class="itd-sp-acard-circle" style="background-image:url(\'' + thumb + '\')"><span class="ring"></span>' + badge + '</span>'
-            : '<span class="itd-sp-acard-img" style="background-image:url(\'' + thumb + '\')"><span class="sh"></span>' + badge + '</span>';
-          b.innerHTML = visual + '<h4>' + (item.title || "") + '</h4>' + '<span>' + meta + '</span>';
+          var visual = document.createElement("span");
+          visual.className = railShape === "circle" ? "itd-sp-acard-circle" : "itd-sp-acard-img";
+          visual.style.backgroundImage = "url(" + JSON.stringify(thumb) + ")";
+          visual.innerHTML = (railShape === "circle" ? '<span class="ring"></span>' : '<span class="sh"></span>') + badge;
+          var heading = document.createElement("h4");
+          heading.textContent = item.title || "";
+          var details = document.createElement("span");
+          details.textContent = meta;
+          b.append(visual, heading, details);
           frag.appendChild(b);
         });
         archiveGrid.appendChild(frag);
@@ -884,11 +893,15 @@
     }
 
     // ---- submit modal (in-rail "add story") ----
+    var submitTrigger;
     function openSubmit() {
-      if (!submitModal) return;
+      if (!submitModal || !config.canSubmit) return;
+      submitTrigger = document.activeElement;
       submitModal.classList.add("is-open");
       submitModal.setAttribute("aria-hidden", "false");
       document.body.classList.add("itd-sp-story-open");
+      var first = submitModal.querySelector("[data-close-submit]");
+      if (first) first.focus();
       // no site-blur here: the modal has its own backdrop blur, and a body filter
       // can interfere with site loaders / fixed overlays.
     }
@@ -899,10 +912,14 @@
       if (!viewer.classList.contains("is-open") && !(archiveModal && archiveModal.classList.contains("is-open"))) {
         document.body.classList.remove("itd-sp-story-open");
       }
+      if (submitTrigger) { submitTrigger.focus(); submitTrigger = null; }
     }
     if (submitModal) {
       var sc = submitModal.querySelector("[data-close-submit]");
       if (sc) sc.addEventListener("click", closeSubmit);
+      submitModal.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") { event.stopPropagation(); closeSubmit(); }
+      });
       submitModal.addEventListener("click", function (e) { if (e.target === submitModal) closeSubmit(); });
 
       var sform = submitModal.querySelector("[data-submit-form]");

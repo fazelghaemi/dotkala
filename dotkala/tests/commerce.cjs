@@ -35,7 +35,7 @@ let created = false;
     await page.locator('[data-dk-live-search]').fill(data.name);
     await page.locator('[data-dk-search-results]').getByText(data.name, { exact: true }).first().waitFor();
     await page.locator('button[data-dk-close-search]').click();
-    await page.locator('button.dk-quick-view[data-product-id="' + data.variable_id + '"]').click();
+    await page.locator('button.dk-quick-view[data-product-id="' + data.variable_id + '"]:visible').first().click();
     await page.locator('.dk-modal select[name="attribute_size"]').selectOption('Small');
     await page.waitForFunction(() => {
       const button = document.querySelector('.dk-modal .single_add_to_cart_button');

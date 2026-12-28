@@ -1,29 +1,22 @@
 /* File: assets/css/panel.css */
 
-/* --- Global Styles & Variables --- */
-:root {
-    /* ... سایر متغیرها ... */
-    --rs-font-family: 'ReadySMS YekanBakh', Tahoma, sans-serif;
-    /* ... */
-}
-
-/* --- Global Styles & Variables --- */
-:root {
-    --rs-primary-color: #00635D; /* ReadyStudio Green */
-    --rs-primary-hover-color: #004A44; /* Darker Green for hover */
-    --rs-text-color: #010101; /* ReadyStudio Black */
-    --rs-secondary-text-color: #333333; /* Slightly lighter black for secondary text */
-    --rs-border-color: #D1D5DB; /* Light Gray for borders */
-    --rs-input-bg-color: #FFFFFF;
+/* Local settings use the shared semantic tokens. */
+.readysms-wrap {
+    --rs-primary-color: var(--dkds-accent);
+    --rs-primary-hover-color: var(--dkds-accent-hover);
+    --rs-text-color: var(--dkds-color-text);
+    --rs-secondary-text-color: var(--fg-neutral-t1-2-default);
+    --rs-border-color: var(--st-neutral-t1-5-default);
+    --rs-input-bg-color: var(--bg-neutral-t1-1-default);
     --rs-input-focus-border-color: var(--rs-primary-color);
-    --rs-card-bg-color: #FFFFFF;
-    --rs-page-bg-color: #F9FAFB; /* Very Light Gray for page background */
-    --rs-button-secondary-bg: #E5E7EB;
-    --rs-button-secondary-text: #1F2937;
-    --rs-button-secondary-hover-bg: #D1D5DB;
-    --rs-font-family: 'ReadySMS YekanBakh', Tahoma, sans-serif;
-    --rs-border-radius-md: 8px; /* Medium border radius */
-    --rs-border-radius-lg: 12px; /* Large border radius for cards */
+    --rs-card-bg-color: var(--bg-neutral-t1-1-default);
+    --rs-page-bg-color: var(--bg-neutral-t1-2-default);
+    --rs-button-secondary-bg: var(--bg-neutral-t1-3-default);
+    --rs-button-secondary-text: var(--dkds-color-text);
+    --rs-button-secondary-hover-bg: var(--bg-neutral-t1-1-hover);
+    --rs-font-family: var(--dkds-font-family, inherit);
+    --rs-border-radius-md: var(--dkds-radius-md);
+    --rs-border-radius-lg: var(--dkds-radius-lg);
     --rs-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     --rs-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
     --rs-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
@@ -123,7 +116,7 @@
     font-family: var(--rs-font-family) !important;
     font-weight: bold; /* Use bold Yekan */
     padding: 10px 22px; /* Slightly more padding */
-    border-radius: var(--rs-border-radius-md) !important;
+    border-radius: var(--rs-border-radius-lg) !important;
     border: 1px solid transparent;
     cursor: pointer;
     transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, transform 0.1s ease;

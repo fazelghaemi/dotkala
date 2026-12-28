@@ -43,3 +43,42 @@ body.dk-storefront.woocommerce-cart .wc-block-cart .wc-block-components-button {
 }
 
 body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-block-components-checkbox__input[type="checkbox"]:checked{background-position:center;background-repeat:no-repeat;background-size:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m2 6 2.5 2.5L10 3' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.dk-saved-cart {
+	margin-block: 24px;
+	padding: clamp(12px, 3vw, 24px);
+	border: 1px solid var(--dk-border);
+	border-radius: var(--dk-button-radius);
+}
+.dk-saved-cart h2 {
+	font-size: 1.25rem;
+}
+.dk-saved-cart h3 {
+	margin-block: 16px 8px;
+	font-size: 1rem;
+}
+.dk-saved-cart ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.dk-saved-cart li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding-block: 8px;
+	border-block-start: 1px solid var(--dk-border);
+	overflow-wrap: anywhere;
+}
+.dk-saved-cart li[hidden] {
+	display: none;
+}
+.dk-saved-cart__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.dk-saved-cart__quantity {
+	white-space: nowrap;
+}

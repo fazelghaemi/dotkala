@@ -877,6 +877,10 @@ class Dotkala_Elementor_Library_Widget extends Widget_Base {
 	}
 
 	private function render_post_component( $component ) {
+		if ( 'search' === $component ) {
+			get_search_form();
+			return;
+		}
 		$post_id = get_the_ID();
 		if ( ! $post_id ) {
 			return;
@@ -919,9 +923,6 @@ class Dotkala_Elementor_Library_Widget extends Widget_Base {
 				if ( comments_open( $post_id ) || get_comments_number( $post_id ) ) {
 					comments_template();
 				}
-				break;
-			case 'search':
-				get_search_form();
 				break;
 			case 'pagination':
 				dotkala_pagination();

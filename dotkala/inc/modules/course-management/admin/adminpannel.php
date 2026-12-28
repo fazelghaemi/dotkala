@@ -314,14 +314,13 @@ function nias_settings_topbar($active)
         <div class="nias-set-bar-inner">
             <div class="nias-brand">
                 <div class="nias-brand-logo">
-                    <img src="<?php echo esc_url(dotkala_admin_icon_url('Shopping, Ecommerce/shop.svg')); ?>" alt="<?php echo esc_attr__('Dotkala Courses', 'nias-course-widget'); ?>" width="24" height="24" style="display:block">
+                    <?php echo dotkala_icon('file'); ?>
                 </div>
                 <div>
                     <div class="nias-brand-title"><?php echo esc_html__('Dotkala Courses', 'nias-course-widget'); ?></div>
                     <div class="nias-brand-sub"><?php echo esc_html__('Plugin settings panel', 'nias-course-widget'); ?></div>
                 </div>
             </div>
-            <div><span class="nias-ver"><?php echo esc_html__('Version', 'nias-course-widget') . ' ' . esc_html(nias_fa_digits(NIAS_COURSE_VERSION)); ?></span></div>
         </div>
         <div class="nias-set-tabs-wrap">
             <div class="nias-set-tabs">
@@ -783,7 +782,7 @@ function nias_course_render_main_settings()
 
             <form method="post">
                 <?php wp_nonce_field('nias_main_settings', 'nias_main_nonce'); ?>
-                <?php nias_set_card_open('<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83" stroke="#3858e9" stroke-width="1.8" stroke-linecap="round"/></svg>', __('Activation options', 'nias-course-widget')); ?>
+                <?php nias_set_card_open(dotkala_icon('settings'), __('Activation options', 'nias-course-widget')); ?>
                     <?php
                     nias_set_toggle_row(
                         'nias_two_way_verification',
@@ -872,7 +871,7 @@ function nias_course_render_main_settings()
                     ?>
                 <?php nias_set_card_close(); ?>
 
-                <?php nias_set_card_open('<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="3" stroke="#3858e9" stroke-width="1.8"/><path d="M10 9.5v3l3-1.5-3-1.5ZM8 21h8M12 17v4" stroke="#3858e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>', __('Modern course view', 'nias-course-widget')); ?>
+                <?php nias_set_card_open(dotkala_icon('media-video'), __('Modern course view', 'nias-course-widget')); ?>
                     <div class="nias-row-block">
                         <div class="nias-row-title"><?php echo esc_html__('Enable modern course view', 'nias-course-widget'); ?> <span class="nias-chip"><?php echo esc_html__('New', 'nias-course-widget'); ?></span></div>
                         <div class="nias-row-desc"><?php echo esc_html__('The modern course view includes the player, progress bar, curriculum and certificate, built from the product\'s own lessons and chapters and the plugin settings (instructors, certificate, private lessons). Choose the display mode:', 'nias-course-widget'); ?></div>
@@ -905,7 +904,7 @@ function nias_course_render_main_settings()
                     </div>
                 <?php nias_set_card_close(); ?>
 
-                <?php nias_set_card_open('<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 11h14v9H5z" stroke="#3858e9" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#3858e9" stroke-width="1.8" stroke-linecap="round"/></svg>', __('Private lesson lock', 'nias-course-widget')); ?>
+                <?php nias_set_card_open(dotkala_icon('padlock'), __('Private lesson lock', 'nias-course-widget')); ?>
                     <div class="nias-row-block">
                         <div class="nias-row-desc"><?php echo esc_html__('For "private" lessons when the user has not bought the course yet, choose which parts are locked (hidden). This applies to the modern course view, the account view and the Elementor WooCommerce widget. By default everything is "locked".', 'nias-course-widget'); ?></div>
                     </div>
@@ -949,7 +948,7 @@ function nias_course_render_main_settings()
                 <?php nias_set_save_button('nias_save_main_settings'); ?>
             </form>
 
-            <?php nias_set_card_open('<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m10 8 6 4-6 4V8Z" fill="#13c579"/><rect x="2" y="4" width="20" height="16" rx="3" stroke="#13c579" stroke-width="1.8"/></svg>', __('Documentation and support', 'nias-course-widget')); ?>
+            <?php nias_set_card_open(dotkala_icon('info'), __('Documentation and support', 'nias-course-widget')); ?>
                 <div class="nias-card-pad" dir="rtl">
                     <p>برای مستندات و پشتیبانی فنی دات‌کالا، به وب‌سایت توسعه‌دهندهٔ قالب مراجعه کنید.</p>
                     <a href="https://readystudio.ir/" target="_blank" rel="noopener noreferrer">ردی استودیو — توسعه‌دهندهٔ دات‌کالا</a>
@@ -1010,7 +1009,7 @@ function nias_course_render_certificate_settings()
                 <?php wp_nonce_field('nias_certificate_settings', 'nias_certificate_nonce'); ?>
 
                 <!-- Display card -->
-                <?php nias_set_card_open('<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="5" stroke="#3858e9" stroke-width="1.8"/><path d="m8.5 13-1.5 8 5-2.5 5 2.5-1.5-8" stroke="#3858e9" stroke-width="1.8" stroke-linejoin="round"/></svg>', __('Show certificate', 'nias-course-widget')); ?>
+                <?php nias_set_card_open(dotkala_icon('file'), __('Show certificate', 'nias-course-widget')); ?>
                     <div class="nias-row-block">
                         <div class="nias-row-title"><?php echo esc_html__('Certificate display mode', 'nias-course-widget'); ?></div>
                         <div class="nias-row-desc"><?php echo esc_html__('Choose how the certificate is shown for products.', 'nias-course-widget'); ?></div>
@@ -1031,7 +1030,7 @@ function nias_course_render_certificate_settings()
                 <?php nias_set_card_close(); ?>
 
                 <!-- Design mode card -->
-                <?php nias_set_card_open('<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" stroke="#3858e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>', __('Certificate design mode', 'nias-course-widget')); ?>
+                <?php nias_set_card_open(dotkala_icon('grid'), __('Certificate design mode', 'nias-course-widget')); ?>
                     <div class="nias-row-block">
                         <div class="nias-row-desc"><?php echo esc_html__('In "Classic" mode the certificate is built with the previous design and the images and texts below on this page. In "Advanced designer" mode it is built from a template you designed yourself with drag and drop in the "Certificate designer".', 'nias-course-widget'); ?></div>
                         <?php
@@ -1055,7 +1054,7 @@ function nias_course_render_certificate_settings()
                 <?php nias_set_card_close(); ?>
 
                 <!-- Conditions card -->
-                <?php nias_set_card_open('<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3 8-8" stroke="#3858e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" stroke="#3858e9" stroke-width="1.8" stroke-linecap="round"/></svg>', __('Certificate requirements', 'nias-course-widget')); ?>
+                <?php nias_set_card_open(dotkala_icon('check'), __('Certificate requirements', 'nias-course-widget')); ?>
                     <div class="nias-row-block">
                         <div class="nias-row-desc"><?php echo esc_html__('These requirements apply to all courses, and custom requirements can be set on each product\'s edit page ("Course certificate" box). Students see in their certificate list which requirement is not met yet. Certificates already issued are not revoked when requirements become stricter.', 'nias-course-widget'); ?></div>
                         <div class="nias-row-title" style="margin:14px 0 10px"><?php echo esc_html__('Accepted order status', 'nias-course-widget'); ?></div>
@@ -1084,7 +1083,7 @@ function nias_course_render_certificate_settings()
                 <?php nias_set_card_close(); ?>
 
                 <!-- My Account tab card -->
-                <?php nias_set_card_open('<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#3858e9" stroke-width="1.8"/><path d="M4 21a8 8 0 0 1 16 0" stroke="#3858e9" stroke-width="1.8" stroke-linecap="round"/></svg>', __('Show certificates in the user account', 'nias-course-widget')); ?>
+                <?php nias_set_card_open(dotkala_icon('user'), __('Show certificates in the user account', 'nias-course-widget')); ?>
                     <?php nias_set_toggle_row('certificate_account_endpoint', __('Add a "My certificates" tab to the user account', 'nias-course-widget'), __('A new page (endpoint) is added to the WooCommerce account menu where students see their course certificates, the requirement status and the download button. There is no need to save the permalinks again.', 'nias-course-widget'), 'off'); ?>
                     <div class="nias-row-block nias-row-sep" data-nias-show-when="certificate_account_endpoint=on">
                         <div style="display:flex;gap:16px;flex-wrap:wrap">
@@ -1098,7 +1097,7 @@ function nias_course_render_certificate_settings()
                 <?php nias_set_card_close(); ?>
 
                 <!-- Verification card -->
-                <?php nias_set_card_open('<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z" stroke="#3858e9" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="#3858e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>', __('Certificate verification', 'nias-course-widget')); ?>
+                <?php nias_set_card_open(dotkala_icon('shield'), __('Certificate verification', 'nias-course-widget')); ?>
                     <div class="nias-row-block">
                         <?php nias_set_select_field('certificate_verify_page', __('Certificate verification page', 'nias-course-widget'), __('The page where you placed the shortcode [nias_certificate_verify]. Once selected, the QR code of new certificates points to the verification form (QR links of old certificates keep working). If left empty, the certificate display page is used, and if that is not set either, the plugin\'s built-in verification page (/?nias_verify=code); so certificate QR codes never lead to an error page.', 'nias-course-widget'), $page_options); ?>
                     </div>
@@ -1111,7 +1110,7 @@ function nias_course_render_certificate_settings()
                 <?php nias_set_card_close(); ?>
 
                 <!-- E-mail card -->
-                <?php nias_set_card_open('<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#3858e9" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="#3858e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>', __('Automatic certificate email', 'nias-course-widget')); ?>
+                <?php nias_set_card_open(dotkala_icon('mail'), __('Automatic certificate email', 'nias-course-widget')); ?>
                     <div id="nias-cert-email"></div>
                     <?php if (isset($_GET['nias_test_mail'])) : ?>
                         <div class="nias-row-block"><div class="nias-sign-msg <?php echo $_GET['nias_test_mail'] === 'ok' ? 'ok' : 'bad'; ?>" style="padding:10px 14px;border-radius:10px;font-size:13px;background:<?php echo $_GET['nias_test_mail'] === 'ok' ? '#ecfbf1' : '#fff1f1'; ?>"><?php echo $_GET['nias_test_mail'] === 'ok' ? esc_html(sprintf(__('A test email was sent to %s.', 'nias-course-widget'), wp_get_current_user()->user_email)) : esc_html__('Sending the email failed; check the site\'s SMTP settings.', 'nias-course-widget'); ?></div></div>
@@ -1145,7 +1144,7 @@ function nias_course_render_certificate_settings()
                 </div>
 
                 <!-- Images card -->
-                <?php nias_set_card_open('<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#3858e9" stroke-width="1.8"/><circle cx="8.5" cy="8.5" r="1.5" fill="#3858e9"/><path d="m21 15-5-5L5 21" stroke="#3858e9" stroke-width="1.8" stroke-linejoin="round"/></svg>', __('Certificate images', 'nias-course-widget')); ?>
+                <?php nias_set_card_open(dotkala_icon('media-image'), __('Certificate images', 'nias-course-widget')); ?>
                     <div class="nias-card-padx">
                         <?php
                         nias_set_image_row('certificate_watermark', __('Your logo image', 'nias-course-widget'), __('Upload the certificate\'s brand or logo (not svg).', 'nias-course-widget'));
@@ -1167,7 +1166,7 @@ function nias_course_render_certificate_settings()
                 <?php nias_set_card_close(); ?>
 
                 <!-- Texts card -->
-                <?php nias_set_card_open('<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7V5h16v2M9 19h6M12 5v14" stroke="#3858e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>', __('Certificate texts', 'nias-course-widget')); ?>
+                <?php nias_set_card_open(dotkala_icon('file'), __('Certificate texts', 'nias-course-widget')); ?>
                     <div class="nias-card-pad nias-stack">
                         <?php
                         nias_set_text_field('certificate_first_title', __('Certificate first title', 'nias-course-widget'), __('Main title at the top of the certificate', 'nias-course-widget'));
@@ -1178,7 +1177,7 @@ function nias_course_render_certificate_settings()
                 <?php nias_set_card_close(); ?>
 
                 <!-- Date card -->
-                <?php nias_set_card_open('<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="#3858e9" stroke-width="1.8"/><path d="M3 9h18M8 3v4M16 3v4" stroke="#3858e9" stroke-width="1.8" stroke-linecap="round"/></svg>', __('Certificate date', 'nias-course-widget')); ?>
+                <?php nias_set_card_open(dotkala_icon('calendar'), __('Certificate date', 'nias-course-widget')); ?>
                     <?php nias_set_toggle_row('certificate_show_date', __('Show date', 'nias-course-widget'), '', 'on'); ?>
                     <div class="nias-row-block nias-row-sep" data-nias-show-when="certificate_show_date=on">
                         <div class="nias-row-title" style="margin-bottom:12px"><?php echo esc_html__('Date source', 'nias-course-widget'); ?></div>
@@ -1194,7 +1193,7 @@ function nias_course_render_certificate_settings()
                 <?php nias_set_card_close(); ?>
 
                 <!-- Signature card -->
-                <?php nias_set_card_open('<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 17c4-1 4-9 7-9s2 6 5 6 3-3 6-3" stroke="#3858e9" stroke-width="1.8" stroke-linecap="round"/><path d="M3 21h18" stroke="#3858e9" stroke-width="1.8" stroke-linecap="round"/></svg>', __('Seal and signature', 'nias-course-widget')); ?>
+                <?php nias_set_card_open(dotkala_icon('check'), __('Seal and signature', 'nias-course-widget')); ?>
                     <div class="nias-card-padx">
                         <?php
                         nias_set_image_row('certificate_seal_image', __('Your seal image', 'nias-course-widget'), __('Upload your official seal (not svg).', 'nias-course-widget'));
@@ -1298,31 +1297,6 @@ function nias_course_settings_inline_js()
     <?php
 }
 
-// Keep the Vazirmatn font on plugin admin pages, and constrain the custom
-// top-level menu icon (a PNG passed to add_menu_page renders at natural size
-// otherwise).
-function nias_course_admin_style()
-{
-    ?>
-    <style>
-        <?php echo nias_course_font_face_css(); ?>
-        #adminmenu #toplevel_page_nias-course-settings .wp-menu-image img {
-            width: 20px;
-            height: 20px;
-            object-fit: contain;
-            padding: 7px 0;
-            opacity: .85;
-        }
-        #adminmenu #toplevel_page_nias-course-settings:hover .wp-menu-image img,
-        #adminmenu #toplevel_page_nias-course-settings.current .wp-menu-image img,
-        #adminmenu #toplevel_page_nias-course-settings.wp-has-current-submenu .wp-menu-image img {
-            opacity: 1;
-        }
-    </style>
-    <?php
-}
-add_action('admin_head', 'nias_course_admin_style');
-
 /* -------------------------------------------------------------------------
  * Migration handling (unchanged behaviour, now backed by the new data layer)
  * ---------------------------------------------------------------------- */
@@ -1330,7 +1304,7 @@ add_action('admin_head', 'nias_course_admin_style');
 add_action('admin_init', 'handle_course_migration');
 function handle_course_migration()
 {
-    if (isset($_POST['migrate_courses']) && check_admin_referer('migrate_courses_nonce')) {
+    if (isset($_POST['migrate_courses']) && current_user_can('manage_options') && check_admin_referer('migrate_courses_nonce')) {
         migrate_course_data_to_carbon();
         add_action('admin_notices', function () {
             echo '<div class="notice notice-success"><p>' .

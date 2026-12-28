@@ -174,6 +174,8 @@ function dotkala_icon_catalog() {
 		'chevron-left' => 'Arrows/alt-arrow-left.svg',
 		'chevron-right' => 'Arrows/alt-arrow-right.svg',
 		'arrow-up' => 'Arrows/arrow-up.svg',
+		'arrow-left' => 'Arrows/arrow-left.svg',
+		'arrow-right' => 'Arrows/arrow-right.svg',
 		'eye' => 'Security/eye.svg',
 		'compare' => 'Arrows/sort-horizontal.svg',
 		'grid' => 'Settings, Fine Tuning/widget.svg',
@@ -199,6 +201,18 @@ function dotkala_icon_catalog() {
 		'telegram' => 'brands/telegram.svg',
 		'whatsapp' => 'brands/whatsapp.svg',
 		'tag' => 'Money/tag.svg',
+		'play' => 'Video, Audio, Sound/play.svg',
+		'pause' => 'Video, Audio, Sound/pause.svg',
+		'sound-on' => 'Video, Audio, Sound/volume.svg',
+		'sound-off' => 'Video, Audio, Sound/volume-cross.svg',
+		'download' => 'Arrows Action/download.svg',
+		'send' => 'Messages, Coversation/plain.svg',
+		'course-book' => 'School/book.svg',
+		'media-image' => 'Video, Audio, Sound/gallery.svg',
+		'media-video' => 'Video, Audio, Sound/videocamera.svg',
+		'padlock' => 'Security/lock.svg',
+		'copy' => 'Essentional, UI/copy.svg',
+		'info' => 'Essentional, UI/info-circle.svg',
  );
 }
 

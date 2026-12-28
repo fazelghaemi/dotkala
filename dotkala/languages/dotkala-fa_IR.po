@@ -1657,3 +1657,69 @@ msgstr "افزایش تعداد"
 
 msgid "Product details"
 msgstr "جزئیات محصول"
+
+msgid "Save for later"
+msgstr "ذخیره برای خرید بعدی"
+
+msgid "Your cart session has expired. Reload the cart and try again."
+msgstr "نشست سبد خرید منقضی شده است. صفحه را دوباره بارگذاری کنید و تلاش کنید."
+
+msgid "This item cannot be saved for later."
+msgstr "امکان ذخیرهٔ این کالا برای خرید بعدی وجود ندارد."
+
+msgid "Remove an item from your saved list before adding another."
+msgstr "برای افزودن کالای جدید، ابتدا یک کالا از فهرست ذخیره‌شده حذف کنید."
+
+msgid "This product is no longer available."
+msgstr "این محصول دیگر در دسترس نیست."
+
+msgid "The saved item could not be returned to the cart."
+msgstr "بازگرداندن کالای ذخیره‌شده به سبد خرید ممکن نبود."
+
+msgid "Items in your cart"
+msgstr "کالاهای سبد خرید"
+
+msgid "Save item"
+msgstr "ذخیرهٔ کالا"
+
+msgid "Saved items"
+msgstr "کالاهای ذخیره‌شده"
+
+msgid "Unavailable product"
+msgstr "محصول در دسترس نیست"
+
+msgid "Return to cart"
+msgstr "بازگرداندن به سبد خرید"
+
+msgid "Remove saved item"
+msgstr "حذف از فهرست"
+
+msgid "Selected related products"
+msgstr "محصولات مرتبط منتخب"
+
+msgid "404 page template"
+msgstr "قالب صفحهٔ ۴۰۴"
+
+msgid "Choose which products appear in the related products section. Leave empty for automatic suggestions."
+msgstr "محصولات بخش محصولات مرتبط را انتخاب کنید. اگر فیلد را خالی بگذارید، پیشنهادها خودکار خواهند بود."
+
+msgid "Dotkala starter layouts"
+msgstr "چیدمان‌های آمادهٔ دات‌کالا"
+
+msgid "Activate Elementor and WooCommerce and assign a WooCommerce shop page before installing the layouts."
+msgstr "برای نصب چیدمان‌ها، المنتور و ووکامرس را فعال کنید و برگهٔ فروشگاه ووکامرس را تعیین کنید."
+
+msgid "The starter layouts are active. Open Pages or Elementor to edit them."
+msgstr "چیدمان‌های آماده فعال شدند. برای ویرایش، به برگه‌ها یا المنتور بروید."
+
+msgid "Install the Dotkala storefront pages and templates and assign the homepage, cart, checkout and account pages. Existing page and template content is preserved."
+msgstr "برگه‌ها و قالب‌های فروشگاه دات‌کالا را نصب کنید و برگهٔ نخست، سبد خرید، تسویه‌حساب و حساب کاربری را تعیین کنید. محتوای برگه‌ها و قالب‌های موجود حفظ می‌شود."
+
+msgid "Install and activate layouts"
+msgstr "نصب و فعال‌سازی چیدمان‌ها"
+
+msgid "A starter layout installation is already running."
+msgstr "نصب چیدمان‌ها در حال اجراست."
+
+msgid "The starter layout file could not be loaded."
+msgstr "بارگذاری فایل چیدمان‌های آماده ممکن نبود."

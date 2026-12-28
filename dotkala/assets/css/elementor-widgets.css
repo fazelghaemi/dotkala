@@ -3,6 +3,7 @@
 .dk-builder-layout .dk-builder-product-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; }
 .dk-builder-product-grid > .elementor-widget { min-width:0; width:100%; }
 .dk-builder-layout--post { max-width:900px; }
+.dk-builder-not-found .dk-search-form { max-width: 560px; margin-inline: auto; }
 @media(max-width:767px) { .dk-builder-layout .dk-builder-product-grid { grid-template-columns:minmax(0,1fr); gap:24px; } }
 .dk-e-section {
 	--dk-e-accent: var(--dk-accent, #009595);
@@ -583,3 +584,8 @@
 .dk-eicon-heart{mask-image:url('../icons/Like/heart.svg');-webkit-mask-image:url('../icons/Like/heart.svg')}
 .dk-eicon-search{mask-image:url('../icons/Search/magnifer.svg');-webkit-mask-image:url('../icons/Search/magnifer.svg')}
 .dk-eicon-filter{mask-image:url('../icons/Design,%20Tools/filters.svg');-webkit-mask-image:url('../icons/Design,%20Tools/filters.svg')}
+.dk-eicon-shield-user { mask-image: url('../icons/Security/shield-user.svg'); }
+.dk-eicon-align-start, [dir="rtl"] .dk-eicon-align-end { mask-image: url('../icons/Design,%20Tools/align-left.svg'); }
+.dk-eicon-align-center { mask-image: url('../icons/Design,%20Tools/align-horizontal-center.svg'); }
+.dk-eicon-align-end, [dir="rtl"] .dk-eicon-align-start { mask-image: url('../icons/Design,%20Tools/align-right.svg'); }
+.elementor-choices .dk-eicon { width: 18px; height: 18px; }

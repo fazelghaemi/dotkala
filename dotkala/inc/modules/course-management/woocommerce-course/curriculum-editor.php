@@ -272,14 +272,14 @@ function nias_curriculum_quiz_labels($sections)
 }
 
 /* -------------------------------------------------------------------------
- * Hidden admin page registration
+ * Register the curriculum editor under the Dotkala admin routes.
  * ---------------------------------------------------------------------- */
 
 add_action('admin_menu', 'nias_curriculum_register_page');
 function nias_curriculum_register_page()
 {
     $hook = add_submenu_page(
-        '', // hidden (no menu parent)
+        'dotkala-settings',
         __('Edit lessons and chapters', 'nias-course-widget'),
         __('Edit lessons and chapters', 'nias-course-widget'),
         'edit_posts', // per-course check below (edit_post); edit_products only exists with WooCommerce
@@ -287,9 +287,6 @@ function nias_curriculum_register_page()
         'nias_curriculum_render_page'
     );
 
-    // Hidden pages (empty parent) don't get a page title resolved, which makes
-    // $GLOBALS['title'] null and triggers a strip_tags() deprecation in
-    // admin-header.php. Set it explicitly on this page's load.
     if ($hook) {
         add_action('load-' . $hook, 'nias_curriculum_set_admin_title');
     }
@@ -392,7 +389,7 @@ function nias_curriculum_inject_button()
             'href': isNew ? '#' : href,
             'title': isNew ? saveMsg : label
         });
-        $btn.html('<span class="dashicons dashicons-welcome-learn-more"></span>' + $('<span>').text(label).html());
+        $btn.html(<?php echo wp_json_encode(dotkala_icon('course-book'), JSON_HEX_TAG); ?> + $('<span>').text(label).html());
         if (isNew) {
             $btn.attr('aria-disabled', 'true');
             $btn.on('click', function (e) {
@@ -431,7 +428,7 @@ function nias_curriculum_ajax_save()
 {
     $product_id = isset($_POST['product_id']) ? intval($_POST['product_id']) : 0;
 
-    if (!$product_id || !check_ajax_referer('nias_curriculum_save_' . $product_id, 'nonce', false)) {
+    if (!$product_id || !nias_is_course_post($product_id) || !check_ajax_referer('nias_curriculum_save_' . $product_id, 'nonce', false)) {
         wp_send_json_error(array('message' => __('Invalid request.', 'nias-course-widget')));
     }
     $full = current_user_can('edit_post', $product_id); // admin / editor: every part of the page
@@ -442,10 +439,10 @@ function nias_curriculum_ajax_save()
         nias_course_trust_existing($product_id);
     }
 
-    $raw = isset($_POST['chapters']) ? wp_unslash($_POST['chapters']) : '';
+    $raw = isset($_POST['chapters']) && is_string($_POST['chapters']) ? wp_unslash($_POST['chapters']) : '';
     $chapters = json_decode($raw, true);
-    if (!is_array($chapters)) {
-        $chapters = array();
+    if (!is_array($chapters) || !array_is_list($chapters) || !str_starts_with(ltrim($raw), '[')) {
+        wp_send_json_error(array('message' => __('Invalid request.', 'nias-course-widget')), 400);
     }
 
     $sections = nias_course_sanitize_sections(nias_curriculum_js_to_input($chapters));
@@ -606,7 +603,6 @@ function nias_curriculum_render_editor($product_id, $ctx)
         ),
     );
     ?>
-    <style><?php echo nias_course_font_face_css(); ?></style>
     <?php nias_curriculum_styles(); ?>
 
     <div id="nias-cur-app" class="nc-app" dir="rtl">
@@ -902,7 +898,7 @@ function nias_curriculum_styles()
     #nias-cur-app, #nias-cur-app *{box-sizing:border-box}
     #nias-cur-app{
         --acc:#2563eb;--deep:#2159d3;--soft:#e9effd;--soft2:#dce6fc;--bord:#a8c1f7;--ring:rgba(37,99,235,.18);
-        font-family:'Vazirmatn',sans-serif;color:#1f2733;margin:0;min-height:calc(100vh - 32px);
+        font-family:var(--dkds-font-family,inherit);color:var(--dkds-color-text,#1f2733);margin:0;min-height:calc(100vh - 32px);
         padding:24px 22px 60px;background:radial-gradient(1200px 600px at 80% -10%, #e8effb 0%, rgba(232,239,251,0) 55%), #eef2f7;
         -webkit-font-smoothing:antialiased;
     }
@@ -1184,23 +1180,23 @@ function nias_curriculum_script()
         function mediaUrl(m) { return m && m.type === 'upload' ? (m.upload || '') : (m && m.url || ''); }
 
         /* ---- icons ---- */
-        var IC = {
-            grip: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>',
-            gripSm: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg>',
-            chev: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>',
-            book: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
-            bookBig: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
-            play: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
-            playBig: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
-            lockSm: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
-            lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
-            copy: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
-            trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg>',
-            plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
-            img: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L7 20"/></svg>',
-            video: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>',
-            file: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>'
-        };
+        var IC = <?php echo wp_json_encode(array(
+            'grip' => dotkala_icon('list'),
+            'gripSm' => dotkala_icon('list'),
+            'chev' => dotkala_icon('chevron-down'),
+            'book' => dotkala_icon('course-book'),
+            'bookBig' => dotkala_icon('course-book'),
+            'play' => dotkala_icon('play'),
+            'playBig' => dotkala_icon('play'),
+            'lockSm' => dotkala_icon('padlock'),
+            'lock' => dotkala_icon('padlock'),
+            'copy' => dotkala_icon('copy'),
+            'trash' => dotkala_icon('trash'),
+            'plus' => dotkala_icon('plus'),
+            'img' => dotkala_icon('media-image'),
+            'video' => dotkala_icon('media-video'),
+            'file' => dotkala_icon('file'),
+        ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
 
         /* ---- state ---- */
         var state = {

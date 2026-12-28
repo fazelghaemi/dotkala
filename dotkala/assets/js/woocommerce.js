@@ -500,6 +500,44 @@
 		initSwatches();
 	});
 
+	// The Cart block can update its lines without a full page request.
+	function syncSavedCartActions() {
+		var active = qs('.dk-saved-cart [data-dk-active-cart]');
+		var data = window.wp && window.wp.data;
+		var blocks = window.wc && window.wc.wcBlocksData;
+		var cartKey = blocks && blocks.CART_STORE_KEY;
+		if (!active || !qs('.wp-block-woocommerce-cart') || !data || !cartKey) {
+			return;
+		}
+		var cart = data.select(cartKey);
+		var section = active.closest('.dk-saved-cart');
+		var hasSavedItems = !!qs('.dk-saved-cart__quantity', section);
+		var rows = qsa('[data-dk-cart-key]', active);
+		function update() {
+			if (!cart.hasFinishedResolution('getCartData')) {
+				return;
+			}
+			var items = cart.getCartData().items;
+			var visible = false;
+			rows.forEach(function (row) {
+				var key = row.dataset.dkCartKey;
+				row.hidden = !items.some(function (item) { return item.key === key; });
+				qs('button', row).disabled = cart.hasPendingItemsOperations();
+				visible = visible || !row.hidden;
+			});
+			active.hidden = !visible;
+			section.hidden = !visible && !hasSavedItems;
+		}
+		data.subscribe(update, cartKey);
+		update();
+	}
+
+	if (document.readyState === 'loading') {
+		on(document, 'DOMContentLoaded', syncSavedCartActions);
+	} else {
+		syncSavedCartActions();
+	}
+
 	/* ---------------------------------------------------------------
 	 * Sticky add to cart
 	 * --------------------------------------------------------------- */

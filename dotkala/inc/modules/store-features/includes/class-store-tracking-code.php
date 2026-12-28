@@ -152,7 +152,7 @@ class BebanStore_Tracking_Code extends BebanStore_Feature {
     public function save_tracking_code($order_id) {
         // The WooCommerce order edit screen already verifies capability and nonce;
         // also bail out on non-admin/autosave contexts.
-        if (!is_admin() || wp_doing_autosave()) {
+        if (!is_admin() || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE )) {
             return;
         }
         if (isset($_POST['_beban_tracking_code'])) {
@@ -169,7 +169,7 @@ class BebanStore_Tracking_Code extends BebanStore_Feature {
     public function save_tracking_code_new($order, $updated_props) {
         // This hook fires on every order save (checkout, payment callbacks, REST).
         // Only accept meta-box input from authenticated admin order screens.
-        if (!is_admin() || wp_doing_autosave() || !is_object($order) || !method_exists($order, 'get_id')) {
+        if (!is_admin() || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || !is_object($order) || !method_exists($order, 'get_id')) {
             return;
         }
         if (!current_user_can('edit_shop_orders')) {

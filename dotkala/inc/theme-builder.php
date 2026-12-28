@@ -20,7 +20,7 @@ function dotkala_builder_template_choices() {
 /** Return false to retain the native layout when a selected document is unavailable. */
 function dotkala_render_builder_location( $location ) {
 	static $rendering = false;
-	if ( $rendering || ! in_array( $location, array( 'product', 'shop', 'post', 'post_archive', 'search' ), true ) || ! class_exists( '\Elementor\Plugin' ) ) { return false; }
+	if ( $rendering || ! in_array( $location, array( 'product', 'shop', 'post', 'post_archive', 'search', 'not_found' ), true ) || ! class_exists( '\Elementor\Plugin' ) ) { return false; }
 	$id = absint( dotkala_option( 'template_' . $location ) );
 	$template = $id ? get_post( $id ) : null;
 	if ( ! $template || 'elementor_library' !== $template->post_type || 'publish' !== $template->post_status || $template->post_password || 'builder' !== get_post_meta( $id, '_elementor_edit_mode', true ) ) { return false; }
@@ -44,7 +44,7 @@ function dotkala_render_builder_location( $location ) {
 		if ( 'product' === $location ) { $GLOBALS['dotkala_product_before_fallback'] = array( 'product' => get_the_ID(), 'markup' => $before_markup ); }
 		return false;
 	}
-	echo '<main id="primary" class="container dk-builder-layout dk-builder-layout--' . esc_attr( $location ) . '" data-dk-builder-template="' . esc_attr( $id ) . '">';
+	echo '<div id="primary" class="container dk-builder-layout dk-builder-layout--' . esc_attr( $location ) . '" data-dk-builder-template="' . esc_attr( $id ) . '">';
 	echo $before_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce hook output.
 	if ( 'product' === $location ) {
 		echo '<div id="product-' . esc_attr( get_the_ID() ) . '" ';
@@ -57,6 +57,6 @@ function dotkala_render_builder_location( $location ) {
 		if ( isset( $GLOBALS['product'] ) && $GLOBALS['product'] instanceof WC_Product ) { dotkala_sticky_atc_bar( $GLOBALS['product'] ); }
 	}
 	if ( 'product' === $location ) { do_action( 'woocommerce_after_single_product' ); }
-	echo '</main>';
+	echo '</div>';
 	return true;
 }

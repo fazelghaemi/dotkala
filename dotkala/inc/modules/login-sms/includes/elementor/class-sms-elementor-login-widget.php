@@ -28,7 +28,7 @@ class ReadySMS_Elementor_Login_Widget extends Widget_Base {
     }
 
     public function get_icon() {
-        return 'eicon-lock-user';
+        return 'dk-eicon dk-eicon-shield-user';
     }
 
     public function get_categories() {

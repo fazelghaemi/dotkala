@@ -5,7 +5,7 @@
 #nias-sp-order * { box-sizing: border-box; }
 
 #nias-sp-order .nias-spbox {
-    font-family: 'Vazirmatn', sans-serif;
+    font-family: var(--dkds-font-family,inherit);
     color: #16182a;
     padding: 4px 0 6px;
 }

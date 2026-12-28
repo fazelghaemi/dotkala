@@ -199,3 +199,77 @@
 /* two-column field grid */
 .storypro-sp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:640px){.storypro-sp-grid2{grid-template-columns:1fr}}
+/* Map the story editor to the same controls and surfaces as Dotkala settings. */
+.dk-admin .storypro-sp-admin {
+  --accent: var(--dkds-accent);
+  --secondary: var(--dkds-accent-hover);
+  --ink-2: var(--bg-neutral-t1-2-default);
+  --surface: var(--bg-neutral-t1-1-default);
+  --surface-2: var(--bg-neutral-t1-3-default);
+  --line: var(--st-neutral-t1-5-default);
+  --muted: var(--fg-neutral-t1-2-default);
+  --text: var(--dkds-color-text);
+  --grad: var(--dkds-accent);
+  --grad-soft: var(--bg-neutral-t1-3-default);
+  --shadow: none;
+  --r-lg: var(--dkds-radius-lg);
+  --r-xl: var(--dkds-radius-lg);
+  background: var(--bg-neutral-t1-2-default);
+  color: var(--text);
+  font-family: var(--dkds-font-family);
+  box-shadow: none;
+}
+.dk-admin .storypro-sp-admin :is(.storypro-sp-hero, .storypro-sp-panel, .storypro-sp-card, .storypro-sp-kpi, .storypro-sp-savebar) {
+  background: var(--surface);
+  box-shadow: none;
+}
+.dk-admin .storypro-sp-hero::before,
+.dk-admin .storypro-sp-hero::after,
+.dk-admin .storypro-sp-kpi::after { display: none; }
+.dk-admin .storypro-sp-admin :is(h1, h2, h3, h4, .storypro-sp-kpi-val, .storypro-sp-ver, .storypro-sp-kicker, .storypro-sp-tnum .v, .storypro-sp-tag, .storypro-sp-badge-mini, .storypro-sp-savebar code) {
+  color: var(--text);
+}
+.dk-admin .storypro-sp-admin :is(.storypro-sp-field label, .storypro-sp-toggle span) { color: var(--text); }
+.dk-admin .storypro-sp-admin .storypro-sp-field :is(input[type="text"], input[type="number"], select, textarea) {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--st-neutral-t1-4-default);
+  border-radius: var(--dkds-radius-md);
+  font-size: var(--dkds-text-base);
+  font-weight: var(--dkds-font-normal);
+}
+.dk-admin .storypro-sp-admin .storypro-sp-field :is(input[type="text"], input[type="number"], select:not([multiple])) {
+  min-height: 40px;
+  padding-block: 0;
+}
+.dk-admin .storypro-sp-admin .storypro-sp-field :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--st-neutral-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.dk-admin .storypro-sp-admin :is(.storypro-sp-btn, .storypro-sp-anchor) {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--dkds-radius-lg);
+  font-size: var(--dkds-text-base);
+  font-weight: var(--dkds-font-medium);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: none;
+}
+.dk-admin .storypro-sp-admin :is(.storypro-sp-btn.is-primary, .storypro-sp-savebar .button-primary) {
+  background: var(--dkds-accent);
+  color: var(--fg-neutral-t3-0-default);
+  box-shadow: none;
+}
+.dk-admin .storypro-sp-admin .storypro-sp-switch {
+  width: 36px;
+  height: 20px;
+  background: var(--st-neutral-t1-4-default);
+}
+.dk-admin .storypro-sp-admin .storypro-sp-switch::after {
+  width: 16px;
+  height: 16px;
+}
+.dk-admin .storypro-sp-admin .storypro-sp-toggle input:checked + .storypro-sp-switch { background: var(--dkds-accent); }
+.dk-admin .storypro-sp-admin .storypro-sp-toggle input:checked + .storypro-sp-switch::after { right: 18px; }

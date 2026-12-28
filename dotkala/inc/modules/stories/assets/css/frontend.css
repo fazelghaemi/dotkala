@@ -538,3 +538,28 @@ img.itd-sp-main-media,video.itd-sp-main-media{pointer-events:none;-webkit-user-d
 .itd-sp-creplybar b{color:#fff}
 .itd-sp-creply-cancel{background:none;border:0;color:#9aa3b8;cursor:pointer;padding:2px;flex:none}
 .itd-sp-creply-cancel svg{width:16px;height:16px}
+/* Story overlays live in the document body and retain the storefront font. */
+.dk-storefront :is(.storypro-stories-pro, .itd-sp-viewer, .itd-sp-archive, .itd-sp-submit-wrap, .itd-sp-smodal) {
+  font-family: var(--dkds-font-family);
+}
+.dk-storefront .itd-sp-submit-field :is(input, textarea, select) {
+  box-sizing: border-box;
+  min-height: 40px;
+  border-radius: var(--dkds-radius-md);
+  font: var(--dkds-font-normal) var(--dkds-text-base)/1.5 var(--dkds-font-family);
+}
+.dk-storefront .itd-sp-submit-field :is(input:not([type="file"]), select) { padding-block: 0; }
+.dk-storefront .itd-sp-submit-field :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--st-neutral-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.dk-storefront .itd-sp-submit-btn {
+  min-height: 40px;
+  border-radius: var(--dkds-radius-lg);
+  padding: 0 16px;
+  background: var(--dk-accent);
+  box-shadow: none;
+  font: var(--dkds-font-medium) var(--dkds-text-base)/1.5 var(--dkds-font-family);
+}
+.dk-storefront .itd-sp-like-pop { color: var(--itd-sp-accent); }

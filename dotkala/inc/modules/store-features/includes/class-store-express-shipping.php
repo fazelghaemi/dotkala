@@ -82,7 +82,7 @@ class BebanStore_Express_Shipping extends BebanStore_Shortcode_Feature {
      * Save express shipping checkbox
      */
     public function save_express_shipping_checkbox($product) {
-        if (!is_admin() || wp_doing_autosave()) {
+        if (!is_admin() || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE )) {
             return;
         }
         $product->update_meta_data('_beban_express_shipping', isset($_POST['_beban_express_shipping']) ? 'yes' : 'no');

@@ -121,3 +121,14 @@ Follow-up verification (RC8):
 - Service-grid links now honor Elementor's external/nofollow link settings. Added Persian strings for the new widget titles/FAQ controls; compiled 527 entries.
 - Post-test audit: marked users, posts and orders all zero. PHP syntax checks passed for the changed render helpers, widgets and page-design tool.
 - Dynamic shop/product/post templates, all competitor capability mappings and remaining release gates are still incomplete.
+
+Follow-up verification (RC10):
+
+- Implemented save for later in the Store features cart settings. The shopper's WooCommerce session stores only product, variation and quantity. Returning an item rechecks current restrictions. Local Chrome tests cover classic and Elementor Block carts, removing the last cart line, stock limits, direct POST protection and isolation between guest sessions.
+- Added selected related products to the WooCommerce Linked Products panel. Native templates and Dotkala widget queries use the same selection. Local regression checks covered hidden/search-only products, duplicate and self-selection, and automatic fallback. Fixed invalid autosave calls in product extras and four bundled module files.
+- Built and verified the editable Elementor 404 layout. Correct HTTP 404 status, the heading and a native WordPress search form were checked at 1440 and 390 pixels. The search widget now works without a single-post context.
+- Rechecked 88 registered widget types on Elementor 4.4.4, twenty-two page renders at two screen widths, the commerce browser suite and guest checkout with a restricted full-discount coupon.
+- The marketplace-style footer's newsletter button now renders an internal pack icon with an accessible text label. Store module status badges also use the internal pack.
+- The publisher confirmed permission to include YekanBakh. Keep private reference docs, working scripts and browser evidence out of the installation ZIP.
+- Added **Tools → Dotkala starter layouts** with 11 pages and six reusable Elementor templates. The local installer test verified URL relocation, Cart block retention, assignment, and reuse without overwriting an Elementor edit. The browser test checked the installer form, nonce validation and the success screen. The demo builds from bundled layouts and the site's own catalog.
+- This build remains an internal candidate while remaining competitor functionality, full icon and widget audits, a fresh-install marketplace check and real provider tests are in progress.
