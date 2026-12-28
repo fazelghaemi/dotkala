@@ -1,0 +1,42 @@
+const {chromium}=require(require('path').join(require('os').tmpdir(),'dotkala-qa/node_modules/playwright'));
+const fs=require('fs');
+(async()=>{
+ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+ const page=await browser.newPage({viewport:{width:1440,height:1000}});const report={errors:[],failedIcons:[]};
+ page.on('pageerror',e=>report.errors.push(e.message));
+ page.on('response',r=>{if(r.url().includes('/assets/icons/')&&r.status()>=400)report.failedIcons.push(r.url());});
+ try{
+  await page.goto('http://localhost/ifusion/wp-login.php');
+  await page.locator('#user_login').fill(process.env.DOTKALA_QA_USER);await page.locator('#user_pass').fill(process.env.DOTKALA_QA_PASSWORD);
+  await Promise.all([page.waitForURL('**/wp-admin/**'),page.locator('#wp-submit').click()]);
+  await page.goto('http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-store-tools',{waitUntil:'networkidle'});
+  report.storeTabs=await page.locator('.readystore-tab-icon [data-dk-pack-icon]').count();
+  report.storeLogo=await page.locator('.readystore-plugin-icon [data-dk-pack-icon]').count();
+  await page.goto('http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-stories',{waitUntil:'networkidle'});
+  report.storyButtons=await page.locator('.storypro-sp-btn [data-dk-pack-icon]').count();
+  await page.goto('http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-navigation',{waitUntil:'networkidle'});
+  const trigger=page.locator('.sn-icon-open').first();await trigger.click();
+  await page.locator('.sn-icon-filter').fill('bell');
+  report.filteredChoices=await page.locator('.sn-icon-option:visible').count();
+  await page.keyboard.press('Escape');
+  report.escapeClosed=await page.locator('#sn-icon-picker').evaluate(el=>!el.open);
+  report.focusReturned=await trigger.evaluate(el=>el===document.activeElement);
+  await trigger.click();
+  report.navigationChoices=await page.locator('.sn-icon-option [data-dk-pack-icon]').count();
+  report.closeIcon=await page.locator('.sn-icon-close [data-dk-pack-icon]').count();
+  await page.locator('.sn-icon-filter').fill('bell');
+  const selected=page.locator('.sn-icon-option:visible').first();const key=await selected.getAttribute('data-key');await selected.click();
+  report.selectionUpdated=(await page.locator('.sn-icon-value').first().inputValue())===key;
+  report.editorWidth=await page.locator('.sn-editor').evaluate(el=>el.getBoundingClientRect().width);
+  await page.screenshot({path:__dirname+'/navigation-icons-check.png',fullPage:false});
+  await page.setViewportSize({width:390,height:1000});
+  report.mobileOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+  const front=await browser.newPage({viewport:{width:390,height:1000}});
+  await front.goto('http://localhost/ifusion/',{waitUntil:'networkidle'});
+  report.frontIcons=await front.locator('.seenav__icon [data-dk-pack-icon]').count();
+  report.frontCloseIcon=await front.locator('.seenav-dialog__close [data-dk-pack-icon]').count();
+  report.passed=report.storeTabs===8&&report.storeLogo===1&&report.storyButtons>=4&&report.navigationChoices===295&&report.closeIcon===1&&report.escapeClosed&&report.focusReturned&&report.selectionUpdated&&report.frontIcons>0&&report.frontCloseIcon===1&&!report.errors.length&&!report.failedIcons.length;
+  fs.writeFileSync(__dirname+'/module-icons-results.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+  if(!report.passed||report.editorWidth<300||report.mobileOverflow)throw new Error('Module icon or layout regression failed.');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

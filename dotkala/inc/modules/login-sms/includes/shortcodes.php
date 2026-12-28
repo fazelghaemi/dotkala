@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) {
 }
 
 function readysms_sanitize_form_theme($theme) {
-    return in_array($theme, ['classic', 'modern', 'minimal', 'card', 'gradient', 'glass', 'dark', 'split'], true) ? $theme : 'classic';
+    return in_array($theme, ['classic', 'modern', 'minimal', 'card', 'gradient', 'glass', 'dark', 'split', 'bakala'], true) ? $theme : 'classic';
 }
 
 function readysms_form_color_style() {
@@ -33,7 +33,7 @@ function readysms_login_form_shortcode($atts, $content = null) {
     if (empty($form_theme)) {
         $form_theme = get_option('ready_form_theme', 'classic');
     }
-    $allowed_themes = ['classic', 'modern', 'minimal', 'card', 'gradient', 'glass', 'dark', 'split'];
+    $allowed_themes = ['classic', 'modern', 'minimal', 'card', 'gradient', 'glass', 'dark', 'split', 'bakala'];
     if (!in_array($form_theme, $allowed_themes, true)) {
         $form_theme = 'classic';
     }
@@ -90,6 +90,11 @@ function readysms_login_form_shortcode($atts, $content = null) {
 
         <?php if (strtolower($attributes['show_sms']) === 'yes'): ?>
         <div id="readysms-sms-login-section" class="readysms-section">
+            <?php if ( 'bakala' === $form_theme ) : ?>
+            <div class="readysms-bakala-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+            <button type="button" class="readysms-bakala-back" data-rs-back hidden aria-label="<?php esc_attr_e('بازگشت به شماره موبایل', 'readysms'); ?>"><?php echo dotkala_icon('chevron-right'); ?></button>
+            <div class="readysms-bakala-emblem"><span data-rs-phone-icon><?php echo dotkala_icon('mobile'); ?></span><span data-rs-code-icon hidden><?php echo dotkala_icon('message'); ?></span></div>
+            <?php endif; ?>
             <h3><?php esc_html_e('ورود یا ثبت‌نام', 'readysms'); ?></h3>
             <p class="readysms-form-intro"><?php esc_html_e('برای ادامه، شماره موبایل خود را وارد کنید.', 'readysms'); ?></p>
             
@@ -97,7 +102,11 @@ function readysms_login_form_shortcode($atts, $content = null) {
                 <div class="readysms-form-field">
                     <label for="readysms-phone-number"><?php esc_html_e('شماره موبایل', 'readysms'); ?></label>
                     <input type="tel" id="readysms-phone-number" name="phone_number" placeholder="<?php esc_attr_e('مثال: 09123456789 یا +989123456789', 'readysms'); ?>" required dir="ltr" autocomplete="tel">
+                    <?php if ( 'bakala' === $form_theme ) : ?><span class="readysms-bakala-field-icon" aria-hidden="true"><?php echo dotkala_icon('user'); ?></span><span class="readysms-bakala-valid" aria-hidden="true"><?php echo dotkala_icon('check'); ?></span><?php endif; ?>
                 </div>
+                <?php if ( 'bakala' === $form_theme ) : $terms_url = function_exists('wc_get_page_id') && wc_get_page_id('terms') > 0 ? get_permalink(wc_get_page_id('terms')) : get_privacy_policy_url(); ?>
+                <p class="readysms-bakala-terms"><?php if ($terms_url) : ?><a href="<?php echo esc_url($terms_url); ?>" target="_blank" rel="noopener"><?php esc_html_e('شرایط و قوانین', 'readysms'); ?></a><?php else : ?><strong><?php esc_html_e('شرایط و قوانین', 'readysms'); ?></strong><?php endif; ?> <?php esc_html_e('استفاده از خدمات فروشگاه را با ادامه فرایند می‌پذیرم.', 'readysms'); ?></p>
+                <?php endif; ?>
                 <button type="button" id="readysms-send-otp-button" class="readysms-button readysms-button-primary"><?php esc_html_e('دریافت کد تایید', 'readysms'); ?></button>
                 <p id="readysms-timer-display" style="display:none; color: #e74c3c; margin-top:10px; font-size:0.9em;">
                     <?php esc_html_e('ارسال مجدد کد تا: ', 'readysms'); ?><span id="readysms-remaining-time"></span> <?php esc_html_e('ثانیه دیگر', 'readysms'); ?>
@@ -105,9 +114,10 @@ function readysms_login_form_shortcode($atts, $content = null) {
             </div>
 
             <div id="readysms-sms-step2-form" style="display:none;">
-                 <div class="readysms-form-field">
+                 <div class="readysms-form-field readysms-otp-field">
                     <label for="readysms-otp-code"><?php esc_html_e('کد تأیید پیامک شده', 'readysms'); ?></label>
                     <input type="text" id="readysms-otp-code" name="otp_code" placeholder="<?php esc_attr_e('کد تایید', 'readysms'); // Placeholder توسط JS به‌روز می‌شود ?>" required dir="ltr" autocomplete="one-time-code" inputmode="numeric">
+                    <?php if ( 'bakala' === $form_theme ) : ?><div class="readysms-otp-boxes" data-rs-otp-boxes aria-hidden="true"></div><?php endif; ?>
                 </div>
                 <button type="button" id="readysms-verify-otp-button" class="readysms-button readysms-button-primary"><?php esc_html_e('ورود / ثبت نام', 'readysms'); ?></button>
                 <p><a href="#" id="readysms-change-phone-link" style="font-size:0.9em;"><?php esc_html_e('تغییر شماره موبایل یا ارسال مجدد', 'readysms'); ?></a></p>

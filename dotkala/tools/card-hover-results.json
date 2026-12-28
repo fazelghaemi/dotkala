@@ -1,0 +1,40 @@
+{
+  "states": [
+    {
+      "name": "dk-quick-view",
+      "background": "rgb(239, 0, 72)",
+      "color": "rgb(255, 255, 255)",
+      "stroke": "rgb(255, 255, 255)",
+      "focus": {
+        "background": "rgb(239, 0, 72)",
+        "color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "dk-wishlist",
+      "background": "rgb(239, 0, 72)",
+      "color": "rgb(255, 255, 255)",
+      "stroke": "rgb(255, 255, 255)",
+      "focus": {
+        "background": "rgb(239, 0, 72)",
+        "color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "dk-compare",
+      "background": "rgb(239, 0, 72)",
+      "color": "rgb(255, 255, 255)",
+      "stroke": "rgb(255, 255, 255)",
+      "focus": {
+        "background": "rgb(239, 0, 72)",
+        "color": "rgb(255, 255, 255)"
+      }
+    }
+  ],
+  "cart": {
+    "background": "rgb(202, 0, 61)",
+    "color": "rgb(255, 255, 255)",
+    "icon": "rgb(255, 255, 255)"
+  },
+  "passed": true
+}

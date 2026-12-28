@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 
 get_header();
+if ( dotkala_render_builder_location( 'search' ) ) { get_footer(); return; }
 
 $dotkala_layout = dotkala_option( 'blog_layout' );
 ?>

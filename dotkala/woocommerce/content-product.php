@@ -14,8 +14,9 @@ if ( empty( $product ) || ! $product->is_visible() ) {
 }
 
 $dotkala_permalink = $product->get_permalink();
+$dotkala_card_price = $product->get_price_html();
 ?>
-<li <?php wc_product_class( 'dk-card', $product ); ?>>
+<li <?php wc_product_class( 'dk-card dk-card--' . dotkala_current_card_style(), $product ); ?> data-dk-card-style="<?php echo esc_attr( dotkala_current_card_style() ); ?>">
 	<div class="dk-card__media">
 		<a class="dk-card__media-link" href="<?php echo esc_url( $dotkala_permalink ); ?>" aria-hidden="true" tabindex="-1">
 			<?php echo wp_kses_post( $product->get_image( 'dotkala-card', array( 'class' => 'dk-card__img' ) ) ); ?>
@@ -48,7 +49,8 @@ $dotkala_permalink = $product->get_permalink();
 			<?php echo esc_html( wp_trim_words( $product->get_short_description() ? $product->get_short_description() : $product->get_description(), 20 ) ); ?>
 		</div>
 
-		<div class="dk-card__price"><?php echo wp_kses_post( $product->get_price_html() ); ?></div>
+		<div class="dk-card__price<?php echo strlen( preg_replace( '/\D/', '', (string) $product->get_price() ) ) > 9 ? ' dk-card__price--long' : ''; ?>"><?php if ( '' !== $dotkala_card_price ) { echo wp_kses_post( $dotkala_card_price ); } else { echo '<span class="dk-card__price-note">' . esc_html( $product->is_type( 'variable' ) ? __( 'انتخاب گزینه‌ها', 'dotkala' ) : __( 'استعلام قیمت', 'dotkala' ) ) . '</span>'; } ?></div>
+		<?php if ( ! $product->is_in_stock() ) : ?><span class="dk-card__stock"><?php esc_html_e( 'ناموجود', 'dotkala' ); ?></span><?php endif; ?>
 
 		<div class="dk-card__cart"><?php woocommerce_template_loop_add_to_cart(); ?></div>
 	</div>

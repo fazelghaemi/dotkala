@@ -110,32 +110,34 @@ final class SeeNav_Plugin {
         static $icons = null;
         if ($icons !== null) { return $icons; }
         $icons = array(
-            'home' => array('خانه','<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>'),
-            'store' => array('فروشگاه','<path d="M3 9h18l-2-5H5L3 9Zm0 0v2a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9M5 14v6h14v-6M9 20v-5h6v5"/>'),
-            'bag' => array('سبد خرید','<path d="M4 8h16l-1.2 12H5.2L4 8Zm4 0V6a4 4 0 0 1 8 0v2"/>'),
-            'bell' => array('اعلان','<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/>'),
-            'user' => array('کاربر','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
-            'bookmark' => array('ذخیره‌ها','<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/>'),
-            'heart' => array('علاقه‌مندی','<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>'),
-            'search' => array('جستجو','<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/>'),
-            'menu' => array('منو','<path d="M4 6h16M4 12h16M4 18h16"/>'),
-            'grid' => array('دسته‌بندی','<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'),
-            'message' => array('پیام','<path d="M4 4h16v13H8l-4 4V4Z"/>'),
-            'phone' => array('تماس','<path d="M6 3 3 6c0 8.3 6.7 15 15 15l3-3-5-4-2.5 2.5a13 13 0 0 1-6-6L10 8 6 3Z"/>'),
-            'calendar' => array('تقویم','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>'),
-            'pin' => array('مکان','<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>'),
-            'settings' => array('تنظیمات','<circle cx="12" cy="12" r="3"/><path d="M10 2h4l.6 2.4 2 1 2.3-.9 2 3.5-1.8 1.7v2.4l1.8 1.7-2 3.5-2.3-.9-2 1L14 21h-4l-.6-2.4-2-1-2.3.9-2-3.5 1.8-1.7v-2.4L3.1 9l2-3.5 2.3.9 2-1L10 2Z"/>'),
-            'star' => array('ستاره','<path d="m12 2 3.1 6.3L22 9.3l-5 4.9 1.2 6.9L12 18l-6.2 3.1L7 14.2 2 9.3l6.9-1L12 2Z"/>'),
-            'gift' => array('هدیه','<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9h20M12 9v12M12 9C6 9 5 7 6 5c1-2 5-1 6 4Zm0 0c6 0 7-2 6-4-1-2-5-1-6 4Z"/>'),
-            'file' => array('نوشته','<path d="M6 2h8l5 5v15H6V2Zm8 0v6h5M9 13h7M9 17h7"/>'),
-            'cart' => array('خرید','<path d="M2 4h2l2 12h13l2-9H5M8 21h.01M18 21h.01"/>'),
-            'link' => array('لینک','<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/>'),
+            'home' => array('خانه',dotkala_icon_catalog()['home']),
+            'store' => array('فروشگاه',dotkala_icon_catalog()['store']),
+            'bag' => array('سبد خرید',dotkala_icon_catalog()['bag']),
+            'bell' => array('اعلان',dotkala_icon_catalog()['bell']),
+            'user' => array('کاربر',dotkala_icon_catalog()['user']),
+            'bookmark' => array('ذخیره‌ها',dotkala_icon_catalog()['bookmark']),
+            'heart' => array('علاقه‌مندی',dotkala_icon_catalog()['heart']),
+            'search' => array('جستجو',dotkala_icon_catalog()['search']),
+            'menu' => array('منو',dotkala_icon_catalog()['menu']),
+            'grid' => array('دسته‌بندی',dotkala_icon_catalog()['grid']),
+            'message' => array('پیام',dotkala_icon_catalog()['message']),
+            'phone' => array('تماس',dotkala_icon_catalog()['phone']),
+            'calendar' => array('تقویم',dotkala_icon_catalog()['calendar']),
+            'pin' => array('مکان',dotkala_icon_catalog()['pin']),
+            'settings' => array('تنظیمات',dotkala_icon_catalog()['settings']),
+            'star' => array('ستاره',dotkala_icon_catalog()['star']),
+            'gift' => array('هدیه',dotkala_icon_catalog()['gift']),
+            'file' => array('نوشته',dotkala_icon_catalog()['file']),
+            'cart' => array('خرید',dotkala_icon_catalog()['cart']),
+            'link' => array('لینک',dotkala_icon_catalog()['link']),
         );
         foreach (glob(__DIR__ . '/assets/icons/*', GLOB_ONLYDIR) ?: array() as $folder) {
             foreach (glob($folder . '/*.svg') ?: array() as $file) {
                 $relative = str_replace('\\', '/', substr($file, strlen(__DIR__ . '/assets/')));
                 $key = 'asset_' . substr(sha1($relative), 0, 14);
-                $icons[$key] = array(basename($folder) . ' / ' . pathinfo($file, PATHINFO_FILENAME), $relative);
+                $root_folder = array('Essentional' => 'Essentional, UI', 'Shopping' => 'Shopping, Ecommerce')[basename($folder)] ?? basename($folder);
+                $root_path = $root_folder . '/' . basename($file);
+                $icons[$key] = array(basename($folder) . ' / ' . pathinfo($file, PATHINFO_FILENAME), $root_path);
             }
         }
         return $icons;
@@ -143,12 +145,9 @@ final class SeeNav_Plugin {
 
     private static function svg($key) {
         $icons = self::icons();
-        if (isset($icons[$key]) && strpos($key, 'asset_') === 0) {
-            $url = dotkala_module_asset_url('assets/' . $icons[$key][1], __FILE__);
-            return '<span class="seenav__asset" style="--sn-mask:url(&quot;' . esc_url($url) . '&quot;)" aria-hidden="true"></span>';
-        }
         $path = isset($icons[$key]) ? $icons[$key][1] : $icons['link'][1];
-        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $path . '</svg>';
+        $url = DOTKALA_URI . '/assets/icons/' . implode('/', array_map('rawurlencode', explode('/', $path)));
+        return '<span class="seenav__asset" data-dk-pack-icon="' . esc_attr($path) . '" style="--sn-mask:url(&quot;' . esc_url($url) . '&quot;)" aria-hidden="true"></span>';
     }
 
     public static function admin_menu() {
@@ -160,9 +159,9 @@ final class SeeNav_Plugin {
         $is_dotkala_module_page = 'toplevel_page_dotkala-settings' === $hook && in_array($module, array('dotkala-navigation-settings', 'dotkala-navigation', 'seenav'), true);
         if ($hook !== 'dotkala_page_seenav' && !$is_dotkala_module_page) { return; }
         wp_enqueue_media();
-        wp_enqueue_style('seenav-admin', dotkala_module_asset_url('assets/admin.css', __FILE__), array(), self::VERSION);
+        wp_enqueue_style('seenav-admin', dotkala_module_asset_url('assets/admin.css', __FILE__), array(), self::VERSION . '.' . filemtime(__DIR__ . '/assets/admin.css'));
         wp_enqueue_style('seenav-front', dotkala_module_asset_url('assets/front.css', __FILE__), array(), self::VERSION);
-        wp_enqueue_script('seenav-admin', dotkala_module_asset_url('assets/admin.js', __FILE__), array(), self::VERSION, true);
+        wp_enqueue_script('seenav-admin', dotkala_module_asset_url('assets/admin.js', __FILE__), array(), self::VERSION . '.' . filemtime(__DIR__ . '/assets/admin.js'), true);
     }
 
     public static function front_assets() {
@@ -170,7 +169,8 @@ final class SeeNav_Plugin {
         foreach (self::menus() as $menu) { if ($menu['enabled'] === '1') { $enabled = true; break; } }
         if (!$enabled) { return; }
         wp_enqueue_style('seenav-front', dotkala_module_asset_url('assets/front.css', __FILE__), array(), self::VERSION);
-        wp_enqueue_script('seenav-front', dotkala_module_asset_url('assets/front.js', __FILE__), array(), self::VERSION, true);
+        wp_enqueue_script('seenav-front', dotkala_module_asset_url('assets/front.js', __FILE__), array(), self::VERSION . '.' . filemtime(__DIR__ . '/assets/front.js'), true);
+        wp_localize_script('seenav-front', 'dotkalaNavigationIcons', array('close' => dotkala_icon('close')));
     }
 
     private static function ids($raw) {
@@ -335,7 +335,7 @@ final class SeeNav_Plugin {
         foreach ($icons as $key=>$icon) {
             if (strpos($key, 'asset_') === 0) { $categories[strtok($icon[0], '/')] = true; }
         }
-        echo '<dialog class="sn-icon-dialog" id="sn-icon-picker" dir="rtl" aria-labelledby="sn-icon-title"><div class="sn-icon-dialog-head"><div><h3 id="sn-icon-title">انتخاب آیکن</h3><p>آیکن مناسب را از گالری انتخاب کنید.</p></div><button type="button" class="sn-icon-close" aria-label="بستن">×</button></div><div class="sn-icon-tools"><input type="search" class="sn-icon-filter" placeholder="جستجوی آیکن…" aria-label="جستجوی آیکن"><select class="sn-icon-category" aria-label="دسته آیکن"><option value="">همه دسته‌ها</option>';
+        echo '<dialog class="sn-icon-dialog" id="sn-icon-picker" dir="rtl" aria-labelledby="sn-icon-title"><div class="sn-icon-dialog-head"><div><h3 id="sn-icon-title">انتخاب آیکن</h3><p>آیکن مناسب را از گالری انتخاب کنید.</p></div><button type="button" class="sn-icon-close" aria-label="بستن">' . dotkala_icon('close') . '</button></div><div class="sn-icon-tools"><input type="search" class="sn-icon-filter" placeholder="جستجوی آیکن…" aria-label="جستجوی آیکن"><select class="sn-icon-category" aria-label="دسته آیکن"><option value="">همه دسته‌ها</option>';
         foreach ($categories as $category=>$unused) { echo '<option value="' . esc_attr($category) . '">' . esc_html($category) . '</option>'; }
         echo '</select></div><div class="sn-icon-grid">';
         foreach ($icons as $key=>$icon) {

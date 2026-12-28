@@ -9,7 +9,12 @@ defined( 'ABSPATH' ) || exit;
 
 global $product;
 
-do_action( 'woocommerce_before_single_product' );
+$dotkala_before_fallback = $GLOBALS['dotkala_product_before_fallback'] ?? array();
+$dotkala_before_already_ran = isset( $dotkala_before_fallback['product'] ) && (int) $dotkala_before_fallback['product'] === get_the_ID();
+unset( $GLOBALS['dotkala_product_before_fallback'] );
+if ( $dotkala_before_already_ran ) {
+	echo $dotkala_before_fallback['markup']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Previously captured WooCommerce hook output.
+} else { do_action( 'woocommerce_before_single_product' ); }
 
 if ( post_password_required() ) {
 	echo get_the_password_form(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

@@ -1,0 +1,45 @@
+/* WooCommerce block forms use the same medium controls as theme settings.
+ * Labels stay above fields, leaving the full 40px control available for text. */
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-block-components-text-input,
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-blocks-components-select__container {
+ display:flex; flex-direction:column; gap:8px; height:auto; min-width:0;
+ border:0; background:transparent;
+}
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-block-components-text-input label,
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-blocks-components-select__label {
+ position:static; order:-1; transform:none; max-width:100%; margin:0; padding:0;
+ color:var(--dk-text); font:325 14px/20px var(--dk-font); text-align:start;
+}
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-block-components-text-input input,
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-blocks-components-select__select {
+ box-sizing:border-box; height:40px; min-height:40px; margin:0; padding:0 12px;
+ border:1px solid var(--dk-border-strong); border-radius:8px;
+ background:var(--dk-surface); color:var(--dk-text); font:325 14px/20px var(--dk-font);
+}
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-blocks-components-select__select { padding-inline-end:40px; }
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-blocks-components-select__expand { top:auto; bottom:8px; transform:none; }
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-block-components-text-input input:focus-visible,
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-blocks-components-select__select:focus-visible {
+ outline:2px solid var(--dk-focus); outline-offset:2px; box-shadow:none;
+}
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-block-components-text-input input[aria-invalid="true"],
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-blocks-components-select__select[aria-invalid="true"] { border-color:var(--dk-danger); }
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-block-components-checkbox label { display:flex; align-items:center; gap:8px; }
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-block-components-checkbox__input[type="checkbox"] {
+ appearance:none; position:static; flex:0 0 16px; width:16px; min-width:16px; height:16px; min-height:16px;
+ margin:0; padding:0; border:2px solid #7f7f7f; border-radius:4px;
+ background-color:var(--dk-surface); box-shadow:none;
+}
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-block-components-checkbox__input[type="checkbox"]:checked { background-color:var(--dk-accent); border-color:transparent; }
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-block-components-checkbox__mark { display:none; }
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-block-components-checkbox__label { font:325 14px/20px var(--dk-font); }
+/* Checkout controls must remain clear of the optional fixed mobile navigation. */
+.dk-storefront.woocommerce-checkout .seenav,
+.dk-storefront.woocommerce-cart .seenav { display:none; }
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-block-components-button,
+body.dk-storefront.woocommerce-cart .wc-block-cart .wc-block-components-button {
+ height:40px; min-height:40px; padding:0 16px; border-radius:12px;
+ font:450 14px/20px var(--dk-font);
+}
+
+body.dk-storefront.woocommerce-checkout .wc-block-checkout .wc-block-components-checkbox__input[type="checkbox"]:checked{background-position:center;background-repeat:no-repeat;background-size:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m2 6 2.5 2.5L10 3' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}

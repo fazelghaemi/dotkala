@@ -28,7 +28,9 @@ $dotkala_layout = dotkala_option( 'header_layout' );
 	<?php get_template_part( 'template-parts/header/topbar' ); ?>
 
 	<header id="masthead" class="dk-header dk-header--<?php echo esc_attr( $dotkala_layout ); ?>">
-		<?php if ( 'centered' === $dotkala_layout ) : ?>
+		<?php if ( 'marketplace' === $dotkala_layout ) : ?>
+			<?php get_template_part( 'template-parts/header/marketplace' ); ?>
+		<?php elseif ( 'centered' === $dotkala_layout ) : ?>
 			<div class="dk-header__row dk-header__row--main">
 				<div class="container dk-header__inner">
 					<?php get_template_part( 'template-parts/header/mobile-toggle' ); ?>

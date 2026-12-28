@@ -1,0 +1,37 @@
+{
+  "modules": [
+    {
+      "module": "dotkala-login-sms",
+      "status": 200,
+      "content": true,
+      "overflow": false
+    },
+    {
+      "module": "dotkala-stories",
+      "status": 200,
+      "content": true,
+      "overflow": false
+    },
+    {
+      "module": "dotkala-navigation",
+      "status": 200,
+      "content": true,
+      "overflow": false
+    },
+    {
+      "module": "dotkala-store-tools",
+      "status": 200,
+      "content": true,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "smsTransport": "mocked for UI only",
+  "popup": true,
+  "escape": true,
+  "focusRestored": true,
+  "fourDigit": true,
+  "successToast": true,
+  "toastOnce": true,
+  "passed": true
+}

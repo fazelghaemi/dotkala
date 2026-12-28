@@ -83,7 +83,7 @@ class Dotkala_Elementor_Product_Gallery_Widget extends Dotkala_Elementor_Single_
 	}
 
 	public function get_icon() {
-		return 'eicon-product-images';
+		return 'dk-eicon dk-eicon-image';
 	}
 
 	protected function render() {
@@ -107,7 +107,7 @@ class Dotkala_Elementor_Product_Summary_Widget extends Dotkala_Elementor_Single_
 	}
 
 	public function get_icon() {
-		return 'eicon-product-info';
+		return 'dk-eicon dk-eicon-cart';
 	}
 
 	protected function render() {
@@ -121,6 +121,19 @@ class Dotkala_Elementor_Product_Summary_Widget extends Dotkala_Elementor_Single_
 	}
 }
 
+class Dotkala_Elementor_Product_After_Summary_Widget extends Dotkala_Elementor_Single_Product_Widget {
+	public function get_name() { return 'dotkala-product-after-summary'; }
+	public function get_title() { return esc_html__( 'Product tabs, upsells and related products', 'dotkala' ); }
+	public function get_icon() { return 'dk-eicon dk-eicon-grid'; }
+	protected function render() {
+		$this->render_product_context( static function () {
+			echo '<div class="dk-single__after dk-e-product-after-summary">';
+			do_action( 'woocommerce_after_single_product_summary' );
+			echo '</div>';
+		} );
+	}
+}
+
 class Dotkala_Elementor_Product_Tabs_Widget extends Dotkala_Elementor_Single_Product_Widget {
 	public function get_name() {
 		return 'dotkala-product-tabs';
@@ -131,7 +144,7 @@ class Dotkala_Elementor_Product_Tabs_Widget extends Dotkala_Elementor_Single_Pro
 	}
 
 	public function get_icon() {
-		return 'eicon-tabs';
+		return 'dk-eicon dk-eicon-grid';
 	}
 
 	protected function render() {

@@ -1,0 +1,65 @@
+.woocommerce ul.products li.dk-card,ul.dk-products>li.dk-card{min-width:0;border-radius:18px;background:var(--dk-surface);border:1px solid var(--dk-border);box-shadow:none;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}.dk-card .dk-card__media{aspect-ratio:1;background:var(--dk-surface);min-width:0}.dk-card .dk-card__img{object-fit:contain;padding:14px;width:100%;height:100%}.dk-card .dk-card__body{min-width:0;padding:16px;gap:10px}.dk-card .dk-card__title{font-size:14px;line-height:1.8;min-height:3.6em;overflow-wrap:anywhere}.dk-card .dk-card__title a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.dk-card .dk-card__cats{font-size:11px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dk-card .dk-card__price{margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;line-height:1.9;min-height:2em;overflow-wrap:anywhere;font-size:15px;font-weight:700}.dk-card .dk-card__price del{font-size:11px;font-weight:400}.dk-card .dk-card__price ins{text-decoration:none}.dk-card .dk-card__cart .button{width:100%;display:flex;align-items:center;justify-content:center;min-height:40px;white-space:normal;border-radius:10px;font-size:12px;line-height:1.8;padding:8px}.dk-card .dk-card__actions{z-index:3}.dk-card .dk-card__badges{z-index:2}.dk-card__stock{color:var(--dk-muted);font-size:12px}.dk-card .dk-card__media-link{height:100%}.dk-card:hover,.dk-card:focus-within{border-color:var(--dk-accent);box-shadow:0 8px 24px #2024300c}
+.woocommerce ul.products li.dk-card--minimal,ul.dk-products>li.dk-card--minimal{border-color:transparent;border-radius:0}.dk-card--minimal .dk-card__media{border-radius:18px;background:var(--dk-surface-2)}.dk-card--minimal .dk-card__body{padding-inline:4px}.dk-card--minimal .dk-card__cart .button{background:var(--dk-surface-2);color:var(--dk-text);border:0}
+.woocommerce ul.products li.dk-card--outline,ul.dk-products>li.dk-card--outline{border:2px solid var(--dk-border);padding:8px;border-radius:24px}.dk-card--outline .dk-card__media{border-radius:18px;background:var(--dk-surface-2)}.dk-card--outline .dk-card__body{padding:14px 8px}.dk-card--outline .dk-card__cart .button{border:1px solid var(--dk-accent);background:transparent;color:var(--dk-accent)}
+.dk-card--editorial .dk-card__media{aspect-ratio:3/4;background:var(--dk-surface-2)}.dk-card--editorial .dk-card__img{object-fit:cover;padding:0}.dk-card--editorial .dk-card__body{text-align:center;align-items:center}.dk-card--editorial .dk-card__price{justify-content:center}.dk-card--editorial .dk-card__cart{width:100%}.dk-card--editorial .dk-card__title{font-size:16px}
+.woocommerce ul.products li.dk-card--compact,ul.dk-products>li.dk-card--compact{flex-direction:row;align-items:center;gap:10px;padding:10px}.dk-card--compact .dk-card__media{width:100px;height:120px;aspect-ratio:auto;flex:0 0 100px;border-radius:12px}.dk-card--compact .dk-card__body{padding:2px;gap:6px}.dk-card--compact .dk-card__cats{display:none}.dk-card--compact .dk-card__title{font-size:12px}.dk-card--compact .dk-card__price{font-size:13px}.dk-card--compact .dk-card__actions{inset-inline-end:2px;gap:3px}.dk-card--compact .dk-card__actions .dk-icon{width:14px;height:14px}.dk-card--compact .dk-card__actions button{width:26px;height:26px}.dk-card--compact .dk-badge{font-size:9px;padding:3px}
+.woocommerce ul.products li.dk-card--horizontal,ul.dk-products>li.dk-card--horizontal{flex-direction:row;align-items:stretch}.dk-card--horizontal .dk-card__media{width:40%;flex:0 0 40%;aspect-ratio:auto;min-height:240px}.dk-card--horizontal .dk-card__body{flex:1}.dk-card--horizontal .dk-card__excerpt{display:block;font-size:12px;line-height:1.9;color:var(--dk-muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.dk-products:has(>.dk-card--horizontal),.dk-products:has(>.dk-card--compact){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+/* Reset inherited marketplace flex-basis:100%: it stretches a column title to the entire body height. */
+.dk-card[data-dk-card-style] .dk-card__body{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;width:100%;flex:1;min-width:0}
+.dk-card[data-dk-card-style] .dk-card__title{flex:none;margin:0}
+.dk-card[data-dk-card-style] .dk-card__price{flex:none;margin-top:auto;white-space:normal}
+.dk-card[data-dk-card-style] .dk-card__cart{flex:none;width:100%;margin:0;padding:0}
+.dk-card[data-dk-card-style] .dk-card__cart .button{width:100%;max-width:100%;min-width:0;min-height:40px;font-size:12px;line-height:1.8;padding:8px;background:var(--dk-accent);color:white}
+.dk-card[data-dk-card-style] .dk-card__cart .button:before{display:none}
+.dk-card[data-dk-card-style] .dk-card__media-link{padding:0}
+.dk-card[data-dk-card-style] .dk-card__badges{align-items:flex-start}
+.dk-card[data-dk-card-style=minimal] .dk-card__cart .button{background:var(--dk-surface-2);color:var(--dk-text)}
+.dk-card[data-dk-card-style=outline] .dk-card__cart .button{background:transparent;color:var(--dk-accent);border:1px solid var(--dk-accent)}
+.dk-card[data-dk-card-style=editorial] .dk-card__body{text-align:center}
+.dk-card[data-dk-card-style=compact] .dk-card__body,.dk-card[data-dk-card-style=horizontal] .dk-card__body{width:0}
+.dk-card[data-dk-card-style=horizontal] .dk-card__excerpt{display:-webkit-box}
+.dk-card[data-dk-card-style] .woocommerce-Price-amount bdi{white-space:nowrap}
+.dk-card[data-dk-card-style] .woocommerce-Price-currencySymbol{margin-inline-start:3px;font-size:.85em}
+.dk-card[data-dk-card-style] .dk-card__price--long{font-size:12px}
+@media(max-width:600px){.dk-card[data-dk-card-style] .dk-card__price--long{font-size:10.5px}}
+/* Bakala reference: centered image/title, price and square action at the foot. */
+.dk-card[data-dk-card-style=marketplace]{border:1px solid #edf0f5;border-radius:18px;box-shadow:0 2px 7px #1c244208}
+.dk-card[data-dk-card-style=marketplace] .dk-card__media{aspect-ratio:1.2}
+.dk-card[data-dk-card-style=marketplace] .dk-card__img{padding:18px}
+.dk-card[data-dk-card-style=marketplace] .dk-card__body{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto minmax(22px,1fr) auto;gap:10px;min-height:164px;padding:14px}
+.dk-card[data-dk-card-style=marketplace] .dk-card__title{grid-column:1/-1;grid-row:1;text-align:center;min-height:3.6em;font-size:14px;font-weight:700}
+.dk-card[data-dk-card-style=marketplace] .dk-card__price{grid-column:2;grid-row:3;align-self:end;justify-self:end;display:flex;flex-direction:column;align-items:flex-end;font-size:14px;gap:2px;margin:0}
+.dk-card[data-dk-card-style=marketplace] .dk-card__price--long{font-size:11px}
+.dk-card[data-dk-card-style=marketplace] .dk-card__cart{grid-column:1;grid-row:3;width:44px;align-self:end}
+.dk-card[data-dk-card-style=marketplace] .dk-card__cart .button{width:44px;height:44px;min-height:44px;padding:0;font-size:0;line-height:0;box-shadow:0 4px 12px #ef005340;border-radius:12px}
+.dk-card[data-dk-card-style=marketplace] .dk-card__cart .button:before{display:block;content:'';width:24px;height:24px;background:currentColor;mask:url('../icons/Arrows%20Action/square-top-up.svg') center/contain no-repeat;-webkit-mask:url('../icons/Arrows%20Action/square-top-up.svg') center/contain no-repeat}
+.dk-card[data-dk-card-style=marketplace] .dk-card__stock{grid-column:1/-1;grid-row:2;text-align:center;align-self:end}
+.dk-card[data-dk-card-style=marketplace] .added_to_cart{font-size:10px;line-height:1.5;display:block;margin-top:5px}
+.dk-card[data-dk-card-style] .dk-rating{display:none}
+/* Native archives load WooCommerce selectors that are stronger than widget styles. */
+.woocommerce ul.products li.dk-card .dk-card__img{display:block;width:100%;height:100%;max-height:100%;margin:0;object-fit:contain}
+.woocommerce ul.products li.dk-card--editorial .dk-card__img{object-fit:cover}
+.woocommerce ul.products li.dk-card .dk-card__media-link{display:block;width:100%;height:100%;padding:0}
+.woocommerce ul.products li.dk-card .dk-card__cart .button{display:flex;align-items:center;justify-content:center;position:relative;text-align:center;margin:0}
+.dk-card[data-dk-card-style=marketplace] .dk-card__cart .button:before{flex:0 0 24px;margin:auto;position:static}
+.dk-card[data-dk-card-style] .dk-card__price{letter-spacing:0;font-variant-numeric:tabular-nums}
+.dk-card[data-dk-card-style] .woocommerce-Price-currencySymbol{display:inline-block;margin-inline-start:5px;font-size:.75em;font-weight:400}
+@media(max-width:600px){.dk-card[data-dk-card-style=marketplace] .dk-card__price--long{grid-column:1/-1;font-size:12px;min-height:24px}.dk-card[data-dk-card-style=marketplace]:has(.dk-card__price--long) .dk-card__cart{grid-row:4}}
+@media(max-width:600px){.dk-card[data-dk-card-style=marketplace] .dk-card__body{grid-template-columns:36px minmax(0,1fr);padding:10px;gap:6px;min-height:146px}.dk-card[data-dk-card-style=marketplace] .dk-card__title{font-size:12px}.dk-card[data-dk-card-style=marketplace] .dk-card__price{font-size:12px}.dk-card[data-dk-card-style=marketplace] .dk-card__price--long{font-size:9px}.dk-card[data-dk-card-style=marketplace] .dk-card__cart,.dk-card[data-dk-card-style=marketplace] .dk-card__cart .button{width:36px}.dk-card[data-dk-card-style=marketplace] .dk-card__cart .button{height:36px;min-height:36px}.dk-card[data-dk-card-style=marketplace] .dk-card__img{padding:12px}}
+@media(hover:none){.dk-card .dk-card__actions{opacity:1;transform:none}}@media(max-width:600px){.dk-card .dk-card__body{padding:10px;gap:7px}.dk-card .dk-card__title{font-size:12px}.dk-card .dk-card__price{font-size:13px}.dk-card .dk-card__img{padding:8px}.dk-card--editorial .dk-card__img{padding:0}.dk-products:has(>.dk-card--horizontal),.dk-products:has(>.dk-card--compact){grid-template-columns:minmax(0,1fr)!important}.dk-card--horizontal .dk-card__media{min-height:210px}.dk-card--compact .dk-card__body{padding:2px}}
+.dk-card[data-dk-card-style=marketplace] .dk-card__cart .button:before{mask-image:url('../icons/Arrows%20Action/square-top-down.svg');-webkit-mask-image:url('../icons/Arrows%20Action/square-top-down.svg')}.dk-card[data-dk-card-style] .dk-card__price-note{font-size:12px;font-weight:400;color:var(--dk-muted)}.dk-card[data-dk-card-style] .woocommerce-Price-amount bdi{display:inline-flex;align-items:baseline;gap:4px;direction:ltr;flex-direction:row-reverse;white-space:nowrap}.dk-card[data-dk-card-style] .woocommerce-Price-currencySymbol{margin:0;font-size:.75em;font-weight:400}.dk-card[data-dk-card-style=marketplace] .dk-card__price--long{grid-column:1/-1;font-size:13px;min-height:26px}.dk-card[data-dk-card-style=marketplace]:has(.dk-card__price--long) .dk-card__cart{grid-row:4}
+.dk-card[data-dk-card-style] .dk-badges{align-items:flex-start}.dk-card[data-dk-card-style=marketplace] .dk-badge{border-radius:8px;padding:3px 8px;font-size:11px;letter-spacing:0;width:max-content;max-width:140px}.dk-card[data-dk-card-style=marketplace] .dk-badge--sale{background:var(--dk-accent);color:white;direction:ltr}
+/* Center the icon independently of the anchor's anonymous text flex item. */
+.dk-card[data-dk-card-style=marketplace] .dk-card__cart .button{position:relative;gap:0}
+.dk-card[data-dk-card-style=marketplace] .dk-card__cart .button:before{position:absolute;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);margin:0;flex:none;width:24px;height:24px}
+/* Quick-view triggers share a legacy class with the modal layout. */
+.dk-card[data-dk-card-style] .dk-card__actions .dk-action{display:flex;align-items:center;justify-content:center;grid-template-columns:none;gap:0;padding:0;position:relative;line-height:1}
+.dk-card[data-dk-card-style] .dk-card__actions .dk-action>.dk-icon{width:18px;height:18px;flex:0 0 18px;margin:0}
+/* Explicit states outrank the old marketplace action background. */
+.dk-card[data-dk-card-style] .dk-card__actions .dk-action{background:var(--dk-surface);color:#68758a;border:1px solid var(--dk-border)}
+.dk-card[data-dk-card-style] .dk-card__actions .dk-action.is-active{background:#fff0f5;color:var(--dk-accent);border-color:#ffd2e0}
+.dk-card[data-dk-card-style] .dk-card__actions .dk-action:hover,.dk-card[data-dk-card-style] .dk-card__actions .dk-action:focus-visible{background:var(--dk-accent);color:#fff;border-color:var(--dk-accent);outline:none}
+.dk-card[data-dk-card-style] .dk-card__actions .dk-action:focus-visible{box-shadow:0 0 0 3px var(--dk-accent-soft)}
+.dk-card[data-dk-card-style] .dk-card__actions .dk-action>.dk-icon{color:inherit}
+.dk-card[data-dk-card-style=marketplace] .dk-card__cart .button:hover,.dk-card[data-dk-card-style=marketplace] .dk-card__cart .button:focus-visible,.woocommerce ul.products li.dk-card--marketplace .dk-card__cart .button:hover,.woocommerce ul.products li.dk-card--marketplace .dk-card__cart .button:focus-visible{background:var(--dk-accent-hover);color:#fff;border-color:var(--dk-accent-hover)}
+.dk-card[data-dk-card-style=marketplace] .dk-card__cart .button:focus-visible{outline:2px solid var(--dk-accent);outline-offset:3px}

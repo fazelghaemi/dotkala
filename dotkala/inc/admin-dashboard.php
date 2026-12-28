@@ -1,6 +1,7 @@
 <?php
 /** Central theme settings landing page. */
 defined( 'ABSPATH' ) || exit;
+require_once __DIR__ . '/admin-navigation.php';
 
 function dotkala_admin_menu() {
 	$icon_file = DOTKALA_DIR . '/assets/icons/Shopping, Ecommerce/shop.svg';
@@ -25,12 +26,15 @@ function dotkala_admin_assets( $hook ) {
 	if ( 'toplevel_page_dotkala-settings' !== $hook && 0 !== strpos( $hook, 'dotkala_page_' ) ) {
 		return;
 	}
-	wp_enqueue_style( 'dotkala-admin', DOTKALA_URI . '/assets/css/admin.css', array(), DOTKALA_VERSION );
+	$admin_css_path = DOTKALA_DIR . '/assets/css/admin.css';
+	$admin_version = file_exists( $admin_css_path ) ? DOTKALA_VERSION . '.' . filemtime( $admin_css_path ) : DOTKALA_VERSION;
+	wp_enqueue_style( 'dotkala-admin', DOTKALA_URI . '/assets/css/admin.css', array(), $admin_version );
+	dotkala_enqueue_design_system( 'dotkala-admin' );
 	if ( 'toplevel_page_dotkala-settings' !== $hook ) {
 		return;
 	}
 	wp_enqueue_media();
-	wp_enqueue_script( 'dotkala-admin-dashboard', DOTKALA_URI . '/assets/js/admin-dashboard.js', array(), DOTKALA_VERSION, true );
+	wp_enqueue_script( 'dotkala-admin-dashboard', DOTKALA_URI . '/assets/js/admin-dashboard.js', array(), DOTKALA_VERSION . '.' . filemtime( DOTKALA_DIR . '/assets/js/admin-dashboard.js' ), true );
 	wp_localize_script(
 		'dotkala-admin-dashboard',
 		'dotkalaAdmin',
@@ -191,6 +195,7 @@ function dotkala_admin_dashboard() {
 		return;
 	}
 	$sections = array(
+		array( __( 'Dynamic Elementor layouts', 'dotkala' ), 'templates', 'Settings, Fine Tuning/widget.svg' ),
 		array( __( 'General', 'dotkala' ), 'general', 'Settings, Fine Tuning/settings.svg' ),
 		array( __( 'Design and colors', 'dotkala' ), 'design', 'Design, Tools/palette.svg' ),
 		array( __( 'Header', 'dotkala' ), 'header', 'Settings, Fine Tuning/widget.svg' ),
@@ -209,26 +214,12 @@ function dotkala_admin_dashboard() {
 				<input id="dk-admin-search" type="search" placeholder="<?php echo esc_attr__( 'Search settings', 'dotkala' ); ?>" autocomplete="off">
 				<kbd>Ctrl K</kbd>
 			</div>
-			<a class="button button-primary" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View site', 'dotkala' ); ?></a>
+			<div class="dk-admin-header-actions"><button type="button" class="button button-primary" data-dk-admin-save><?php esc_html_e( 'ذخیره کردن', 'dotkala' ); ?></button><a class="dk-admin-view-site" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'مشاهده سایت', 'dotkala' ); ?></a></div>
 		</header>
+		<hr class="wp-header-end">
 		<div class="dk-admin-layout">
 			<aside class="dk-admin-sidebar">
-				<h2><?php esc_html_e( 'Theme settings', 'dotkala' ); ?></h2>
-				<?php foreach ( $sections as $section ) : ?>
-					<?php dotkala_dashboard_link( $section[0], 'admin.php?page=dotkala-settings&section=' . rawurlencode( $section[1] ), $section[2] ); ?>
-				<?php endforeach; ?>
-				<h2><?php esc_html_e( 'More settings', 'dotkala' ); ?></h2>
-				<?php
-				global $submenu;
-				$module_pages = array_map( static function ( $module ) { return $module['page']; }, dotkala_modules() );
-				foreach ( (array) ( $submenu['dotkala-settings'] ?? array() ) as $item ) {
-					if ( empty( $item[2] ) || ! current_user_can( $item[1] ) || in_array( $item[2], array_merge( array( 'dotkala-settings' ), $module_pages ), true ) || false !== strpos( $item[2], '.php' ) ) {
-						continue;
-					}
-					$route = dotkala_admin_route_for_page( $item[2] );
-					dotkala_dashboard_link( wp_strip_all_tags( $item[0] ), 'admin.php?page=dotkala-settings&module=' . rawurlencode( $route ), 'Settings, Fine Tuning/settings.svg' );
-				}
-				?>
+				<?php dotkala_admin_settings_navigation(); ?>
 			</aside>
 			<main class="dk-admin-main">
 				<?php if ( $current_module ) : ?>

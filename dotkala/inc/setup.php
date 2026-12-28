@@ -63,9 +63,6 @@ function dotkala_setup() {
 add_action( 'after_setup_theme', 'dotkala_setup' );
 
 function dotkala_load_theme_textdomain_for_locale() {
-	if ( ! is_admin() ) {
-		return;
-	}
 	$locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
 	$file   = DOTKALA_DIR . '/languages/dotkala-' . $locale . '.mo';
 	if ( is_readable( $file ) ) {
@@ -159,7 +156,7 @@ add_action( 'widgets_init', 'dotkala_widgets_init' );
  * Fallback primary menu when no menu is assigned.
  */
 function dotkala_primary_menu_fallback() {
-	echo '<ul id="primary-menu" class="menu">';
+	echo '<ul id="dk-primary-menu" class="dk-menu">';
 	echo '<li class="menu-item"><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'dotkala' ) . '</a></li>';
 	if ( function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'shop' ) > 0 ) {
 		echo '<li class="menu-item"><a href="' . esc_url( get_permalink( wc_get_page_id( 'shop' ) ) ) . '">' . esc_html__( 'Shop', 'dotkala' ) . '</a></li>';

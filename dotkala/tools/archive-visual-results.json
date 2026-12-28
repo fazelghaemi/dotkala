@@ -1,0 +1,42 @@
+{
+  "views": [
+    {
+      "width": 320,
+      "count": 9,
+      "overflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "count": 9,
+      "overflow": false,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "count": 9,
+      "overflow": false,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "count": 9,
+      "overflow": false,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "count": 9,
+      "overflow": false,
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "count": 9,
+      "overflow": false,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

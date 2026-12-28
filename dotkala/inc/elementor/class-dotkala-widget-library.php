@@ -18,76 +18,78 @@ function dotkala_elementor_library_widgets() {
 	$content = 'dotkala-content';
 
 	return array(
-		array( 'name' => 'dotkala-product-grid', 'title' => 'Product Grid', 'icon' => 'eicon-products', 'category' => $shop, 'kind' => 'products', 'source' => 'recent' ),
-		array( 'name' => 'dotkala-product-carousel', 'title' => 'Product Carousel', 'icon' => 'eicon-slider-push', 'category' => $shop, 'kind' => 'products', 'source' => 'recent', 'display' => 'carousel' ),
-		array( 'name' => 'dotkala-featured-products', 'title' => 'Featured Products', 'icon' => 'eicon-products', 'category' => $shop, 'kind' => 'products', 'source' => 'featured' ),
-		array( 'name' => 'dotkala-sale-products', 'title' => 'Sale Products', 'icon' => 'eicon-products', 'category' => $shop, 'kind' => 'products', 'source' => 'sale' ),
-		array( 'name' => 'dotkala-best-sellers', 'title' => 'Best Sellers', 'icon' => 'eicon-products', 'category' => $shop, 'kind' => 'products', 'source' => 'popular' ),
-		array( 'name' => 'dotkala-top-rated-products', 'title' => 'Top Rated Products', 'icon' => 'eicon-products', 'category' => $shop, 'kind' => 'products', 'source' => 'rated' ),
-		array( 'name' => 'dotkala-category-products', 'title' => 'Products by Category', 'icon' => 'eicon-product-categories', 'category' => $shop, 'kind' => 'products', 'source' => 'category' ),
-		array( 'name' => 'dotkala-related-products', 'title' => 'Related Products', 'icon' => 'eicon-product-related', 'category' => $shop, 'kind' => 'products', 'source' => 'related' ),
-		array( 'name' => 'dotkala-upsell-products', 'title' => 'Product Upsells', 'icon' => 'eicon-products', 'category' => $shop, 'kind' => 'products', 'source' => 'upsells' ),
-		array( 'name' => 'dotkala-cross-sell-products', 'title' => 'Product Cross-Sells', 'icon' => 'eicon-products', 'category' => $shop, 'kind' => 'products', 'source' => 'cross-sells' ),
-		array( 'name' => 'dotkala-product-category-grid', 'title' => 'Product Category Grid', 'icon' => 'eicon-product-categories', 'category' => $shop, 'kind' => 'categories' ),
-		array( 'name' => 'dotkala-product-category-carousel', 'title' => 'Product Category Carousel', 'icon' => 'eicon-slider-push', 'category' => $shop, 'kind' => 'categories', 'display' => 'carousel' ),
-		array( 'name' => 'dotkala-product-search', 'title' => 'Product Search', 'icon' => 'eicon-search', 'category' => $shop, 'kind' => 'archive', 'component' => 'search' ),
-		array( 'name' => 'dotkala-product-result-count', 'title' => 'Product Result Count', 'icon' => 'eicon-counter', 'category' => $shop, 'kind' => 'archive', 'component' => 'result_count' ),
-		array( 'name' => 'dotkala-product-sorting', 'title' => 'Product Sorting', 'icon' => 'eicon-sort', 'category' => $shop, 'kind' => 'archive', 'component' => 'sorting' ),
-		array( 'name' => 'dotkala-product-archive-title', 'title' => 'Product Archive Title', 'icon' => 'eicon-heading', 'category' => $shop, 'kind' => 'archive', 'component' => 'title' ),
-		array( 'name' => 'dotkala-product-archive-description', 'title' => 'Product Archive Description', 'icon' => 'eicon-text', 'category' => $shop, 'kind' => 'archive', 'component' => 'description' ),
-		array( 'name' => 'dotkala-product-archive-grid', 'title' => 'Product Archive Grid', 'icon' => 'eicon-products', 'category' => $shop, 'kind' => 'archive', 'component' => 'loop' ),
-		array( 'name' => 'dotkala-product-archive-pagination', 'title' => 'Product Archive Pagination', 'icon' => 'eicon-pagination', 'category' => $shop, 'kind' => 'archive', 'component' => 'pagination' ),
-		array( 'name' => 'dotkala-product-category-filter', 'title' => 'Product Category Filter', 'icon' => 'eicon-filter', 'category' => $shop, 'kind' => 'archive', 'component' => 'category_filter' ),
-		array( 'name' => 'dotkala-product-price-filter', 'title' => 'Product Price Filter', 'icon' => 'eicon-filter', 'category' => $shop, 'kind' => 'archive', 'component' => 'price_filter' ),
+		array( 'name' => 'dotkala-current-post-results', 'title' => 'Current Archive and Search Results', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $content, 'kind' => 'post_archive', 'component' => 'loop' ),
+		array( 'name' => 'dotkala-shop-catalog', 'title' => 'Shop Catalog and Filters', 'icon' => 'dk-eicon dk-eicon-filter', 'category' => $shop, 'kind' => 'archive', 'component' => 'catalog' ),
+		array( 'name' => 'dotkala-product-grid', 'title' => 'Product Grid', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $shop, 'kind' => 'products', 'source' => 'recent' ),
+		array( 'name' => 'dotkala-product-carousel', 'title' => 'Product Carousel', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $shop, 'kind' => 'products', 'source' => 'recent', 'display' => 'carousel' ),
+		array( 'name' => 'dotkala-featured-products', 'title' => 'Featured Products', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $shop, 'kind' => 'products', 'source' => 'featured' ),
+		array( 'name' => 'dotkala-sale-products', 'title' => 'Sale Products', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $shop, 'kind' => 'products', 'source' => 'sale' ),
+		array( 'name' => 'dotkala-best-sellers', 'title' => 'Best Sellers', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $shop, 'kind' => 'products', 'source' => 'popular' ),
+		array( 'name' => 'dotkala-top-rated-products', 'title' => 'Top Rated Products', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $shop, 'kind' => 'products', 'source' => 'rated' ),
+		array( 'name' => 'dotkala-category-products', 'title' => 'Products by Category', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $shop, 'kind' => 'products', 'source' => 'category' ),
+		array( 'name' => 'dotkala-related-products', 'title' => 'Related Products', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $shop, 'kind' => 'products', 'source' => 'related' ),
+		array( 'name' => 'dotkala-upsell-products', 'title' => 'Product Upsells', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $shop, 'kind' => 'products', 'source' => 'upsells' ),
+		array( 'name' => 'dotkala-cross-sell-products', 'title' => 'Product Cross-Sells', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $shop, 'kind' => 'products', 'source' => 'cross-sells' ),
+		array( 'name' => 'dotkala-product-category-grid', 'title' => 'Product Category Grid', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $shop, 'kind' => 'categories' ),
+		array( 'name' => 'dotkala-product-category-carousel', 'title' => 'Product Category Carousel', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $shop, 'kind' => 'categories', 'display' => 'carousel' ),
+		array( 'name' => 'dotkala-product-search', 'title' => 'Product Search', 'icon' => 'dk-eicon dk-eicon-search', 'category' => $shop, 'kind' => 'archive', 'component' => 'search' ),
+		array( 'name' => 'dotkala-product-result-count', 'title' => 'Product Result Count', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $shop, 'kind' => 'archive', 'component' => 'result_count' ),
+		array( 'name' => 'dotkala-product-sorting', 'title' => 'Product Sorting', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $shop, 'kind' => 'archive', 'component' => 'sorting' ),
+		array( 'name' => 'dotkala-product-archive-title', 'title' => 'Product Archive Title', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $shop, 'kind' => 'archive', 'component' => 'title' ),
+		array( 'name' => 'dotkala-product-archive-description', 'title' => 'Product Archive Description', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $shop, 'kind' => 'archive', 'component' => 'description' ),
+		array( 'name' => 'dotkala-product-archive-grid', 'title' => 'Product Archive Grid', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $shop, 'kind' => 'archive', 'component' => 'loop' ),
+		array( 'name' => 'dotkala-product-archive-pagination', 'title' => 'Product Archive Pagination', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $shop, 'kind' => 'archive', 'component' => 'pagination' ),
+		array( 'name' => 'dotkala-product-category-filter', 'title' => 'Product Category Filter', 'icon' => 'dk-eicon dk-eicon-filter', 'category' => $shop, 'kind' => 'archive', 'component' => 'category_filter' ),
+		array( 'name' => 'dotkala-product-price-filter', 'title' => 'Product Price Filter', 'icon' => 'dk-eicon dk-eicon-filter', 'category' => $shop, 'kind' => 'archive', 'component' => 'price_filter' ),
 
-		array( 'name' => 'dotkala-product-breadcrumbs', 'title' => 'Product Breadcrumbs', 'icon' => 'eicon-navigation-horizontal', 'category' => $product, 'kind' => 'product', 'component' => 'breadcrumbs' ),
-		array( 'name' => 'dotkala-product-title', 'title' => 'Product Title', 'icon' => 'eicon-post-title', 'category' => $product, 'kind' => 'product', 'component' => 'title' ),
-		array( 'name' => 'dotkala-product-image', 'title' => 'Product Image', 'icon' => 'eicon-product-images', 'category' => $product, 'kind' => 'product', 'component' => 'image' ),
-		array( 'name' => 'dotkala-product-price', 'title' => 'Product Price', 'icon' => 'eicon-product-price', 'category' => $product, 'kind' => 'product', 'component' => 'price' ),
-		array( 'name' => 'dotkala-product-rating', 'title' => 'Product Rating', 'icon' => 'eicon-product-rating', 'category' => $product, 'kind' => 'product', 'component' => 'rating' ),
-		array( 'name' => 'dotkala-product-add-to-cart', 'title' => 'Product Add to Cart', 'icon' => 'eicon-cart', 'category' => $product, 'kind' => 'product', 'component' => 'add_to_cart' ),
-		array( 'name' => 'dotkala-product-short-description', 'title' => 'Product Short Description', 'icon' => 'eicon-text', 'category' => $product, 'kind' => 'product', 'component' => 'short_description' ),
-		array( 'name' => 'dotkala-product-description', 'title' => 'Product Description', 'icon' => 'eicon-post-content', 'category' => $product, 'kind' => 'product', 'component' => 'description' ),
-		array( 'name' => 'dotkala-product-sku', 'title' => 'Product SKU', 'icon' => 'eicon-product-meta', 'category' => $product, 'kind' => 'product', 'component' => 'sku' ),
-		array( 'name' => 'dotkala-product-stock-status', 'title' => 'Product Stock Status', 'icon' => 'eicon-product-stock', 'category' => $product, 'kind' => 'product', 'component' => 'stock' ),
-		array( 'name' => 'dotkala-product-meta', 'title' => 'Product Meta', 'icon' => 'eicon-product-meta', 'category' => $product, 'kind' => 'product', 'component' => 'meta' ),
-		array( 'name' => 'dotkala-product-reviews', 'title' => 'Product Reviews', 'icon' => 'eicon-comments', 'category' => $product, 'kind' => 'product', 'component' => 'reviews' ),
-		array( 'name' => 'dotkala-product-attributes', 'title' => 'Product Attributes', 'icon' => 'eicon-table', 'category' => $product, 'kind' => 'product', 'component' => 'attributes' ),
-		array( 'name' => 'dotkala-product-sale-badge', 'title' => 'Product Sale Badge', 'icon' => 'eicon-price-list', 'category' => $product, 'kind' => 'product', 'component' => 'sale_badge' ),
-		array( 'name' => 'dotkala-product-wishlist', 'title' => 'Product Wishlist Button', 'icon' => 'eicon-heart', 'category' => $product, 'kind' => 'product', 'component' => 'wishlist' ),
-		array( 'name' => 'dotkala-product-compare', 'title' => 'Product Compare Button', 'icon' => 'eicon-dual-button', 'category' => $product, 'kind' => 'product', 'component' => 'compare' ),
-		array( 'name' => 'dotkala-product-trust-badges', 'title' => 'Product Trust Badges', 'icon' => 'eicon-check-circle', 'category' => $product, 'kind' => 'product', 'component' => 'trust_badges' ),
+		array( 'name' => 'dotkala-product-breadcrumbs', 'title' => 'Product Breadcrumbs', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $product, 'kind' => 'product', 'component' => 'breadcrumbs' ),
+		array( 'name' => 'dotkala-product-title', 'title' => 'Product Title', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $product, 'kind' => 'product', 'component' => 'title' ),
+		array( 'name' => 'dotkala-product-image', 'title' => 'Product Image', 'icon' => 'dk-eicon dk-eicon-image', 'category' => $product, 'kind' => 'product', 'component' => 'image' ),
+		array( 'name' => 'dotkala-product-price', 'title' => 'Product Price', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $product, 'kind' => 'product', 'component' => 'price' ),
+		array( 'name' => 'dotkala-product-rating', 'title' => 'Product Rating', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $product, 'kind' => 'product', 'component' => 'rating' ),
+		array( 'name' => 'dotkala-product-add-to-cart', 'title' => 'Product Add to Cart', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $product, 'kind' => 'product', 'component' => 'add_to_cart' ),
+		array( 'name' => 'dotkala-product-short-description', 'title' => 'Product Short Description', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $product, 'kind' => 'product', 'component' => 'short_description' ),
+		array( 'name' => 'dotkala-product-description', 'title' => 'Product Description', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $product, 'kind' => 'product', 'component' => 'description' ),
+		array( 'name' => 'dotkala-product-sku', 'title' => 'Product SKU', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $product, 'kind' => 'product', 'component' => 'sku' ),
+		array( 'name' => 'dotkala-product-stock-status', 'title' => 'Product Stock Status', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $product, 'kind' => 'product', 'component' => 'stock' ),
+		array( 'name' => 'dotkala-product-meta', 'title' => 'Product Meta', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $product, 'kind' => 'product', 'component' => 'meta' ),
+		array( 'name' => 'dotkala-product-reviews', 'title' => 'Product Reviews', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $product, 'kind' => 'product', 'component' => 'reviews' ),
+		array( 'name' => 'dotkala-product-attributes', 'title' => 'Product Attributes', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $product, 'kind' => 'product', 'component' => 'attributes' ),
+		array( 'name' => 'dotkala-product-sale-badge', 'title' => 'Product Sale Badge', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $product, 'kind' => 'product', 'component' => 'sale_badge' ),
+		array( 'name' => 'dotkala-product-wishlist', 'title' => 'Product Wishlist Button', 'icon' => 'dk-eicon dk-eicon-heart', 'category' => $product, 'kind' => 'product', 'component' => 'wishlist' ),
+		array( 'name' => 'dotkala-product-compare', 'title' => 'Product Compare Button', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $product, 'kind' => 'product', 'component' => 'compare' ),
+		array( 'name' => 'dotkala-product-trust-badges', 'title' => 'Product Trust Badges', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $product, 'kind' => 'product', 'component' => 'trust_badges' ),
 
-		array( 'name' => 'dotkala-account-navigation', 'title' => 'Account Navigation', 'icon' => 'eicon-nav-menu', 'category' => $account, 'kind' => 'account', 'component' => 'navigation' ),
-		array( 'name' => 'dotkala-account-dashboard', 'title' => 'Account Dashboard', 'icon' => 'eicon-dashboard', 'category' => $account, 'kind' => 'account', 'component' => 'dashboard' ),
-		array( 'name' => 'dotkala-account-content', 'title' => 'Account Content', 'icon' => 'eicon-post-content', 'category' => $account, 'kind' => 'account', 'component' => 'content' ),
-		array( 'name' => 'dotkala-account-login', 'title' => 'Account Login Form', 'icon' => 'eicon-lock-user', 'category' => $account, 'kind' => 'account', 'component' => 'login' ),
-		array( 'name' => 'dotkala-account-orders', 'title' => 'Account Orders', 'icon' => 'eicon-order', 'category' => $account, 'kind' => 'account', 'component' => 'orders' ),
-		array( 'name' => 'dotkala-account-downloads', 'title' => 'Account Downloads', 'icon' => 'eicon-download', 'category' => $account, 'kind' => 'account', 'component' => 'downloads' ),
-		array( 'name' => 'dotkala-account-addresses', 'title' => 'Account Addresses', 'icon' => 'eicon-map-pin', 'category' => $account, 'kind' => 'account', 'component' => 'addresses' ),
-		array( 'name' => 'dotkala-account-details', 'title' => 'Account Details', 'icon' => 'eicon-user', 'category' => $account, 'kind' => 'account', 'component' => 'details' ),
-		array( 'name' => 'dotkala-cart', 'title' => 'Cart', 'icon' => 'eicon-cart', 'category' => $account, 'kind' => 'account', 'component' => 'cart' ),
-		array( 'name' => 'dotkala-mini-cart', 'title' => 'Mini Cart', 'icon' => 'eicon-mini-cart', 'category' => $account, 'kind' => 'account', 'component' => 'mini_cart' ),
-		array( 'name' => 'dotkala-checkout', 'title' => 'Checkout', 'icon' => 'eicon-checkout', 'category' => $account, 'kind' => 'account', 'component' => 'checkout' ),
+		array( 'name' => 'dotkala-account-navigation', 'title' => 'Account Navigation', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $account, 'kind' => 'account', 'component' => 'navigation' ),
+		array( 'name' => 'dotkala-account-dashboard', 'title' => 'Account Dashboard', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $account, 'kind' => 'account', 'component' => 'dashboard' ),
+		array( 'name' => 'dotkala-account-content', 'title' => 'Account Content', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $account, 'kind' => 'account', 'component' => 'content' ),
+		array( 'name' => 'dotkala-account-login', 'title' => 'Account Login Form', 'icon' => 'dk-eicon dk-eicon-user', 'category' => $account, 'kind' => 'account', 'component' => 'login' ),
+		array( 'name' => 'dotkala-account-orders', 'title' => 'Account Orders', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $account, 'kind' => 'account', 'component' => 'orders' ),
+		array( 'name' => 'dotkala-account-downloads', 'title' => 'Account Downloads', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $account, 'kind' => 'account', 'component' => 'downloads' ),
+		array( 'name' => 'dotkala-account-addresses', 'title' => 'Account Addresses', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $account, 'kind' => 'account', 'component' => 'addresses' ),
+		array( 'name' => 'dotkala-account-details', 'title' => 'Account Details', 'icon' => 'dk-eicon dk-eicon-user', 'category' => $account, 'kind' => 'account', 'component' => 'details' ),
+		array( 'name' => 'dotkala-cart', 'title' => 'Cart', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $account, 'kind' => 'account', 'component' => 'cart' ),
+		array( 'name' => 'dotkala-mini-cart', 'title' => 'Mini Cart', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $account, 'kind' => 'account', 'component' => 'mini_cart' ),
+		array( 'name' => 'dotkala-checkout', 'title' => 'Checkout', 'icon' => 'dk-eicon dk-eicon-cart', 'category' => $account, 'kind' => 'account', 'component' => 'checkout' ),
 
-		array( 'name' => 'dotkala-blog-post-grid', 'title' => 'Blog Posts Grid', 'icon' => 'eicon-posts-grid', 'category' => $content, 'kind' => 'posts', 'source' => 'recent', 'display' => 'grid' ),
-		array( 'name' => 'dotkala-blog-post-list', 'title' => 'Blog Posts List', 'icon' => 'eicon-post-list', 'category' => $content, 'kind' => 'posts', 'source' => 'recent', 'display' => 'list' ),
-		array( 'name' => 'dotkala-latest-posts', 'title' => 'Latest Posts', 'icon' => 'eicon-posts-grid', 'category' => $content, 'kind' => 'posts', 'source' => 'recent', 'display' => 'carousel' ),
-		array( 'name' => 'dotkala-featured-posts', 'title' => 'Featured Posts', 'icon' => 'eicon-posts-grid', 'category' => $content, 'kind' => 'posts', 'source' => 'featured', 'display' => 'grid' ),
-		array( 'name' => 'dotkala-related-posts', 'title' => 'Related Posts', 'icon' => 'eicon-posts-grid', 'category' => $content, 'kind' => 'posts', 'source' => 'related', 'display' => 'grid' ),
-		array( 'name' => 'dotkala-blog-categories', 'title' => 'Blog Categories', 'icon' => 'eicon-post-terms', 'category' => $content, 'kind' => 'post_categories' ),
-		array( 'name' => 'dotkala-blog-archive-title', 'title' => 'Blog Archive Title', 'icon' => 'eicon-heading', 'category' => $content, 'kind' => 'post_archive', 'component' => 'title' ),
-		array( 'name' => 'dotkala-blog-archive-description', 'title' => 'Blog Archive Description', 'icon' => 'eicon-text', 'category' => $content, 'kind' => 'post_archive', 'component' => 'description' ),
-		array( 'name' => 'dotkala-post-title', 'title' => 'Post Title', 'icon' => 'eicon-post-title', 'category' => $content, 'kind' => 'post', 'component' => 'title' ),
-		array( 'name' => 'dotkala-post-featured-image', 'title' => 'Post Featured Image', 'icon' => 'eicon-featured-image', 'category' => $content, 'kind' => 'post', 'component' => 'image' ),
-		array( 'name' => 'dotkala-post-content', 'title' => 'Post Content', 'icon' => 'eicon-post-content', 'category' => $content, 'kind' => 'post', 'component' => 'content' ),
-		array( 'name' => 'dotkala-post-excerpt', 'title' => 'Post Excerpt', 'icon' => 'eicon-post-excerpt', 'category' => $content, 'kind' => 'post', 'component' => 'excerpt' ),
-		array( 'name' => 'dotkala-post-meta', 'title' => 'Post Meta', 'icon' => 'eicon-post-info', 'category' => $content, 'kind' => 'post', 'component' => 'meta' ),
-		array( 'name' => 'dotkala-post-author', 'title' => 'Post Author Bio', 'icon' => 'eicon-person', 'category' => $content, 'kind' => 'post', 'component' => 'author' ),
-		array( 'name' => 'dotkala-post-navigation', 'title' => 'Post Navigation', 'icon' => 'eicon-post-navigation', 'category' => $content, 'kind' => 'post', 'component' => 'navigation' ),
-		array( 'name' => 'dotkala-post-comments', 'title' => 'Post Comments', 'icon' => 'eicon-comments', 'category' => $content, 'kind' => 'post', 'component' => 'comments' ),
-		array( 'name' => 'dotkala-blog-search', 'title' => 'Blog Search Form', 'icon' => 'eicon-search', 'category' => $content, 'kind' => 'post', 'component' => 'search' ),
-		array( 'name' => 'dotkala-blog-pagination', 'title' => 'Blog Pagination', 'icon' => 'eicon-pagination', 'category' => $content, 'kind' => 'post', 'component' => 'pagination' ),
+		array( 'name' => 'dotkala-blog-post-grid', 'title' => 'Blog Posts Grid', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $content, 'kind' => 'posts', 'source' => 'recent', 'display' => 'grid' ),
+		array( 'name' => 'dotkala-blog-post-list', 'title' => 'Blog Posts List', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $content, 'kind' => 'posts', 'source' => 'recent', 'display' => 'list' ),
+		array( 'name' => 'dotkala-latest-posts', 'title' => 'Latest Posts', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $content, 'kind' => 'posts', 'source' => 'recent', 'display' => 'carousel' ),
+		array( 'name' => 'dotkala-featured-posts', 'title' => 'Featured Posts', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $content, 'kind' => 'posts', 'source' => 'featured', 'display' => 'grid' ),
+		array( 'name' => 'dotkala-related-posts', 'title' => 'Related Posts', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $content, 'kind' => 'posts', 'source' => 'related', 'display' => 'grid' ),
+		array( 'name' => 'dotkala-blog-categories', 'title' => 'Blog Categories', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $content, 'kind' => 'post_categories' ),
+		array( 'name' => 'dotkala-blog-archive-title', 'title' => 'Blog Archive Title', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $content, 'kind' => 'post_archive', 'component' => 'title' ),
+		array( 'name' => 'dotkala-blog-archive-description', 'title' => 'Blog Archive Description', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $content, 'kind' => 'post_archive', 'component' => 'description' ),
+		array( 'name' => 'dotkala-post-title', 'title' => 'Post Title', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $content, 'kind' => 'post', 'component' => 'title' ),
+		array( 'name' => 'dotkala-post-featured-image', 'title' => 'Post Featured Image', 'icon' => 'dk-eicon dk-eicon-image', 'category' => $content, 'kind' => 'post', 'component' => 'image' ),
+		array( 'name' => 'dotkala-post-content', 'title' => 'Post Content', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $content, 'kind' => 'post', 'component' => 'content' ),
+		array( 'name' => 'dotkala-post-excerpt', 'title' => 'Post Excerpt', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $content, 'kind' => 'post', 'component' => 'excerpt' ),
+		array( 'name' => 'dotkala-post-meta', 'title' => 'Post Meta', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $content, 'kind' => 'post', 'component' => 'meta' ),
+		array( 'name' => 'dotkala-post-author', 'title' => 'Post Author Bio', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $content, 'kind' => 'post', 'component' => 'author' ),
+		array( 'name' => 'dotkala-post-navigation', 'title' => 'Post Navigation', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $content, 'kind' => 'post', 'component' => 'navigation' ),
+		array( 'name' => 'dotkala-post-comments', 'title' => 'Post Comments', 'icon' => 'dk-eicon dk-eicon-document', 'category' => $content, 'kind' => 'post', 'component' => 'comments' ),
+		array( 'name' => 'dotkala-blog-search', 'title' => 'Blog Search Form', 'icon' => 'dk-eicon dk-eicon-search', 'category' => $content, 'kind' => 'post', 'component' => 'search' ),
+		array( 'name' => 'dotkala-blog-pagination', 'title' => 'Blog Pagination', 'icon' => 'dk-eicon dk-eicon-grid', 'category' => $content, 'kind' => 'post', 'component' => 'pagination' ),
 	);
 }
 
@@ -119,7 +121,9 @@ function dotkala_elementor_post_category_options() {
 	return $options;
 }
 
-function dotkala_elementor_render_product_cards( $products, $columns ) {
+function dotkala_elementor_render_product_cards( $products, $columns, $card_style = '' ) {
+	$previous_card_style = $GLOBALS['dotkala_card_style'] ?? null;
+	if ( isset( dotkala_card_style_choices()[$card_style] ) ) { $GLOBALS['dotkala_card_style'] = $card_style; }
 	$had_post         = array_key_exists( 'post', $GLOBALS );
 	$previous_post    = $GLOBALS['post'] ?? null;
 	$had_product      = array_key_exists( 'product', $GLOBALS );
@@ -142,6 +146,7 @@ function dotkala_elementor_render_product_cards( $products, $columns ) {
 			wc_get_template_part( 'content', 'product' );
 		}
 	} finally {
+		if ( null !== $previous_card_style ) { $GLOBALS['dotkala_card_style'] = $previous_card_style; } else { unset( $GLOBALS['dotkala_card_style'] ); }
 		wp_reset_postdata();
 		if ( $had_post ) {
 			$GLOBALS['post'] = $previous_post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
@@ -163,8 +168,25 @@ function dotkala_elementor_render_product_cards( $products, $columns ) {
 class Dotkala_Elementor_Library_Widget extends Widget_Base {
 	private $dotkala_widget_config;
 
-	public function __construct( $config, $data = array(), $args = null ) {
-		$this->dotkala_widget_config = $config;
+	public function __construct( $data = array(), $args = null ) {
+		// Registration supplies a catalog entry. Elementor creates document instances
+		// with its standard ($data, $args) signature, not that catalog entry.
+		if ( isset( $data['name'], $data['kind'] ) ) {
+			$this->dotkala_widget_config = $data;
+			$data = array();
+			$args = null;
+		} else {
+			$name = $data['widgetType'] ?? ( $args['widget_name'] ?? '' );
+			foreach ( dotkala_elementor_library_widgets() as $config ) {
+				if ( $config['name'] === $name ) {
+					$this->dotkala_widget_config = $config;
+					break;
+				}
+			}
+			if ( ! $this->dotkala_widget_config ) {
+				throw new InvalidArgumentException( 'Unknown Dotkala Elementor widget.' );
+			}
+		}
 		parent::__construct( $data, $args );
 	}
 
@@ -429,9 +451,7 @@ class Dotkala_Elementor_Library_Widget extends Widget_Base {
 		}
 
 		if ( empty( $products ) ) {
-			if ( dotkala_elementor_is_edit_mode() ) {
-				echo '<p class="dk-e-empty">' . esc_html__( 'No products found.', 'dotkala' ) . '</p>';
-			}
+			echo '<p class="dk-e-empty">' . esc_html__( 'No products found.', 'dotkala' ) . '</p>';
 			return;
 		}
 
@@ -603,6 +623,9 @@ class Dotkala_Elementor_Library_Widget extends Widget_Base {
 
 	private function render_product_archive_component( $component ) {
 		switch ( $component ) {
+			case 'catalog':
+				get_template_part( 'template-parts/shop/builder-catalog' );
+				break;
 			case 'search':
 				get_product_search_form();
 				break;
@@ -709,7 +732,7 @@ class Dotkala_Elementor_Library_Widget extends Widget_Base {
 				}
 				break;
 			case 'cart':
-				echo do_shortcode( '[woocommerce_cart]' );
+				dotkala_elementor_commerce_content( 'cart' );
 				break;
 			case 'mini_cart':
 				echo '<div class="widget_shopping_cart_content dk-e-mini-cart">';
@@ -717,7 +740,7 @@ class Dotkala_Elementor_Library_Widget extends Widget_Base {
 				echo '</div>';
 				break;
 			case 'checkout':
-				echo do_shortcode( '[woocommerce_checkout]' );
+				dotkala_elementor_commerce_content( 'checkout' );
 				break;
 		}
 		echo '</div>';
@@ -815,10 +838,35 @@ class Dotkala_Elementor_Library_Widget extends Widget_Base {
 	}
 
 	private function render_post_archive_component( $component ) {
+		if ( 'loop' === $component ) {
+			global $wp_query;
+			if ( ! $wp_query instanceof WP_Query || ! ( is_archive() || is_search() || is_home() ) ) {
+				if ( dotkala_elementor_is_edit_mode() ) { echo '<p class="dk-e-empty">' . esc_html__( 'This widget needs an archive or search context.', 'dotkala' ) . '</p>'; }
+				return;
+			}
+			if ( empty( $wp_query->posts ) ) { get_template_part( 'template-parts/content/content', 'none' ); return; }
+			$had_post = isset( $GLOBALS['post'] );
+			$previous_post = $GLOBALS['post'] ?? null;
+			$layout = 'list' === dotkala_option( 'blog_layout' ) ? 'list' : 'grid';
+			echo '<div class="dk-posts dk-posts--' . esc_attr( $layout ) . '" data-dk-current-results>';
+			try {
+				foreach ( $wp_query->posts as $item ) {
+					if ( ! $item instanceof WP_Post ) { continue; }
+					$GLOBALS['post'] = $item;
+					setup_postdata( $item );
+					get_template_part( 'template-parts/content/content', $item->post_type );
+				}
+			} finally {
+				wp_reset_postdata();
+				if ( $had_post ) { $GLOBALS['post'] = $previous_post; setup_postdata( $previous_post ); } else { unset( $GLOBALS['post'] ); }
+			}
+			echo '</div>';
+			return;
+		}
 		if ( 'title' === $component ) {
-			$title = get_the_archive_title();
+			$title = is_search() ? sprintf( __( 'Search results for “%s”', 'dotkala' ), get_search_query( false ) ) : get_the_archive_title();
 			if ( $title ) {
-				echo '<h1 class="dk-page-head__title">' . wp_kses_post( $title ) . '</h1>';
+				echo '<h1 class="dk-page-head__title">' . ( is_search() ? esc_html( $title ) : wp_kses_post( $title ) ) . '</h1>';
 			}
 			return;
 		}

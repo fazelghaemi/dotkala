@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) {
 return array(
     'id' => 'checkout_fields_manager',
     'name' => 'مدیریت فیلدهای صفحه تسویه حساب',
-    'description' => 'امکان مدیریت و سفارشی‌سازی فیلدهای صفحه تسویه حساب ووکامرس',
+    'description' => 'مدیریت فیلدهای نشانی در پرداخت کلاسیک و بلوکی. کنترل کشور در پرداخت بلوکی توسط ووکامرس انجام می‌شود؛ تنظیم کشور در این بخش مخصوص پرداخت کلاسیک است.',
     'has_settings' => true,
     'has_pro_settings' => false,
     'settings' => array(

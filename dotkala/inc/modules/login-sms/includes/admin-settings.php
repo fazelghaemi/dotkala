@@ -740,7 +740,7 @@ function readysms_render_redirect_settings_page() {
  * Render the merged "Login & Form" page (Google + appearance + redirects).
  */
 function readysms_render_login_form_page() {
-    $preview_themes = ['classic' => 'کلاسیک', 'modern' => 'مدرن', 'minimal' => 'مینیمال', 'card' => 'کارتی', 'gradient' => 'گرادیانت', 'glass' => 'شیشه‌ای', 'dark' => 'تیره', 'split' => 'دو ستونه'];
+    $preview_themes = ['classic' => 'کلاسیک', 'modern' => 'مدرن', 'minimal' => 'مینیمال', 'card' => 'کارتی', 'gradient' => 'گرادیانت', 'glass' => 'شیشه‌ای', 'dark' => 'تیره', 'split' => 'دو ستونه', 'bakala' => 'باکالا — مطابق مرجع'];
     ?>
     <div class="wrap readysms-wrap">
         <h1>

@@ -1,0 +1,125 @@
+{
+  "checks": [
+    {
+      "width": 1440,
+      "kind": "category",
+      "status": 200,
+      "initial": [
+        428,
+        431,
+        429
+      ],
+      "sorted": [
+        428,
+        429,
+        431
+      ],
+      "initialCorrect": true,
+      "sortedCorrect": true,
+      "request": "?page=1&orderby=price&context_taxonomy=product_cat&context_term=42",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "kind": "tag",
+      "status": 200,
+      "initial": [
+        428,
+        430
+      ],
+      "sorted": [
+        430,
+        428
+      ],
+      "initialCorrect": true,
+      "sortedCorrect": true,
+      "request": "?page=1&orderby=price&context_taxonomy=product_tag&context_term=44",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "kind": "search",
+      "status": 200,
+      "initial": [
+        430,
+        432,
+        428
+      ],
+      "sorted": [
+        430,
+        428,
+        432
+      ],
+      "initialCorrect": true,
+      "sortedCorrect": true,
+      "request": "?page=1&orderby=price&search=DotkalaScopepZ4oEXZrMatch",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "kind": "category",
+      "status": 200,
+      "initial": [
+        428,
+        431,
+        429
+      ],
+      "sorted": [
+        428,
+        429,
+        431
+      ],
+      "initialCorrect": true,
+      "sortedCorrect": true,
+      "request": "?page=1&orderby=price&context_taxonomy=product_cat&context_term=42",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "kind": "tag",
+      "status": 200,
+      "initial": [
+        428,
+        430
+      ],
+      "sorted": [
+        430,
+        428
+      ],
+      "initialCorrect": true,
+      "sortedCorrect": true,
+      "request": "?page=1&orderby=price&context_taxonomy=product_tag&context_term=44",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "kind": "search",
+      "status": 200,
+      "initial": [
+        430,
+        432,
+        428
+      ],
+      "sorted": [
+        430,
+        428,
+        432
+      ],
+      "initialCorrect": true,
+      "sortedCorrect": true,
+      "request": "?page=1&orderby=price&search=DotkalaScopepZ4oEXZrMatch",
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "latestIds": [
+    431,
+    429,
+    428
+  ],
+  "latestRequestWins": true,
+  "httpErrorPreservesResults": true,
+  "invalidInternalContextRejected": true,
+  "passed": true,
+  "cleanup": "owned products/terms removed and stock visibility restored"
+}

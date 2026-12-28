@@ -6,6 +6,111 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Course management"
+msgstr "مدیریت دوره‌ها"
+
+msgid "Dynamic Elementor layouts"
+msgstr "قالب‌های پویای المنتور"
+
+msgid "Invalid product archive context."
+msgstr "محدوده آرشیو محصولات معتبر نیست."
+
+msgid "Product tabs, upsells and related products"
+msgstr "تب‌های محصول، پیشنهادهای ارتقا و محصولات مرتبط"
+
+msgid "Post archive template"
+msgstr "قالب آرشیو نوشته‌ها"
+
+msgid "Search results template"
+msgstr "قالب نتایج جست‌وجو"
+
+msgid "Current Archive and Search Results"
+msgstr "نتایج جاری آرشیو و جست‌وجو"
+
+msgid "This widget needs an archive or search context."
+msgstr "این ویجت به صفحه آرشیو یا نتایج جست‌وجو نیاز دارد."
+
+msgid "Default theme layout"
+msgstr "چیدمان پیش‌فرض قالب"
+
+msgid "Single product template"
+msgstr "قالب صفحه محصول"
+
+msgid "Shop and product taxonomy template"
+msgstr "قالب فروشگاه و دسته‌بندی محصولات"
+
+msgid "Single post template"
+msgstr "قالب صفحه نوشته"
+
+msgid "Shop Catalog and Filters"
+msgstr "کاتالوگ و فیلترهای فروشگاه"
+
+msgid "This widget needs a WooCommerce archive context."
+msgstr "این ویجت به صفحه آرشیو ووکامرس نیاز دارد."
+
+msgid "Create and publish a saved Elementor template using Dotkala widgets, then assign it here. Choose the default layout to restore the native theme design."
+msgstr "یک قالب ذخیره‌شده با ویجت‌های دات‌کالا در المنتور بسازید و منتشر کنید، سپس آن را اینجا انتخاب کنید. برای بازگرداندن طراحی اصلی، چیدمان پیش‌فرض قالب را انتخاب کنید."
+
+msgid "Manage saved templates"
+msgstr "مدیریت قالب‌های ذخیره‌شده"
+
+msgid "Product management"
+msgstr "مدیریت محصولات"
+
+msgid "Access management"
+msgstr "مدیریت دسترسی"
+
+msgid "Login and SMS"
+msgstr "ورود و پیامک"
+
+msgid "Security and domains"
+msgstr "امنیت و دامنه‌ها"
+
+msgid "Navigation management"
+msgstr "مدیریت ناوبری"
+
+msgid "Stories management"
+msgstr "مدیریت استوری‌ها"
+
+msgid "Welcome to our store"
+msgstr "به فروشگاه ما خوش آمدید"
+
+msgid "Store services"
+msgstr "خدمات فروشگاه"
+
+msgid "Frequently asked questions"
+msgstr "پرسش‌های متداول"
+
+msgid "Order tracking"
+msgstr "پیگیری سفارش"
+
+msgid "Customer account"
+msgstr "حساب مشتری"
+
+msgid "Editorial content"
+msgstr "محتوای متنی"
+
+msgid "Store contact"
+msgstr "اطلاعات تماس فروشگاه"
+
+msgid "Question"
+msgstr "پرسش"
+
+msgid "Answer"
+msgstr "پاسخ"
+
+msgid "Shipping service message"
+msgstr "متن خدمات ارسال؛ خالی برای عدم نمایش"
+
+msgid "Returns service message"
+msgstr "متن شرایط بازگشت؛ خالی برای عدم نمایش"
+
+msgid "Checkout service message"
+msgstr "متن خدمات پرداخت؛ خالی برای عدم نمایش"
+
+msgid "Browse, compare and order products online."
+msgstr "محصولات را بررسی و مقایسه کنید و آنلاین سفارش دهید."
+
 msgid "Dotkala Shop"
 msgstr "فروشگاه دات‌کالا"
 

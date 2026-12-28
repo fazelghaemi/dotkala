@@ -1,0 +1,38 @@
+{
+  "autoplay": true,
+  "hoverPauses": true,
+  "pause": true,
+  "end": true,
+  "home": true,
+  "swipe": true,
+  "reducedMotion": true,
+  "cart": [
+    {
+      "style": "marketplace",
+      "status": 200
+    },
+    {
+      "style": "minimal",
+      "status": 200
+    },
+    {
+      "style": "outline",
+      "status": 200
+    },
+    {
+      "style": "editorial",
+      "status": 200
+    },
+    {
+      "style": "compact",
+      "status": 200
+    },
+    {
+      "style": "horizontal",
+      "status": 200
+    }
+  ],
+  "cartQuantity": 6,
+  "cartCleaned": true,
+  "passed": true
+}

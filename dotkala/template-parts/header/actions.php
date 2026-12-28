@@ -18,9 +18,16 @@ $dotkala_compare_ids  = dotkala_get_compare_ids();
 	</button>
 
 	<?php if ( class_exists( 'WooCommerce' ) ) : ?>
-		<a class="dk-action-btn dk-account-link" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>" aria-label="<?php esc_attr_e( 'My account', 'dotkala' ); ?>">
+		<?php if ( is_user_logged_in() ) : $dotkala_header_user = wp_get_current_user(); ?>
+		<details class="dk-account-menu"><summary class="dk-action-btn dk-account-link" aria-label="<?php esc_attr_e( 'منوی حساب کاربری', 'dotkala' ); ?>"><?php echo dotkala_icon( 'user' ); ?><span><?php echo esc_html( $dotkala_header_user->display_name ); ?></span><?php echo dotkala_icon( 'chevron-down' ); ?></summary><div class="dk-account-menu-panel">
+		<?php dotkala_account_profile( true ); foreach ( array_merge( array( 'dashboard' => __( 'پیشخوان', 'dotkala' ), 'orders' => __( 'سفارش‌های من', 'dotkala' ), 'edit-address' => __( 'نشانی‌های من', 'dotkala' ) ), dotkala_has_wallet() ? array( 'woo-wallet' => __( 'کیف پول', 'dotkala' ) ) : array(), array( 'edit-account' => __( 'جزئیات حساب', 'dotkala' ), 'customer-logout' => __( 'خروج از حساب کاربری', 'dotkala' ) ) ) as $endpoint => $label ) : ?>
+		<a href="<?php echo esc_url( wc_get_account_endpoint_url( $endpoint ) ); ?>"><?php echo dotkala_account_icon( $endpoint ); ?><span><?php echo esc_html( $label ); ?></span></a>
+		<?php endforeach; ?></div></details>
+		<?php else : ?>
+		<a class="dk-action-btn dk-account-link" href="<?php echo esc_url( function_exists( 'readysms_maybe_render_login_popup' ) && 'yes' === get_option( 'ready_enable_login_popup' ) && ! is_account_page() ? '#login-popup' : wc_get_page_permalink( 'myaccount' ) ); ?>" aria-label="<?php esc_attr_e( 'My account', 'dotkala' ); ?>">
 			<?php echo dotkala_icon( 'user' ); ?>
 		</a>
+		<?php endif; ?>
 
 		<?php if ( dotkala_option( 'wishlist' ) && $dotkala_wishlist_url ) : ?>
 			<a class="dk-action-btn dk-wishlist-link" href="<?php echo esc_url( $dotkala_wishlist_url ); ?>" aria-label="<?php esc_attr_e( 'Wishlist', 'dotkala' ); ?>">

@@ -12,6 +12,7 @@ if ( post_password_required() ) {
 	return;
 }
 ?>
+<?php dotkala_feedback_open(); ?>
 <section id="comments" class="dk-comments">
 	<?php if ( have_comments() ) : ?>
 		<h2 class="dk-comments__title">
@@ -32,6 +33,8 @@ if ( post_password_required() ) {
 					'style'       => 'ol',
 					'short_ping'  => true,
 					'avatar_size' => 56,
+					'callback' => 'dotkala_feedback_comment',
+					'reverse_top_level' => false,
 				)
 			);
 			?>
@@ -61,3 +64,4 @@ if ( post_password_required() ) {
 	);
 	?>
 </section>
+<?php dotkala_feedback_close(); ?>

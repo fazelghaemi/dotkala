@@ -1,0 +1,56 @@
+{
+  "errors": [],
+  "nativeValidation": "PASS native optional city, required state, hidden address line 2 and billing-only shipping validation",
+  "fields": [
+    {
+      "id": "shipping-country",
+      "required": false,
+      "ariaRequired": null,
+      "visible": true
+    },
+    {
+      "id": "shipping-first_name",
+      "required": true,
+      "ariaRequired": null,
+      "visible": true
+    },
+    {
+      "id": "shipping-last_name",
+      "required": true,
+      "ariaRequired": null,
+      "visible": true
+    },
+    {
+      "id": "shipping-state",
+      "required": false,
+      "ariaRequired": null,
+      "visible": true
+    },
+    {
+      "id": "shipping-city",
+      "required": false,
+      "ariaRequired": null,
+      "visible": true
+    },
+    {
+      "id": "shipping-address_1",
+      "required": true,
+      "ariaRequired": null,
+      "visible": true
+    },
+    {
+      "id": "shipping-postcode",
+      "required": true,
+      "ariaRequired": null,
+      "visible": true
+    },
+    {
+      "id": "shipping-phone",
+      "required": false,
+      "ariaRequired": null,
+      "visible": true
+    }
+  ],
+  "passed": true,
+  "restoration": "restored"
+}

@@ -1,0 +1,5 @@
+{
+  "output": "PASS minimum price uses the regular price of the same variation\r\nPASS maximum normal-priced variation has no phantom discount\r\nPASS default variation uses supported native matching\r\nPASS discounted default variation preserves matching regular price\r\nPASS missing default falls back to minimum\r\nPASS unmatched default falls back to minimum\r\n6 checks passed.",
+  "passed": true,
+  "cleanup": "owned fixtures removed"
+}

@@ -34,6 +34,29 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const otpExpectedLength = parseInt(readyLoginAjax.otp_length, 10) || 6;
     const currentCountryCodeMode = readyLoginAjax.country_code_mode || 'iran_only';
+    const bakala = formContainer.classList.contains('readysms-style-bakala');
+    const boxes = formContainer.querySelector('[data-rs-otp-boxes]');
+    const heading = formContainer.querySelector('#readysms-sms-login-section h3');
+    const intro = formContainer.querySelector('.readysms-form-intro');
+    function digits(value) { return value.replace(/[۰-۹٠-٩]/g, c => String('۰۱۲۳۴۵۶۷۸۹'.includes(c) ? '۰۱۲۳۴۵۶۷۸۹'.indexOf(c) : '٠١٢٣٤٥٦٧٨٩'.indexOf(c))); }
+    function updateStep(code) {
+        if (!bakala) return;
+        formContainer.classList.toggle('readysms-code-step', code);
+        formContainer.querySelector('[data-rs-back]').hidden = !code;
+        formContainer.querySelector('[data-rs-phone-icon]').hidden = code;
+        formContainer.querySelector('[data-rs-code-icon]').hidden = !code;
+        heading.textContent = code ? 'کد تأیید را وارد کنید' : 'ورود یا ثبت‌نام';
+        intro.textContent = code ? 'کد ' + otpExpectedLength + ' رقمی به ' + phoneNumberInput.value + ' ارسال شد' : 'شماره موبایل خود را وارد کنید';
+    }
+    if (boxes && otpInput) {
+        boxes.style.setProperty('--rs-otp-count', otpExpectedLength);
+        for (let i=0;i<otpExpectedLength;i++) boxes.append(document.createElement('span'));
+        otpInput.addEventListener('input', () => { otpInput.value=digits(otpInput.value).replace(/\D/g,'').slice(0,otpExpectedLength); [...boxes.children].forEach((box,i)=>{box.textContent=otpInput.value[i] ? new Intl.NumberFormat('fa-IR').format(Number(otpInput.value[i])) : '';box.classList.toggle('is-filled',!!otpInput.value[i]);}); });
+    }
+    if (phoneNumberInput) phoneNumberInput.addEventListener('input',()=>{phoneNumberInput.value=digits(phoneNumberInput.value);formContainer.classList.toggle('readysms-phone-valid',/^(09\d{9}|\+989\d{9})$/.test(phoneNumberInput.value));});
+    // Keep the resend timer visible in the verification step for every preset.
+    if(timerDisplay && smsStep2Form && verifyOtpButton) smsStep2Form.insertBefore(timerDisplay,verifyOtpButton);
+    if(bakala){if(timerDisplay&&remainingTimeSpan)timerDisplay.replaceChildren(remainingTimeSpan);if(phoneNumberInput)phoneNumberInput.placeholder='۰۹۱۲۳۴۵۶۷۸۹';if(verifyOtpButton)verifyOtpButton.textContent='تأیید کد';formContainer.querySelector('[data-rs-back]').addEventListener('click',()=>changePhoneLink.click());updateStep(false);}
 
     if (otpInput) {
         let placeholderText = otpExpectedLength + ' ' + (readyLoginAjax.digits_text || 'رقمی');
@@ -108,6 +131,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     startOtpTimer(parseInt(readyLoginAjax.timer_duration, 10) || 120); 
                     if (smsStep1Form) smsStep1Form.style.display = 'none';
                     if (smsStep2Form) smsStep2Form.style.display = 'block';
+                    updateStep(true);
+                    if(bakala)clearUserMessage();
                     if (otpInput) otpInput.focus();
                 } else {
                     showUserMessage(data.data || readyLoginAjax.error_general, 'error');
@@ -128,13 +153,13 @@ document.addEventListener('DOMContentLoaded', function () {
         
         if (timerDisplay && remainingTimeSpan) {
             timerDisplay.style.display = 'block';
-            remainingTimeSpan.textContent = remainingTime;
+            remainingTimeSpan.textContent = bakala ? new Intl.NumberFormat('fa-IR',{minimumIntegerDigits:2,useGrouping:false}).format(Math.floor(remainingTime/60))+':'+new Intl.NumberFormat('fa-IR',{minimumIntegerDigits:2,useGrouping:false}).format(remainingTime%60) : remainingTime;
         }
 
         clearInterval(timerInterval);
         timerInterval = setInterval(() => {
             remainingTime--;
-            if (remainingTimeSpan) remainingTimeSpan.textContent = remainingTime;
+            if (remainingTimeSpan) remainingTimeSpan.textContent = bakala ? new Intl.NumberFormat('fa-IR',{minimumIntegerDigits:2,useGrouping:false}).format(Math.floor(remainingTime/60))+':'+new Intl.NumberFormat('fa-IR',{minimumIntegerDigits:2,useGrouping:false}).format(remainingTime%60) : remainingTime;
             
             if (remainingTime <= 0) {
                 clearInterval(timerInterval);
@@ -197,9 +222,10 @@ document.addEventListener('DOMContentLoaded', function () {
             })
             .then(data => {
                 verifyOtpButton.disabled = false;
-                verifyOtpButton.textContent = readyLoginAjax.verify_otp_text;
+                verifyOtpButton.textContent = bakala ? 'تأیید کد' : readyLoginAjax.verify_otp_text;
                 if (data.success && data.data.redirect_url) {
                     showUserMessage('ورود موفقیت آمیز بود. در حال انتقال شما...', 'success');
+                    try { sessionStorage.setItem('readysms-login-success', String(Date.now())); } catch (e) { /* Storage can be unavailable in private browser contexts. */ }
                     window.location.href = data.data.redirect_url;
                 } else {
                     showUserMessage(data.data || readyLoginAjax.error_general, 'error');
@@ -212,7 +238,7 @@ document.addEventListener('DOMContentLoaded', function () {
             .catch(errorText => {
                 console.error('Verify OTP Fetch Error:', errorText);
                 verifyOtpButton.disabled = false;
-                verifyOtpButton.textContent = readyLoginAjax.verify_otp_text;
+                verifyOtpButton.textContent = bakala ? 'تأیید کد' : readyLoginAjax.verify_otp_text;
                 showUserMessage(typeof errorText === 'string' ? errorText : readyLoginAjax.error_general, 'error');
             });
         });
@@ -230,6 +256,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             if (smsStep2Form) smsStep2Form.style.display = 'none';
             if (smsStep1Form) smsStep1Form.style.display = 'block';
+            if(otpInput){otpInput.value='';otpInput.dispatchEvent(new Event('input'));}updateStep(false);
             if (phoneNumberInput) phoneNumberInput.focus();
         });
     }

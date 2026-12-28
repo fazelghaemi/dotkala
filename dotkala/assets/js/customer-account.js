@@ -1,0 +1,1 @@
+(function(){'use strict';document.querySelectorAll('.dk-account-menu').forEach(function(menu){menu.addEventListener('keydown',function(event){if(event.key==='Escape'&&menu.open){event.preventDefault();menu.open=false;menu.querySelector('summary').focus();}});document.addEventListener('click',function(event){if(!menu.contains(event.target))menu.open=false;});});})();

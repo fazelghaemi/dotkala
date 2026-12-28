@@ -1,0 +1,119 @@
+{
+  "errors": [],
+  "builder": 1,
+  "selectedVariation": "418",
+  "quantityMax": "2",
+  "resetDisabled": true,
+  "form": [
+    [
+      "attribute_size",
+      "Small"
+    ],
+    [
+      "quantity",
+      "1"
+    ],
+    [
+      "add-to-cart",
+      "417"
+    ],
+    [
+      "product_id",
+      "417"
+    ],
+    [
+      "variation_id",
+      "418"
+    ]
+  ],
+  "posts": [
+    "/ifusion/product/dotkala-qa-variable/",
+    "/ifusion/"
+  ],
+  "cartItems": [
+    {
+      "id": 418,
+      "name": "Dotkala QA Variable",
+      "quantity": 1,
+      "variation": [
+        {
+          "raw_attribute": "attribute_size",
+          "attribute": "Size",
+          "value": "Small"
+        }
+      ]
+    }
+  ],
+  "notices": [
+    "\n\t\t“Dotkala QA Variable” به سبد خرید شما اضافه شد. مشاهده سبد خرید\t"
+  ],
+  "cartVariation": {
+    "key": "3bf1a23dff13ce12e48fdf54d5c50211",
+    "parent_item_key": null,
+    "id": 418,
+    "type": "variation",
+    "quantity": 1,
+    "quantity_limits": {
+      "minimum": 1,
+      "maximum": 2,
+      "multiple_of": 1,
+      "editable": true
+    },
+    "name": "Dotkala QA Variable",
+    "short_description": "",
+    "description": "",
+    "sku": "",
+    "low_stock_remaining": 2,
+    "backorders_allowed": false,
+    "show_backorder_badge": false,
+    "sold_individually": false,
+    "variation": [
+      {
+        "raw_attribute": "attribute_size",
+        "attribute": "Size",
+        "value": "Small"
+      }
+    ],
+    "item_data": [],
+    "prices": {
+      "price": "100000",
+      "regular_price": "100000",
+      "sale_price": "100000",
+      "price_range": null,
+      "currency_code": "IRR",
+      "currency_symbol": "﷼",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "﷼",
+      "currency_suffix": "",
+      "raw_prices": {
+        "precision": 6,
+        "price": "100000000000",
+        "regular_price": "100000000000",
+        "sale_price": "100000000000"
+      }
+    },
+    "totals": {
+      "line_subtotal": "100000",
+      "line_subtotal_tax": "0",
+      "line_total": "100000",
+      "line_total_tax": "0",
+      "currency_code": "IRR",
+      "currency_symbol": "﷼",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "﷼",
+      "currency_suffix": ""
+    },
+    "catalog_visibility": "visible",
+    "extensions": {}
+  },
+  "excessRejected": true,
+  "quantityAfterRejected": 1,
+  "unavailableVariationBlocked": true,
+  "unavailableSimpleBlocked": true,
+  "passed": true,
+  "cleanup": "owned fixtures removed"
+}

@@ -1,0 +1,18 @@
+{
+  "errors": [],
+  "failedIcons": [],
+  "storeTabs": 8,
+  "storeLogo": 1,
+  "storyButtons": 4,
+  "filteredChoices": 3,
+  "escapeClosed": true,
+  "focusReturned": true,
+  "navigationChoices": 295,
+  "closeIcon": 1,
+  "selectionUpdated": true,
+  "editorWidth": 578,
+  "mobileOverflow": false,
+  "frontIcons": 5,
+  "frontCloseIcon": 1,
+  "passed": true
+}

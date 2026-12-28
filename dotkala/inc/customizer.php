@@ -216,6 +216,7 @@ function dotkala_customize_register( $wp_customize ) {
 			'section' => 'dotkala_header',
 			'type'    => 'select',
 			'choices' => array(
+				'marketplace' => __( 'Marketplace', 'dotkala' ),
 				'classic'  => __( 'Classic — logo left, menu center', 'dotkala' ),
 				'centered' => __( 'Centered — logo centered, menu below', 'dotkala' ),
 				'minimal'  => __( 'Minimal — logo left, menu right', 'dotkala' ),

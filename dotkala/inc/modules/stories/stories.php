@@ -212,7 +212,7 @@ if (!class_exists('StoryPro_Stories_Pro')) {
                 'supports'            => array('title', 'editor', 'thumbnail', 'author', 'excerpt', 'comments'),
                 'capability_type'     => 'post',
                 'map_meta_cap'        => true,
-                'menu_icon'           => 'dashicons-format-gallery',
+                'menu_icon'           => dotkala_menu_icon( 'grid' ),
                 'hierarchical'        => false,
                 'has_archive'         => false,
                 'rewrite'             => false,
@@ -1641,10 +1641,10 @@ if (!class_exists('StoryPro_Stories_Pro')) {
                         <h1>Dotkala Stories <span class="storypro-sp-ver">v<?php echo esc_html(self::VERSION); ?></span></h1>
                         <p>همه‌چیز را از یک‌جا کنترل کن: منبع و ترتیب استوری‌ها، طراحی، تایمر، آرشیو، فروش رپورتاژ و — برای اولین‌بار — آمار بازدید و کلیک هر استوری.</p>
                         <div class="storypro-sp-hero-actions">
-                            <a class="storypro-sp-btn is-primary" href="<?php echo esc_url(admin_url('post-new.php?post_type=storypro_story')); ?>"><span class="dashicons dashicons-plus-alt2"></span> افزودن استوری جدید</a>
-                            <a class="storypro-sp-btn" href="<?php echo esc_url(admin_url('edit.php?post_type=storypro_story')); ?>"><span class="dashicons dashicons-format-gallery"></span> مدیریت همه استوری‌ها</a>
-                            <button type="button" class="storypro-sp-btn is-copy" data-cc-copy="[storypro_pro]"><span class="dashicons dashicons-shortcode"></span> <span>کپی شورت‌کد</span></button>
-                            <button type="button" class="storypro-sp-btn is-copy" data-cc-copy="[storypro_story_submit]"><span class="dashicons dashicons-welcome-write-blog"></span> <span>شورت‌کد فرم ارسال</span></button>
+                            <a class="storypro-sp-btn is-primary" href="<?php echo esc_url(admin_url('post-new.php?post_type=storypro_story')); ?>"><?php echo dotkala_icon( 'plus' ); ?> افزودن استوری جدید</a>
+                            <a class="storypro-sp-btn" href="<?php echo esc_url(admin_url('edit.php?post_type=storypro_story')); ?>"><?php echo dotkala_icon( 'grid' ); ?> مدیریت همه استوری‌ها</a>
+                            <button type="button" class="storypro-sp-btn is-copy" data-cc-copy="[storypro_pro]"><?php echo dotkala_icon( 'link' ); ?> <span>کپی شورت‌کد</span></button>
+                            <button type="button" class="storypro-sp-btn is-copy" data-cc-copy="[storypro_story_submit]"><?php echo dotkala_icon( 'file' ); ?> <span>شورت‌کد فرم ارسال</span></button>
                         </div>
                     </div>
                 </div>

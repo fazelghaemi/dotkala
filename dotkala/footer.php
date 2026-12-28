@@ -13,6 +13,9 @@ $dotkala_columns = min( 4, max( 1, (int) dotkala_option( 'footer_columns' ) ) );
 	</main>
 
 	<footer id="colophon" class="dk-footer">
+		<?php if ( 'marketplace' === dotkala_option( 'header_layout' ) ) : ?>
+			<?php get_template_part( 'template-parts/footer/marketplace' ); ?>
+		<?php else : ?>
 		<div class="container dk-footer__grid dk-footer__grid--<?php echo esc_attr( $dotkala_columns ); ?>">
 			<div class="dk-footer__brand">
 				<?php if ( has_custom_logo() ) : ?>
@@ -41,6 +44,7 @@ $dotkala_columns = min( 4, max( 1, (int) dotkala_option( 'footer_columns' ) ) );
 			?>
 		</div>
 
+		<?php endif; ?>
 		<div class="dk-footer__bottom">
 			<div class="container dk-footer__bottom-inner">
 				<p class="dk-footer__copyright">
@@ -68,10 +72,6 @@ $dotkala_columns = min( 4, max( 1, (int) dotkala_option( 'footer_columns' ) ) );
 					);
 				}
 				?>
-
-				<div class="dk-footer__payments" aria-label="<?php esc_attr_e( 'Accepted payment methods', 'dotkala' ); ?>">
-					<span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>PAYPAL</span>
-				</div>
 			</div>
 		</div>
 	</footer>

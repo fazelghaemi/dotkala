@@ -21,7 +21,7 @@ class Dotkala_Elementor_Category_Cards_Widget extends Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'eicon-product-categories';
+		return 'dk-eicon dk-eicon-cart';
 	}
 
 	public function get_categories() {

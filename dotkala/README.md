@@ -6,10 +6,11 @@ variation swatches, sticky add-to-cart, a cart drawer and a dark mode toggle.
 
 ![Dotkala shop archive](screenshot.png)
 
-- **Version:** 1.2.0
+- **Version:** 1.3.0 (release candidate)
 - **Requires:** WordPress 6.2+, WooCommerce 7.4+, PHP 8.1+
-- **Tested with:** WordPress 7.3-alpha (trunk) + WooCommerce 11.3.2 on PHP 8.6; all templates
-  and REST routes exercised on a live install (see [Testing](#testing)).
+- **Current validation:** WordPress 7.2 + WooCommerce 11.4.1 on PHP 8.6.1. Responsive admin,
+  module landing pages and block cart flows checked locally. Full release gates remain open;
+  see [release report](doc/RELEASE-1.3.0.md).
 - **License:** GPL-2.0-or-later
 
 ## Install
@@ -31,10 +32,27 @@ variation swatches, sticky add-to-cart, a cart drawer and a dark mode toggle.
 - **Logo** — Customizer → Site Identity, or leave empty to use the site title.
 - **Theme settings**: Dashboard > **Dotkala**. Search across settings with `Ctrl+K` (or `⌘K` on macOS); unsaved changes prompt before leaving a settings section. Design, header, shop, blog and footer settings save directly in the theme panel.
 - **General settings**: set standard and Retina favicon images, configure the page preloader, and optionally convert WooCommerce notices into toasts with per-device position and duration, close controls, progress, pause, drag, Escape, and entrance/exit animation settings.
-- **Elementor** — 73 Dotkala widgets cover store/product archives (21), single-product elements (17), cart/account/checkout (11), and blog/posts/archives (18), in addition to the hero, category cards, product collection and single-product widgets. WooCommerce widgets register only when WooCommerce is active. New product/post queries are capped at 12 results and reuse theme templates; the configurable collection retains its 24-item cap. Horizontal carousels use CSS without JavaScript.
+- **Elementor** — 88 Dotkala widgets cover store/product archives, single-product elements, cart/account/checkout, blog/posts, current-query archives, and marketplace landing pages. WooCommerce widgets register only when WooCommerce is active. New product/post collection queries are capped at 12 results; the configurable collection retains its 24-item cap. Archive results preserve native WordPress pagination. Horizontal product carousels use CSS scrolling.
 - **Color swatches** — edit a product attribute term (Products → Attributes → configure terms);
   the term screen has a color and an image field (`dk_color` / `dk_image` term meta). Terms
   with a color render as swatches on the product page and in the filter sidebar.
+
+## Dynamic Elementor layouts
+
+In **Dotkala → Dynamic Elementor layouts**, assign published saved Elementor templates
+to single products, the shop/product taxonomies, single posts, post archives and search results. Build these layouts
+with Dotkala widgets. The **Shop Catalog and Filters** widget keeps the original shop
+query, AJAX filters, ordering, pagination and mobile filter panel in one editable layout.
+Product gallery, summary and tabs use native WooCommerce output and forms.
+
+Choosing **Default theme layout** restores the native PHP design. Missing, draft,
+password-protected or empty template documents fall back to that design automatically.
+Local development utility `tools/design-dynamic-templates.php` creates five managed
+templates, backs up previous assignments and never overwrites unrelated templates.
+Pass location names (for example `post_archive search`) to build only those layouts.
+The **Current Archive and Search Results** widget uses the main WordPress query,
+including taxonomy filters, search terms and pagination; it does not replace those results
+with a new latest-posts query. Empty results retain the search/empty-state interface.
 
 ## Built-in modules
 

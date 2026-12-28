@@ -62,20 +62,20 @@ function readysms_enqueue_front_scripts() {
             'readysms-auth-design',
             READYSMS_URL . 'assets/css/auth-design.css',
             array('readysms-elementor-widget'),
-            READYSMS_VERSION
+            READYSMS_VERSION . '.' . filemtime(READYSMS_DIR . 'assets/css/auth-design.css')
         );
         wp_enqueue_script(
             'readysms-front-js',
             READYSMS_URL . 'assets/js/custom-login.js',
             array('jquery'),
-            READYSMS_VERSION,
+            READYSMS_VERSION . '.' . filemtime(READYSMS_DIR . 'assets/js/custom-login.js'),
             true
         );
         wp_enqueue_script(
             'readysms-features-js',
             READYSMS_URL . 'assets/js/features.js',
             array('readysms-front-js'),
-            READYSMS_VERSION,
+            READYSMS_VERSION . '.' . filemtime(READYSMS_DIR . 'assets/js/features.js'),
             true
         );
 

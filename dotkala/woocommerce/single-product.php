@@ -8,6 +8,11 @@
 defined( 'ABSPATH' ) || exit;
 
 get_header();
+if ( have_posts() ) {
+	the_post();
+	if ( dotkala_render_builder_location( 'product' ) ) { get_footer(); return; }
+	rewind_posts();
+}
 ?>
 <div class="dk-page-head dk-page-head--product">
 	<div class="container">

@@ -1,0 +1,133 @@
+{
+  "pages": [
+    {
+      "kind": "shop",
+      "width": 1440,
+      "status": 200,
+      "correctTitle": true,
+      "template": "380",
+      "headings": [
+        "Shop"
+      ],
+      "overflow": false,
+      "cartForms": 0,
+      "products": 9,
+      "styleLoaded": true,
+      "grid": null
+    },
+    {
+      "kind": "product",
+      "width": 1440,
+      "status": 200,
+      "correctTitle": true,
+      "template": "379",
+      "headings": [
+        "Hat"
+      ],
+      "overflow": false,
+      "cartForms": 1,
+      "products": 2,
+      "styleLoaded": true,
+      "grid": "624px 624px"
+    },
+    {
+      "kind": "product",
+      "width": 1440,
+      "status": 200,
+      "correctTitle": true,
+      "template": "379",
+      "headings": [
+        "Shirt – Green"
+      ],
+      "overflow": false,
+      "cartForms": 1,
+      "products": 3,
+      "styleLoaded": true,
+      "grid": "624px 624px"
+    },
+    {
+      "kind": "post",
+      "width": 1440,
+      "status": 200,
+      "correctTitle": true,
+      "template": "381",
+      "headings": [
+        "سلام دنیا!"
+      ],
+      "overflow": false,
+      "cartForms": 0,
+      "products": 0,
+      "styleLoaded": true,
+      "grid": null
+    },
+    {
+      "kind": "shop",
+      "width": 390,
+      "status": 200,
+      "correctTitle": true,
+      "template": "380",
+      "headings": [
+        "Shop"
+      ],
+      "overflow": false,
+      "cartForms": 0,
+      "products": 9,
+      "styleLoaded": true,
+      "grid": null
+    },
+    {
+      "kind": "product",
+      "width": 390,
+      "status": 200,
+      "correctTitle": true,
+      "template": "379",
+      "headings": [
+        "Hat"
+      ],
+      "overflow": false,
+      "cartForms": 1,
+      "products": 2,
+      "styleLoaded": true,
+      "grid": "318px"
+    },
+    {
+      "kind": "product",
+      "width": 390,
+      "status": 200,
+      "correctTitle": true,
+      "template": "379",
+      "headings": [
+        "Shirt – Green"
+      ],
+      "overflow": false,
+      "cartForms": 1,
+      "products": 3,
+      "styleLoaded": true,
+      "grid": "318px"
+    },
+    {
+      "kind": "post",
+      "width": 390,
+      "status": 200,
+      "correctTitle": true,
+      "template": "381",
+      "headings": [
+        "سلام دنیا!"
+      ],
+      "overflow": false,
+      "cartForms": 0,
+      "products": 0,
+      "styleLoaded": true,
+      "grid": null
+    }
+  ],
+  "errors": [],
+  "sorting": {
+    "status": 200,
+    "products": 6
+  },
+  "addToCart": {
+    "status": 200,
+    "containsExpectedProduct": true
+  }
+}

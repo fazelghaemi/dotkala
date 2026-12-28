@@ -9,6 +9,12 @@
         if (document.readyState !== 'loading') { fn(); }
         else { document.addEventListener('DOMContentLoaded', fn); }
     }
+    onReady(function () {
+        var stamp;try{stamp=Number(sessionStorage.getItem('readysms-login-success'));sessionStorage.removeItem('readysms-login-success');}catch(e){return;}
+        if(!stamp||Date.now()-stamp>20000)return;
+        var toast=document.createElement('div'),body=document.createElement('div'),title=document.createElement('strong'),text=document.createElement('p'),close=document.createElement('button');
+        toast.className='readysms-login-toast';toast.setAttribute('role','status');title.textContent='ورود موفقیت‌آمیز';text.textContent='خوش آمدید! ورود به حساب کاربری با موفقیت انجام شد.';close.type='button';close.setAttribute('aria-label','بستن پیام ورود');close.addEventListener('click',function(){toast.remove();});body.append(title,text);toast.append(body,close);document.body.append(toast);setTimeout(function(){toast.remove();},6000);
+    });
 
     /* =====================================================================
      * Feature 6 — Auto-submit when the mobile number is fully entered

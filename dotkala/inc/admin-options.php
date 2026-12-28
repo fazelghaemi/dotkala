@@ -4,6 +4,16 @@ defined( 'ABSPATH' ) || exit;
 
 function dotkala_admin_field_groups() {
 	return array(
+		'templates' => array(
+			'title' => __( 'Dynamic Elementor layouts', 'dotkala' ),
+			'fields' => array(
+				'template_product' => array( __( 'Single product template', 'dotkala' ), 'select', dotkala_builder_template_choices() ),
+				'template_shop' => array( __( 'Shop and product taxonomy template', 'dotkala' ), 'select', dotkala_builder_template_choices() ),
+				'template_post' => array( __( 'Single post template', 'dotkala' ), 'select', dotkala_builder_template_choices() ),
+				'template_post_archive' => array( __( 'Post archive template', 'dotkala' ), 'select', dotkala_builder_template_choices() ),
+				'template_search' => array( __( 'Search results template', 'dotkala' ), 'select', dotkala_builder_template_choices() ),
+			),
+		),
 		'general' => array(
 			'title' => __( 'General', 'dotkala' ),
 			'fields' => array(
@@ -105,7 +115,7 @@ function dotkala_admin_field_groups() {
 		'header' => array(
 			'title' => __( 'Header', 'dotkala' ),
 			'fields' => array(
-				'header_layout' => array( __( 'Header layout', 'dotkala' ), 'select', array( 'classic' => __( 'Classic — logo left, menu center', 'dotkala' ), 'centered' => __( 'Centered — logo centered, menu below', 'dotkala' ), 'minimal' => __( 'Minimal — logo left, menu right', 'dotkala' ) ) ),
+				'header_layout' => array( __( 'Header layout', 'dotkala' ), 'select', array( 'marketplace' => __( 'Marketplace', 'dotkala' ), 'classic' => __( 'Classic — logo left, menu center', 'dotkala' ), 'centered' => __( 'Centered — logo centered, menu below', 'dotkala' ), 'minimal' => __( 'Minimal — logo left, menu right', 'dotkala' ) ) ),
 				'sticky_header' => array( __( 'Sticky header', 'dotkala' ), 'checkbox' ),
 				'header_phone' => array( __( 'Phone number', 'dotkala' ), 'text' ),
 				'header_email' => array( __( 'Email address', 'dotkala' ), 'email' ),
@@ -115,6 +125,7 @@ function dotkala_admin_field_groups() {
 			'title' => __( 'Shop', 'dotkala' ),
 			'fields' => array(
 				'shop_columns' => array( __( 'Products per row', 'dotkala' ), 'select', array( 2 => '2', 3 => '3', 4 => '4', 5 => '5', 6 => '6' ) ),
+				'product_card_style' => array( __( 'طراحی کارت محصول', 'dotkala' ), 'select', dotkala_card_style_choices() ),
 				'shop_per_page' => array( __( 'Products per page', 'dotkala' ), 'number', 4, 48 ),
 				'product_hover' => array( __( 'Product image hover', 'dotkala' ), 'select', array( 'swap' => __( 'Swap to gallery image', 'dotkala' ), 'zoom' => __( 'Zoom image', 'dotkala' ), 'fade' => __( 'Fade overlay', 'dotkala' ), 'none' => __( 'None', 'dotkala' ) ) ),
 				'show_badges' => array( __( 'Product badges', 'dotkala' ), 'checkbox' ),
@@ -123,6 +134,9 @@ function dotkala_admin_field_groups() {
 				'compare' => array( __( 'Compare', 'dotkala' ), 'checkbox' ),
 				'sticky_add_to_cart' => array( __( 'Sticky add to cart bar', 'dotkala' ), 'checkbox' ),
 				'shop_filters' => array( __( 'Shop filters sidebar', 'dotkala' ), 'checkbox' ),
+				'service_shipping' => array( __( 'Shipping service message', 'dotkala' ), 'text' ),
+				'service_returns' => array( __( 'Returns service message', 'dotkala' ), 'text' ),
+				'service_checkout' => array( __( 'Checkout service message', 'dotkala' ), 'text' ),
 			),
 		),
 		'blog' => array(
@@ -329,27 +343,42 @@ function dotkala_admin_options_form( $section ) {
 		return;
 	}
 	$fields = $groups[ $section ]['fields'];
+	$panels = dotkala_admin_panels( $section );
+	$selected_panel = isset( $_GET['panel'] ) && is_scalar( $_GET['panel'] ) ? sanitize_key( wp_unslash( $_GET['panel'] ) ) : '';
+	if ( ! isset( $panels[$selected_panel] ) ) { $selected_panel = array_key_first( $panels ); }
 	?>
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>" class="dk-admin-options">
 		<?php wp_nonce_field( 'dotkala_save_options' ); ?>
 		<input type="hidden" name="action" value="dotkala_save_options">
 		<input type="hidden" name="section" value="<?php echo esc_attr( $section ); ?>">
 		<h2><?php echo esc_html( $groups[ $section ]['title'] ); ?></h2>
+		<?php if ( count( $panels ) > 1 ) : ?><nav class="dk-admin-panel-tabs" aria-label="<?php esc_attr_e( 'زیر‌بخش تنظیمات', 'dotkala' ); ?>"><?php foreach ( $panels as $panel => $label ) : ?><button type="button" data-dk-settings-panel="<?php echo esc_attr( $panel ); ?>" aria-pressed="<?php echo $selected_panel === $panel ? 'true' : 'false'; ?>"><?php echo esc_html( $label ); ?></button><?php endforeach; ?></nav><?php endif; ?>
+		<?php if ( 'templates' === $section ) : ?>
+			<p><?php esc_html_e( 'Create and publish a saved Elementor template using Dotkala widgets, then assign it here. Choose the default layout to restore the native theme design.', 'dotkala' ); ?> <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=elementor_library' ) ); ?>"><?php esc_html_e( 'Manage saved templates', 'dotkala' ); ?></a></p>
+		<?php endif; ?>
 		<div class="dk-admin-fields">
 		<?php foreach ( $fields as $key => $field ) : $value = dotkala_option( $key ); $condition = isset( $field['condition'] ) ? $field['condition'] : array(); ?>
-			<div class="dk-admin-field" <?php if ( $condition ) : ?>data-setting-condition="<?php echo esc_attr( wp_json_encode( $condition ) ); ?>"<?php endif; ?>>
+			<?php $master = ''; foreach ( array( 'topbar_' => 'topbar_enabled', 'preloader_' => 'preloader_enabled', 'woocommerce_notice_' => 'woocommerce_notice_toast' ) as $prefix => $toggle ) { if ( 0 === strpos( $key, $prefix ) && $key !== $toggle ) { $master = $toggle; break; } } ?>
+			<div class="dk-admin-field<?php echo 'checkbox' === $field[1] ? ' dk-admin-field--toggle' : ''; echo dotkala_admin_field_panel( $section, $key ) !== $selected_panel ? ' dk-panel-hidden' : ''; ?>" data-dk-field-panel="<?php echo esc_attr( dotkala_admin_field_panel( $section, $key ) ); ?>" <?php if ( $master ) : ?>data-setting-master="<?php echo esc_attr( $master ); ?>"<?php endif; ?> <?php if ( $condition ) : ?>data-setting-condition="<?php echo esc_attr( wp_json_encode( $condition ) ); ?>"<?php endif; ?>>
 			<label for="dotkala-<?php echo esc_attr( $key ); ?>"><span><?php echo esc_html( $field[0] ); ?></span></label>
 			<?php if ( 'select' === $field[1] ) : ?>
 				<select id="dotkala-<?php echo esc_attr( $key ); ?>" name="dotkala[<?php echo esc_attr( $key ); ?>]">
 				<?php foreach ( $field[2] as $choice => $label ) : ?><option value="<?php echo esc_attr( $choice ); ?>" <?php selected( (string) $value, (string) $choice ); ?>><?php echo esc_html( $label ); ?></option><?php endforeach; ?>
 				</select>
 			<?php elseif ( 'checkbox' === $field[1] ) : ?>
-				<input id="dotkala-<?php echo esc_attr( $key ); ?>" type="checkbox" name="dotkala[<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( $value ); ?>>
+				<span class="dk-toggle-switch">
+					<input id="dotkala-<?php echo esc_attr( $key ); ?>" type="checkbox" role="switch" name="dotkala[<?php echo esc_attr( $key ); ?>]" value="1" <?php checked( $value ); ?>>
+					<span class="dk-toggle-switch__track" aria-hidden="true"></span>
+				</span>
 			<?php elseif ( 'media' === $field[1] ) : ?>
+				<div class="dk-admin-media-control">
 				<input id="dotkala-<?php echo esc_attr( $key ); ?>" type="hidden" name="dotkala[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $value ); ?>">
 				<span class="dk-admin-media-preview"><?php if ( $value ) : echo wp_get_attachment_image( absint( $value ), 'thumbnail' ); endif; ?></span>
 				<button type="button" class="button dk-admin-media-select" data-media-target="dotkala-<?php echo esc_attr( $key ); ?>"><?php esc_html_e( 'Choose image', 'dotkala' ); ?></button>
 				<button type="button" class="button dk-admin-media-remove" data-media-target="dotkala-<?php echo esc_attr( $key ); ?>" <?php disabled( ! $value ); ?>><?php esc_html_e( 'Remove image', 'dotkala' ); ?></button>
+				</div>
+			<?php elseif ( 'color' === $field[1] ) : ?>
+				<div class="dk-admin-color-control"><input type="color" value="<?php echo esc_attr( $value ?: '#ffffff' ); ?>" data-dk-color-picker="dotkala-<?php echo esc_attr( $key ); ?>" aria-label="<?php echo esc_attr( $field[0] ); ?>"><input id="dotkala-<?php echo esc_attr( $key ); ?>" type="text" name="dotkala[<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $value ); ?>" pattern="#[a-fA-F0-9]{3}([a-fA-F0-9]{3})?" placeholder="<?php esc_attr_e( 'پیش‌فرض', 'dotkala' ); ?>" dir="ltr"></div>
 			<?php elseif ( 'textarea' === $field[1] ) : ?>
 				<textarea id="dotkala-<?php echo esc_attr( $key ); ?>" name="dotkala[<?php echo esc_attr( $key ); ?>]" rows="4"><?php echo esc_textarea( $value ); ?></textarea>
 			<?php elseif ( 'repeater' === $field[1] ) : ?>

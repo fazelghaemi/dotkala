@@ -27,7 +27,7 @@
 	 * Quick view
 	 * --------------------------------------------------------------- */
 	on(document, 'click', function (event) {
-		var button = event.target.closest('.dk-quick-view');
+		var button = event.target.closest('button.dk-quick-view[data-product-id]');
 
 		if (!button) {
 			return;
@@ -41,15 +41,19 @@
 			return;
 		}
 
-		D.openModal('<div class="dk-loader">' + (strings.loading || 'Loading…') + '</div>');
+		var requestController = new AbortController();
+		D.openModal('<div class="dk-loader">' + (strings.loading || 'Loading…') + '</div>', {
+			onClose: function () { requestController.abort(); }
+		});
 
-		fetch(D.restUrl('products/' + id + '/quick-view'), { credentials: 'same-origin' })
+		fetch(D.restUrl('products/' + id + '/quick-view'), { credentials: 'same-origin', signal: requestController.signal })
 			.then(function (response) {
 				return response.json().then(function (payload) {
 					return { ok: response.ok, payload: payload };
 				});
 			})
 			.then(function (result) {
+				if (requestController.signal.aborted) return;
 				if (!result.ok) {
 					throw new Error(result.payload.message || strings.error || 'Something went wrong.');
 				}
@@ -74,6 +78,7 @@
 				initSwatches(scope);
 			})
 			.catch(function (error) {
+				if (requestController.signal.aborted || error.name === 'AbortError') return;
 				D.closeModal();
 				D.notify(error.message || strings.error || 'Something went wrong.', 'error');
 			});
@@ -212,6 +217,8 @@
 	var results = qs('[data-dk-shop-results]');
 	var filterForm = qs('[data-dk-filters]');
 	var orderSelect = qs('[data-dk-orderby]');
+	var archiveContext = D.settings.shopContext || {};
+	var shopRequest = null;
 	var state = {
 		orderby: orderSelect ? orderSelect.value : 'menu_order'
 	};
@@ -220,6 +227,11 @@
 		var params = new URLSearchParams();
 		params.set('page', page || 1);
 		params.set('orderby', state.orderby || 'menu_order');
+		if (archiveContext.taxonomy && archiveContext.term) {
+			params.set('context_taxonomy', archiveContext.taxonomy);
+			params.set('context_term', archiveContext.term);
+		}
+		if (archiveContext.search) params.set('search', archiveContext.search);
 
 		if (!filterForm) {
 			return params;
@@ -234,7 +246,7 @@
 				return;
 			}
 
-			if (key === 'categories[]') {
+			if (key === 'dk_categories[]') {
 				categories.push(value);
 			} else if (key === 'min_price' || key === 'max_price') {
 				params.set(key, value);
@@ -250,7 +262,7 @@
 		});
 
 		if (categories.length) {
-			params.set('categories', categories.join(','));
+			params.set('dk_categories', categories.join(','));
 		}
 
 		Object.keys(attributes).forEach(function (taxonomy) {
@@ -260,18 +272,48 @@
 		return params;
 	}
 
-	function fetchShop(page, scroll) {
+	function restoreShopControls() {
+		var params = new URL(window.location.href).searchParams;
+		state.orderby = params.get('orderby') || 'menu_order';
+		if (orderSelect) orderSelect.value = state.orderby;
+		if (!filterForm) return;
+		Array.from(filterForm.elements).forEach(function (control) {
+			if (control.name === 'min_price' || control.name === 'max_price') control.value = params.get(control.name) || '';
+			if (control.type !== 'checkbox') return;
+			var key = control.name === 'dk_categories[]' ? 'dk_categories' : control.name.replace(/\[\]$/, '');
+			var values = (params.get(key) || '').split(',');
+			control.checked = values.indexOf(control.value) !== -1 || params.getAll(control.name).indexOf(control.value) !== -1;
+		});
+	}
+	function updateShopUrl(params) {
+		var url = new URL(window.location.href);
+		Array.from(url.searchParams.keys()).forEach(function (key) {
+			if (['dk_categories', 'dk_categories[]', 'min_price', 'max_price', 'on_sale', 'in_stock', 'orderby', 'paged'].indexOf(key) !== -1 || key.indexOf('attrs[') === 0) url.searchParams.delete(key);
+		});
+		params.forEach(function (value, key) {
+			if (key === 'page') { if (Number(value) > 1) url.searchParams.set('paged', value); }
+			else if (key !== 'search' && key !== 'context_taxonomy' && key !== 'context_term') url.searchParams.set(key, value);
+		});
+		if (url.href !== window.location.href) window.history.pushState({ dotkalaShop: true }, '', url);
+	}
+	function fetchShop(page, scroll, preserveHistory) {
 		if (!results) {
 			return;
 		}
 
 		results.classList.add('is-loading');
+		if (shopRequest) shopRequest.abort();
+		var request = new AbortController();
+		shopRequest = request;
+		var params = buildParams(page);
 
-		fetch(D.restUrl('shop') + '?' + buildParams(page).toString(), { credentials: 'same-origin' })
+		fetch(D.restUrl('shop') + '?' + params.toString(), { credentials: 'same-origin', signal: request.signal })
 			.then(function (response) {
+				if (!response.ok) throw new Error('Shop request failed');
 				return response.json();
 			})
 			.then(function (payload) {
+				if (shopRequest !== request) return;
 				results.innerHTML = (payload.html || '') + (payload.pagination || '');
 
 				var counter = qs('[data-dk-found]');
@@ -281,12 +323,14 @@
 
 				D.applyView();
 				results.classList.remove('is-loading');
+				if (!preserveHistory) updateShopUrl(params);
 
 				if (scroll) {
 					results.scrollIntoView({ behavior: 'smooth', block: 'start' });
 				}
 			})
-			.catch(function () {
+			.catch(function (error) {
+				if (error.name === 'AbortError' || shopRequest !== request) return;
 				results.classList.remove('is-loading');
 				D.notify(strings.error || 'Something went wrong.', 'error');
 			});
@@ -299,10 +343,17 @@
 			closeFilters();
 		});
 
-		on(filterForm, 'reset', function () {
-			window.setTimeout(function () {
-				fetchShop(1, true);
-			}, 0);
+		on(filterForm, 'reset', function (event) {
+			event.preventDefault();
+			Array.from(filterForm.elements).forEach(function (control) {
+				if (control.type === 'checkbox') control.checked = false;
+				if (control.name === 'min_price' || control.name === 'max_price') control.value = '';
+			});
+			fetchShop(1, true);
+		});
+		on(window, 'popstate', function () {
+			restoreShopControls();
+			fetchShop(Number(new URL(window.location.href).searchParams.get('paged')) || 1, false, true);
 		});
 
 		on(orderSelect, 'change', function () {

@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="dk-search-overlay" id="dk-search-overlay" aria-hidden="true">
 	<div class="dk-search-overlay__backdrop" data-dk-close-search></div>
-	<div class="dk-search-overlay__panel" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Search', 'dotkala' ); ?>">
+	<div class="dk-search-overlay__panel" role="dialog" aria-modal="true" tabindex="-1" aria-label="<?php esc_attr_e( 'Search', 'dotkala' ); ?>">
 		<div class="container">
 			<button type="button" class="dk-search-overlay__close" data-dk-close-search aria-label="<?php esc_attr_e( 'Close search', 'dotkala' ); ?>">
 				<?php echo dotkala_icon( 'close' ); ?>

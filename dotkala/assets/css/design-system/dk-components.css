@@ -1,0 +1,180 @@
+/* Dotkala controls, using Sorkhab dimensions, semantic colors and interaction states. */
+.dk-admin :is(input[type="text"], input[type="password"], input[type="url"], input[type="number"], input[type="search"], input[type="email"], select, textarea) {
+ appearance: none; box-sizing: border-box; min-width: 0; max-width: 100%;
+ min-height: var(--dkds-input-height); height: var(--dkds-input-height); margin: 0;
+ padding: var(--dkds-input-padding); border: 1px solid var(--st-neutral-t1-4-default);
+ border-radius: var(--dkds-radius-md); background: var(--bg-neutral-t1-1-default);
+ color: var(--fg-neutral-t1-2-default); font-family: var(--dkds-font-family);
+ font-size: 14px; font-weight: 325; line-height: 20px; letter-spacing: -.28px;
+ box-shadow: none; outline: none;
+ transition: border-color 150ms ease, background-color 150ms ease;
+}
+.dk-admin textarea {
+ height: auto; min-height: 120px; padding: 12px 13px; resize: vertical;
+}
+.dk-admin :is(input, textarea)::placeholder { color: var(--fg-neutral-t1-3-default); opacity: 1; }
+.dk-admin :is(input, textarea, select):hover:not(:disabled) { border-color: var(--st-neutral-t1-4-hover); }
+.dk-admin :is(input, textarea, select):focus {
+ border-color: var(--st-neutral-t1-4-focus); box-shadow: none;
+}
+.dk-admin :is(input, textarea, select):focus-visible {
+ outline: 2px solid var(--st-neutral-focus); outline-offset: 2px;
+}
+.dk-admin :is(input, textarea, select)[aria-invalid="true"] {
+ border-color: var(--st-error-t1-1-default); box-shadow: 0 0 0 1px var(--st-error-t1-1-default);
+}
+.dk-admin :is(input, textarea, select):disabled {
+ color: var(--fg-neutral-t1-1-disabled); border-color: var(--st-neutral-t1-4-default); cursor: not-allowed;
+}
+.dk-admin :is(input, textarea)[readonly] { background-color: var(--bg-neutral-t1-2-default); }
+/* Native fallback remains usable before JavaScript and on unsupported browsers. */
+.dk-admin select {
+ padding-inline: 12px 36px; text-align: start; cursor: pointer;
+ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' viewBox='0 0 20 20'%3E%3Cpath d='m5 7.5 5 5 5-5' stroke='%237f7f7f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat: no-repeat; background-position: left 10px center;
+}
+.dk-admin[dir="ltr"] select { background-position: right 10px center; }
+.dk-admin select.dkds-select-native { display: none !important; }
+.dk-admin .dkds-select-control {
+ position: relative; width: 100%; max-width: 560px; min-width: 0; text-align: start;
+}
+.dk-admin .dkds-select-control[hidden], .dkds-select-popup[hidden] { display: none !important; }
+.dk-admin .dkds-model-input:not([hidden]) + .dkds-select-control { margin-block-start: 8px; }
+.dk-admin button.dkds-select-trigger {
+ display: flex; align-items: center; gap: 8px; width: 100%; height: 40px; min-height: 40px;
+ padding: 0 11px; margin: 0; border: 1px solid var(--st-neutral-t1-4-default);
+ border-radius: 8px; background: var(--bg-neutral-t1-1-default); color: var(--fg-neutral-t1-1-default);
+ font: 325 14px/20px var(--dkds-font-family); text-align: start; cursor: pointer; box-shadow: none; transform: none;
+}
+.dk-admin button.dkds-select-trigger:hover:not(:disabled),
+.dk-admin button.dkds-select-trigger[aria-expanded="true"] {
+ background: var(--bg-neutral-t1-1-hover); border-color: var(--st-neutral-t1-4-hover);
+}
+.dk-admin button.dkds-select-trigger:disabled { color: var(--fg-neutral-t1-1-disabled); cursor: not-allowed; }
+.dk-admin button.dkds-select-trigger[aria-invalid="true"] { border-color: var(--st-error-t1-1-default); }
+.dkds-select-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+.dkds-select-chevron { width: 20px; height: 20px; flex: 0 0 20px; color: var(--fg-neutral-t1-3-default); transition: transform 150ms ease; }
+[aria-expanded="true"] .dkds-select-chevron { transform: rotate(180deg); }
+.dkds-select-popup {
+ position: fixed; z-index: 100100; padding: 8px; margin: 0; min-width: 120px;
+ border: 1px solid var(--st-neutral-t1-5-default); border-radius: 12px;
+ background: var(--bg-neutral-t1-1-default); box-shadow: var(--dkds-shadow-md);
+ max-width: calc(100vw - 16px); overflow: hidden;
+}
+.dkds-select-popup .dkds-select-search {
+ display: block; width: 100%; height: 36px; margin: 0 0 8px; padding: 0 10px;
+ border: 1px solid var(--st-neutral-t1-4-default); border-radius: 8px;
+ background: var(--bg-neutral-t1-1-default); color: var(--fg-neutral-t1-1-default);
+ font: 325 14px/20px var(--dkds-font-family); outline: none; box-shadow: none;
+}
+.dkds-select-popup .dkds-select-search:focus-visible { outline: 2px solid var(--st-neutral-focus); outline-offset: -2px; }
+.dkds-select-popup .dkds-select-options { list-style: none; padding: 0; margin: 0; max-height: 240px; overflow-y: auto; overscroll-behavior: contain; }
+.dkds-select-popup .dkds-select-option {
+ display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 8px; margin: 0 0 2px;
+ border: 0; border-radius: 8px; font: 325 14px/20px var(--dkds-font-family);
+ color: var(--fg-neutral-t1-1-default); cursor: pointer; overflow-wrap: anywhere;
+}
+.dkds-select-popup .dkds-select-option:hover, .dkds-select-popup .dkds-select-option.is-active { background: var(--bg-neutral-t1-1-hover); }
+.dkds-select-popup .dkds-select-option:active { background: var(--bg-neutral-t1-1-active); }
+.dkds-select-popup .dkds-select-option[aria-selected="true"]::after { content: ''; width:20px; height:20px; flex:0 0 20px; margin-inline-start:auto; background:var(--dkds-accent); mask:url('../../icons/Messages,%20Coversation/check-read.svg') center/contain no-repeat; -webkit-mask:url('../../icons/Messages,%20Coversation/check-read.svg') center/contain no-repeat; }
+.dkds-select-popup .dkds-select-option[aria-disabled="true"] { color: var(--fg-neutral-t1-1-disabled); cursor: not-allowed; }
+.dkds-select-popup .dkds-select-empty { padding: 12px; color: var(--fg-neutral-t1-3-default); }
+.dkds-select-popup [hidden] { display: none !important; }
+/* Button hierarchy: primary / secondary / tertiary / ghost / destructive. */
+.dk-admin :is(button.pseo-btn, button.dkds-btn, a.dkds-btn, input[type="submit"], .button, .dkds-density-toggle, .dkds-catalog-refresh) {
+ display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+ min-height: 40px; height: 40px; min-width: 72px; padding: 0 16px; margin: 0;
+ border: 1px solid var(--st-neutral-t1-4-default); border-radius: 12px;
+ background: var(--bg-neutral-t1-1-default); color: var(--fg-neutral-t1-2-default);
+ font: 450 14px/20px var(--dkds-font-family); white-space: nowrap;
+ box-shadow: none; text-shadow: none; text-decoration: none; transform: none; cursor: pointer;
+ transition: background-color 150ms ease, border-color 150ms ease;
+}
+.dk-admin :is(button.pseo-btn, button.dkds-btn, a.dkds-btn, input[type="submit"], .button, .dkds-density-toggle, .dkds-catalog-refresh):hover:not(:disabled) {
+ background-color: var(--bg-neutral-t1-1-hover); border-color: var(--st-neutral-t1-4-hover); transform: none; box-shadow: none;
+}
+.dk-admin :is(.btn-primary, .btn-magic, .btn-generate, .btn-save, .dkds-btn--primary, input[type="submit"], .button-primary) {
+ background: var(--bg-primary-t3-1-default) !important; border-color: transparent !important; color: var(--fg-neutral-t3-0-default) !important;
+}
+.dk-admin :is(.btn-primary, .btn-magic, .btn-generate, .btn-save, .dkds-btn--primary, input[type="submit"], .button-primary):hover:not(:disabled) {
+ background: var(--bg-primary-t3-1-hover) !important; outline: 2px solid var(--st-primary-t1-2-default); outline-offset: 0;
+}
+.dk-admin :is(.btn-primary, .btn-magic, .btn-generate, .btn-save, .dkds-btn--primary, input[type="submit"], .button-primary):active:not(:disabled) {
+ background: var(--bg-primary-t3-1-active) !important;
+}
+.dk-admin .dkds-btn--secondary { background: var(--bg-neutral-t3-0-default); border-color: transparent; color: #fff; }
+.dk-admin :is(.dkds-btn--danger, .dkds-bulk-clear-btn) { color: var(--st-error-t1-1-default); border-color: var(--st-error-t1-1-default); }
+.dk-admin :is(.dkds-btn--danger, .dkds-bulk-clear-btn):hover:not(:disabled) { background: var(--dkds-color-danger-light); }
+.dk-admin button:is(.dkds-btn--sm, .dkds-density-toggle, .dkds-catalog-refresh) { height: 32px; min-height: 32px; border-radius: 8px; }
+.dk-admin button.dkds-density-toggle[aria-pressed="true"] {
+ background: var(--dkds-color-primary-light); color: var(--dkds-accent-hover); border-color: var(--dkds-accent);
+}
+.dk-admin :is(.btn-primary, .btn-magic, .btn-generate, .btn-save, .dkds-btn--primary) .dkds-icon-img {
+ filter: brightness(0) invert(1);
+}
+.dk-admin :is(button, a.dkds-btn, input[type="submit"]):focus-visible {
+ outline: 2px solid var(--st-neutral-focus); outline-offset: 2px; box-shadow: none;
+}
+.dk-admin :is(button, input[type="submit"]):disabled {
+ opacity: 1; cursor: not-allowed; color: var(--fg-neutral-t1-1-disabled); border-color: var(--st-neutral-t1-4-default);
+}
+.dk-admin :is(.btn-primary, .btn-magic, .btn-generate, .btn-save, .dkds-btn--primary, input[type="submit"]):disabled {
+ background: var(--bg-primary-t3-1-disabled) !important; color: var(--fg-neutral-t3-0-default) !important;
+}
+.dk-admin :is(.dkds-ico, .dkds-icon-img) { width: 20px; height: 20px; flex-shrink: 0; }
+/* Checkbox uses the native input for keyboard, form and assistive technology support. */
+.dk-admin input[type="checkbox"]:not([role="switch"]) {
+ appearance: none; display: inline-block; vertical-align: middle; flex: 0 0 16px;
+ width: 16px; height: 16px; min-width: 16px; min-height: 16px; margin: 0; padding: 0;
+ border: 2px solid var(--st-neutral-t1-2-default); border-radius: 4px;
+ background: var(--bg-neutral-t1-1-default) center/12px no-repeat; box-shadow: none; cursor: pointer;
+}
+.dk-admin input[type="checkbox"]:not([role="switch"])::before { content: none; }
+.dk-admin input[type="checkbox"]:not([role="switch"]):checked,
+.dk-admin input[type="checkbox"]:not([role="switch"]):indeterminate {
+ border-color: transparent; background-color: var(--bg-primary-t3-1-default);
+ background-image: none;
+}
+.dk-admin input[type="checkbox"]:not([role="switch"]):checked::before,
+.dk-admin input[type="checkbox"]:not([role="switch"]):indeterminate::before {
+ content:''; display:block; width:12px; height:12px; margin:0; float:none; transform:none;
+ background:var(--fg-neutral-t3-0-default);
+ mask:url('../../icons/Messages,%20Coversation/check-read.svg') center/contain no-repeat;
+ -webkit-mask:url('../../icons/Messages,%20Coversation/check-read.svg') center/contain no-repeat;
+}
+.dk-admin input[type="checkbox"]:not([role="switch"]):indeterminate::before {
+ mask-image:url('../../icons/Essentional,%20UI/minus.svg');
+ -webkit-mask-image:url('../../icons/Essentional,%20UI/minus.svg');
+}
+.dk-admin input[type="checkbox"]:not([role="switch"]):hover:not(:disabled) { box-shadow: 0 0 0 2px var(--st-neutral-t1-4-default); }
+.dk-admin input[type="checkbox"]:not([role="switch"]):checked:hover:not(:disabled) { background-color: var(--bg-primary-t3-1-hover); box-shadow: 0 0 0 2px var(--st-primary-t1-2-default); }
+.dk-admin input[type="checkbox"]:disabled { border-color: var(--st-neutral-t1-4-default); cursor: not-allowed; }
+.dk-admin input[type="checkbox"]:checked:disabled { background-color: var(--bg-primary-t3-1-disabled); }
+/* Sorkhab switch: 40 x 20 track, 12px thumb and logical RTL direction. */
+.dk-admin .dk-toggle-switch { position: relative; display: inline-flex; width: 40px; height: 20px; flex: 0 0 40px; cursor: pointer; }
+.dk-admin .dk-toggle-switch input[role="switch"] {
+ position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; z-index: 1; cursor: inherit;
+}
+.dk-admin .dk-toggle-switch__track {
+ position: relative; display: block; inset: auto; width: 40px; height: 20px;
+ border: 1px solid var(--st-neutral-t1-2-default); border-radius: 20px; background: var(--bg-neutral-t1-1-default); transition: background-color 150ms ease;
+}
+.dk-admin .dk-toggle-switch__track::before {
+ content: ''; position: absolute; width: 12px; height: 12px; inset: auto; inset-block-start: 3px; inset-inline-start: 4px;
+ border-radius: 50%; background: var(--fg-neutral-t1-3-default); box-shadow: none;
+ transform: none; transition: inset-inline-start 150ms ease, background-color 150ms ease;
+}
+.dk-admin .dk-toggle-switch input:checked + .dk-toggle-switch__track { background: var(--bg-primary-t3-1-default); border-color: transparent; }
+.dk-admin .dk-toggle-switch input:checked + .dk-toggle-switch__track::before { inset-inline-start: 22px; transform: none; background: var(--fg-neutral-t3-0-default); }
+.dk-admin .dk-toggle-switch input:focus-visible + .dk-toggle-switch__track { outline: 2px solid var(--st-neutral-focus); outline-offset: 2px; }
+.dk-admin .dk-toggle-switch input:disabled + .dk-toggle-switch__track { border-color: var(--st-neutral-t1-4-default); cursor: not-allowed; }
+.dk-admin .dk-toggle-switch input:checked:disabled + .dk-toggle-switch__track { background: var(--bg-primary-t3-1-disabled); }
+
+.dk-admin input[type="radio"] {
+ appearance: none; width: 16px; height: 16px; min-height: 16px; margin: 0;
+ border: 2px solid var(--st-neutral-t1-2-default); border-radius: 50%; background: var(--dkds-surface); box-shadow: none;
+}
+.dk-admin input[type="radio"]::before { content: none; }
+.dk-admin input[type="radio"]:checked {
+ border-color: var(--dkds-accent); background: radial-gradient(circle, var(--dkds-accent) 0 3px, transparent 3.5px);
+}

@@ -1,0 +1,13 @@
+{
+    "persian_digits": true,
+    "arabic_digits": true,
+    "normal_phone": true,
+    "missing_rejected": true,
+    "stored_as_hash": true,
+    "incorrect_rejected": true,
+    "correct_accepted": true,
+    "replay_rejected": true,
+    "attempt_limit_preserved": true,
+    "expired_rejected": true,
+    "passed": true
+}

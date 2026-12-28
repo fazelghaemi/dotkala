@@ -66,6 +66,13 @@
     iconSearch.focus();
   });
   iconDialog.querySelector('.sn-icon-close').addEventListener('click', () => iconDialog.close());
+  iconDialog.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      iconDialog.close();
+    }
+  });
   iconDialog.addEventListener('click', event => {
     const option = event.target.closest('.sn-icon-option');
     if (!option || !iconField) return;

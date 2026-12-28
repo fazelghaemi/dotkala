@@ -21,7 +21,7 @@ class Dotkala_Elementor_Product_Collection_Widget extends Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'eicon-products';
+		return 'dk-eicon dk-eicon-cart';
 	}
 
 	public function get_categories() {
@@ -163,6 +163,7 @@ class Dotkala_Elementor_Product_Collection_Widget extends Widget_Base {
 				),
 			)
 		);
+		$this->add_control( 'card_style', array( 'label' => __( 'طراحی کارت محصول', 'dotkala' ), 'type' => Controls_Manager::SELECT, 'options' => array( '' => __( 'پیش‌فرض قالب', 'dotkala' ) ) + dotkala_card_style_choices(), 'default' => '' ) );
 		$this->add_responsive_control(
 			'gap',
 			array(
@@ -299,7 +300,7 @@ class Dotkala_Elementor_Product_Collection_Widget extends Widget_Base {
 				</header>
 			<?php endif; ?>
 			<ul class="products dk-products dk-e-products__grid" <?php echo ! empty( $settings['heading'] ) ? 'aria-labelledby="' . esc_attr( $heading_id ) . '"' : ''; ?>>
-				<?php dotkala_elementor_render_product_cards( $products, $columns ); ?>
+				<?php dotkala_elementor_render_product_cards( $products, $columns, $settings['card_style'] ?? '' ); ?>
 			</ul>
 		</section>
 		<?php

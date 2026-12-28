@@ -35,7 +35,8 @@ function dotkala_rest_nonce_check( $request ) {
  * @return int[]
  */
 function dotkala_rest_parse_ids( $value, $limit = 50 ) {
-	$ids = array_filter( array_map( 'absint', explode( ',', (string) $value ) ) );
+	$values = is_array( $value ) ? $value : explode( ',', is_scalar( $value ) ? (string) $value : '' );
+	$ids = array_filter( array_map( 'absint', array_filter( $values, 'is_scalar' ) ) );
 
 	return array_slice( array_values( array_unique( $ids ) ), 0, $limit );
 }
@@ -63,7 +64,7 @@ function dotkala_rest_require_woocommerce() {
  * @param WP_REST_Request $request Request.
  * @return WP_Query|WP_Error
  */
-function dotkala_rest_shop_query( $request ) {
+function dotkala_shop_query_args( $request ) {
 	$woocommerce = dotkala_rest_require_woocommerce();
 	if ( is_wp_error( $woocommerce ) ) {
 		return $woocommerce;
@@ -78,16 +79,30 @@ function dotkala_rest_shop_query( $request ) {
 	$on_sale    = array();
 
 	$visibility = wc_get_product_visibility_term_ids();
-	if ( ! empty( $visibility['exclude-from-catalog'] ) ) {
+	$search = sanitize_text_field( (string) $request->get_param( 'search' ) );
+	$visibility_key = $search ? 'exclude-from-search' : 'exclude-from-catalog';
+	if ( ! empty( $visibility[ $visibility_key ] ) ) {
 		$tax_query[] = array(
 			'taxonomy' => 'product_visibility',
 			'field'    => 'term_taxonomy_id',
-			'terms'    => array( $visibility['exclude-from-catalog'] ),
+			'terms'    => array( $visibility[ $visibility_key ] ),
 			'operator' => 'NOT IN',
 		);
 	}
+	if ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) && ! empty( $visibility['outofstock'] ) ) {
+		$tax_query[] = array( 'taxonomy' => 'product_visibility', 'field' => 'term_taxonomy_id', 'terms' => array( $visibility['outofstock'] ), 'operator' => 'NOT IN' );
+	}
+	$context_taxonomy = sanitize_key( (string) $request->get_param( 'context_taxonomy' ) );
+	$context_term = absint( $request->get_param( 'context_term' ) );
+	if ( $context_taxonomy || $context_term ) {
+		$taxonomy = get_taxonomy( $context_taxonomy );
+		if ( ! $taxonomy || ! is_object_in_taxonomy( 'product', $context_taxonomy ) || ( ! $taxonomy->public && 0 !== strpos( $context_taxonomy, 'pa_' ) ) || in_array( $context_taxonomy, array( 'product_visibility', 'product_type' ), true ) || ! $context_term || ! term_exists( $context_term, $context_taxonomy ) ) {
+			return new WP_Error( 'dotkala_invalid_archive_context', __( 'Invalid product archive context.', 'dotkala' ), array( 'status' => 400 ) );
+		}
+		$tax_query[] = array( 'taxonomy' => $context_taxonomy, 'field' => 'term_id', 'terms' => array( $context_term ), 'include_children' => true );
+	}
 
-	$categories = array_filter( array_map( 'absint', explode( ',', (string) $request->get_param( 'categories' ) ) ) );
+	$categories = dotkala_rest_parse_ids( $request->get_param( 'dk_categories' ) ?? $request->get_param( 'categories' ) );
 	if ( $categories ) {
 		$tax_query[] = array(
 			'taxonomy'         => 'product_cat',
@@ -97,7 +112,7 @@ function dotkala_rest_shop_query( $request ) {
 		);
 	}
 
-	$tags = array_filter( array_map( 'absint', explode( ',', (string) $request->get_param( 'tags' ) ) ) );
+	$tags = dotkala_rest_parse_ids( $request->get_param( 'tags' ) );
 	if ( $tags ) {
 		$tax_query[] = array(
 			'taxonomy' => 'product_tag',
@@ -113,7 +128,8 @@ function dotkala_rest_shop_query( $request ) {
 			if ( 0 !== strpos( $taxonomy, 'pa_' ) || ! taxonomy_exists( $taxonomy ) ) {
 				continue;
 			}
-			$slug_list = array_filter( array_map( 'sanitize_title', explode( ',', (string) $slugs ) ) );
+			$slug_values = is_array( $slugs ) ? $slugs : explode( ',', is_scalar( $slugs ) ? (string) $slugs : '' );
+			$slug_list = array_filter( array_map( 'sanitize_title', array_filter( $slug_values, 'is_scalar' ) ) );
 			if ( $slug_list ) {
 				$tax_query[] = array(
 					'taxonomy' => $taxonomy,
@@ -178,7 +194,6 @@ function dotkala_rest_shop_query( $request ) {
 		'meta_query'          => $meta_query, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 	);
 
-	$search = sanitize_text_field( (string) $request->get_param( 'search' ) );
 	if ( $search ) {
 		$args['s'] = $search;
 	}
@@ -221,7 +236,12 @@ function dotkala_rest_shop_query( $request ) {
 			$args['order']   = 'ASC';
 	}
 
-	return new WP_Query( $args );
+	return $args;
+}
+
+function dotkala_rest_shop_query( $request ) {
+	$args = dotkala_shop_query_args( $request );
+	return is_wp_error( $args ) ? $args : new WP_Query( $args );
 }
 
 /* -------------------------------------------------------------------------
@@ -243,9 +263,12 @@ function dotkala_register_rest_routes() {
 			'permission_callback' => '__return_true',
 			'args'                => array(
 				'page'      => array( 'sanitize_callback' => 'absint' ),
+				'context_taxonomy' => array( 'sanitize_callback' => 'sanitize_key' ),
+				'context_term' => array( 'sanitize_callback' => 'absint' ),
 				'per_page'  => array( 'sanitize_callback' => 'absint' ),
 				'orderby'   => array( 'sanitize_callback' => 'sanitize_text_field' ),
 				'categories' => array( 'sanitize_callback' => 'sanitize_text_field' ),
+				'dk_categories' => array( 'sanitize_callback' => 'sanitize_text_field' ),
 				'tags'      => array( 'sanitize_callback' => 'sanitize_text_field' ),
 				'min_price' => array( 'sanitize_callback' => 'sanitize_text_field' ),
 				'max_price' => array( 'sanitize_callback' => 'sanitize_text_field' ),
@@ -361,11 +384,22 @@ function dotkala_rest_shop( WP_REST_Request $request ) {
 		return $query;
 	}
 
+	$previous_query = $GLOBALS['wp_query'] ?? null;
+	$previous_post = $GLOBALS['post'] ?? null;
+	$previous_product = $GLOBALS['product'] ?? null;
+	$GLOBALS['wp_query'] = $query;
 	ob_start();
-	dotkala_render_products_loop( $query, dotkala_loop_columns() );
-	$html = ob_get_clean();
+	try {
+		// Product visibility uses is_search(); REST rendering needs this query's context.
+		dotkala_render_products_loop( $query, dotkala_loop_columns() );
+	} finally {
+		$html = ob_get_clean();
+		$GLOBALS['wp_query'] = $previous_query;
+		if ( $previous_post instanceof WP_Post ) { $GLOBALS['post'] = $previous_post; setup_postdata( $previous_post ); } else { unset( $GLOBALS['post'] ); }
+		if ( null !== $previous_product ) { $GLOBALS['product'] = $previous_product; } else { unset( $GLOBALS['product'] ); }
+	}
 
-	$pagination = dotkala_shop_pagination_html( (int) $query->max_num_pages, max( 1, (int) $request->get_param( 'page' ) ) );
+	$pagination = dotkala_shop_pagination_html( (int) $query->max_num_pages, max( 1, (int) $request->get_param( 'page' ) ), array( 'taxonomy' => sanitize_key( (string) $request->get_param( 'context_taxonomy' ) ), 'term' => absint( $request->get_param( 'context_term' ) ), 'search' => sanitize_text_field( (string) $request->get_param( 'search' ) ) ) );
 
 	return new WP_REST_Response(
 		array(

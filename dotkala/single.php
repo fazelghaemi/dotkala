@@ -9,6 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 
 get_header();
+if ( have_posts() ) {
+	the_post();
+	if ( dotkala_render_builder_location( 'post' ) ) { get_footer(); return; }
+	rewind_posts();
+}
 ?>
 <div class="dk-page-head dk-page-head--post">
 	<div class="container">

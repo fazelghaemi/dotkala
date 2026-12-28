@@ -1,0 +1,47 @@
+/* Local font files mirror the Sorkhab reference; no runtime font CDN requests. */
+@font-face {
+ font-family: 'YekanBakh'; src: url('../../font/yekanbakh-no-en-vf.woff2') format('woff2');
+ font-weight: 100 900; font-style: normal; font-display: swap;
+ unicode-range: U+0000-002F, U+003A-10FFFF;
+}
+@font-face {
+ font-family: 'Inter'; src: url('../../font/inter-latin-variable.woff2') format('woff2');
+ font-weight: 100 900; font-style: normal; font-display: swap;
+ unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+.dk-admin, .dk-storefront, .dk-editor, .dkds-select-popup {
+ font-family: var(--dkds-font-family);
+ font-size: var(--dkds-text-base);
+ font-weight: var(--dkds-font-normal);
+ line-height: var(--dkds-leading-normal);
+ color: var(--dkds-color-text);
+ -webkit-font-smoothing: antialiased;
+ text-rendering: optimizeLegibility;
+}
+:is(.dk-admin, .dk-storefront, .dk-editor, .dkds-select-popup) *,
+:is(.dk-admin, .dk-storefront, .dk-editor, .dkds-select-popup) *::before,
+:is(.dk-admin, .dk-storefront, .dk-editor, .dkds-select-popup) *::after { box-sizing: border-box; }
+:is(.dk-admin, .dk-storefront, .dk-editor) :is(input, textarea, select, button, a, label, th, td) {
+ font-family: var(--dkds-font-family);
+ letter-spacing: -.28px;
+}
+:is(.dk-admin, .dk-storefront) :is(h1, h2, h3, h4) {
+ font-family: var(--dkds-font-family); color: var(--dkds-color-text); font-weight: 600; line-height: 1.5;
+}
+:is(.dk-admin, .dk-storefront) :is(code, pre, kbd, .dkds-code) { font-family: var(--dkds-font-mono); }
+:is(.dk-admin) a { color: var(--dkds-accent); }
+:is(.dk-admin) a:hover { color: var(--dkds-accent-hover); }
+:is(.dk-admin, .dk-storefront, .dkds-select-popup) :focus-visible {
+ outline: 2px solid var(--st-neutral-focus); outline-offset: 2px; box-shadow: none;
+}
+:is(.dk-admin, .dk-storefront) ::selection { background: var(--st-primary-t1-2-default); color: var(--dkds-text); }
+@media (prefers-reduced-motion: reduce) {
+ :is(.dk-admin, .dk-storefront, .dkds-select-popup) *,
+ :is(.dk-admin, .dk-storefront, .dkds-select-popup) *::before,
+ :is(.dk-admin, .dk-storefront, .dkds-select-popup) *::after {
+  animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important;
+ }
+}
+
+.dk-storefront { color:var(--dk-text); font-family:var(--dk-font); }
+.dk-storefront :is(h1,h2,h3,h4) { color:var(--dk-text); }

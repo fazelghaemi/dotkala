@@ -58,6 +58,7 @@ class ReadySMS_Elementor_Login_Widget extends Widget_Base {
             'glass'    => __('۵. شیشه‌ای (Glass)', 'readysms'),
             'dark'     => __('۶. تیره (Dark)', 'readysms'),
             'split'    => __('۷. دو ستونه (Split)', 'readysms'),
+            'bakala'   => __('۸. باکالا — مطابق مرجع', 'readysms'),
         ];
     }
 
@@ -458,6 +459,10 @@ class ReadySMS_Elementor_Login_Widget extends Widget_Base {
 
     protected function render() {
         $settings = $this->get_settings_for_display();
+		if ( 'bakala' === ( $settings['form_style'] ?? '' ) ) {
+			echo readysms_login_form_shortcode( array( 'style' => 'bakala', 'redirect_to' => $settings['redirect_to'] ?? '', 'show_sms' => $settings['show_sms'] ?? 'yes', 'show_google' => $settings['show_google'] ?? 'no' ) );
+			return;
+		}
 
         // Logged-in state: show a friendly message (matches shortcode behaviour).
         if (is_user_logged_in()) {

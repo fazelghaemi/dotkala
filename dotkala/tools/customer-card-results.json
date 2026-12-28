@@ -1,0 +1,178 @@
+{
+  "account": [
+    {
+      "width": 1440,
+      "stats": [
+        "3",
+        "2",
+        "1"
+      ],
+      "orders": 3,
+      "overflow": false,
+      "profile": "نیما — حساب نمونه",
+      "navDisplay": "flex",
+      "navHeight": 56,
+      "layoutWidth": 1316
+    },
+    {
+      "width": 390,
+      "stats": [
+        "3",
+        "2",
+        "1"
+      ],
+      "orders": 3,
+      "overflow": false,
+      "profile": "نیما — حساب نمونه",
+      "navDisplay": "flex",
+      "navHeight": 50,
+      "layoutWidth": 358
+    }
+  ],
+  "cards": [
+    {
+      "width": 1440,
+      "styles": [
+        "marketplace",
+        "minimal",
+        "outline",
+        "editorial",
+        "compact",
+        "horizontal"
+      ],
+      "cards": 24,
+      "overflow": false,
+      "brokenImages": 0,
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "styles": [
+        "marketplace",
+        "minimal",
+        "outline",
+        "editorial",
+        "compact",
+        "horizontal"
+      ],
+      "cards": 24,
+      "overflow": false,
+      "brokenImages": 0,
+      "clipped": []
+    }
+  ],
+  "errors": [],
+  "gallery": "http://localhost/ifusion/%da%af%d8%a7%d9%84%d8%b1%db%8c-%d8%b7%d8%b1%d8%a7%d8%ad%db%8c-%da%a9%d8%a7%d8%b1%d8%aa%d9%87%d8%a7%db%8c-%d9%85%d8%ad%d8%b5%d9%88%d9%84/",
+  "headerOpened": true,
+  "headerClosed": true,
+  "addressLink": "http://localhost/ifusion/dotkala-account/edit-address/",
+  "addressVisible": true,
+  "orders": [
+    {
+      "width": 1440,
+      "count": 3,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "count": 3,
+      "overflow": false
+    }
+  ],
+  "completedFilter": true,
+  "walletLink": "http://localhost/ifusion/dotkala-account/my-wallet/",
+  "walletVisible": true,
+  "walletOverflow": false,
+  "wallet": [
+    {
+      "width": 1440,
+      "action": "dashboard",
+      "status": 200,
+      "overflow": false,
+      "balance": "250000",
+      "sampleVisible": true
+    },
+    {
+      "width": 1440,
+      "action": "add",
+      "status": 200,
+      "overflow": false,
+      "nonce": true
+    },
+    {
+      "width": 1440,
+      "action": "transfer",
+      "status": 200,
+      "overflow": false,
+      "nonce": true
+    },
+    {
+      "width": 1440,
+      "action": "statement",
+      "status": 200,
+      "overflow": false,
+      "statement": true
+    },
+    {
+      "width": 768,
+      "action": "dashboard",
+      "status": 200,
+      "overflow": false,
+      "balance": "250000",
+      "sampleVisible": true
+    },
+    {
+      "width": 768,
+      "action": "add",
+      "status": 200,
+      "overflow": false,
+      "nonce": true
+    },
+    {
+      "width": 768,
+      "action": "transfer",
+      "status": 200,
+      "overflow": false,
+      "nonce": true
+    },
+    {
+      "width": 768,
+      "action": "statement",
+      "status": 200,
+      "overflow": false,
+      "statement": true
+    },
+    {
+      "width": 390,
+      "action": "dashboard",
+      "status": 200,
+      "overflow": false,
+      "balance": "250000",
+      "sampleVisible": true
+    },
+    {
+      "width": 390,
+      "action": "add",
+      "status": 200,
+      "overflow": false,
+      "nonce": true
+    },
+    {
+      "width": 390,
+      "action": "transfer",
+      "status": 200,
+      "overflow": false,
+      "nonce": true
+    },
+    {
+      "width": 390,
+      "action": "statement",
+      "status": 200,
+      "overflow": false,
+      "statement": true
+    }
+  ],
+  "walletGuestPrivate": true,
+  "wishlist": "true",
+  "passed": true
+}

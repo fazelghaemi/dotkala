@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Dotkala select regression</title>
+<link rel="stylesheet" href="../assets/css/design-system/dk-variables.css">
+<link rel="stylesheet" href="../assets/css/design-system/dk-base.css">
+<link rel="stylesheet" href="../assets/css/design-system/dk-components.css">
+<div class="dk-admin"><form class="dk-admin-options">
+<label for="choice">انتخاب</label>
+<select id="choice" required aria-describedby="help"><option value="a">اول</option><option value="b" disabled>دوم</option><option value="c">سوم</option></select>
+<button id="after" type="button">Next</button>
+<label><input id="checkbox" type="checkbox"> Checkbox</label>
+</form></div><p id="help">Help</p><pre id="results">RUNNING</pre>
+<script>window.dotkalaDesignSystem={chevron:'../assets/icons/Arrows/alt-arrow-down.svg'};</script>
+<script src="../assets/js/design-system.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async function () {
+ const results=[];
+ const check=(condition,message)=>{if(!condition)throw new Error(message);results.push('PASS '+message);};
+ const tick=()=>new Promise(resolve=>setTimeout(resolve,30));
+ try {
+  const select=document.querySelector('select'), trigger=document.querySelector('[role=combobox]');
+  check(!!trigger,'control initializes');
+  check(trigger.getAttribute('aria-required')==='true','required semantics');
+  select.required=false;select.removeAttribute('aria-describedby');await tick();
+  check(!trigger.hasAttribute('aria-required')&&!trigger.hasAttribute('aria-describedby'),'removed semantics synchronized');
+  trigger.focus();trigger.click();
+  trigger.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
+  trigger.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+  check(select.value==='c','keyboard skips disabled option and updates native value');
+  select.options[2].textContent='تازه';await tick();
+  check(trigger.textContent.includes('تازه'),'option text changes synchronized');
+  trigger.click();document.querySelector('#after').focus();await tick();
+  check(trigger.getAttribute('aria-expanded')==='false','focus leaving closes popup');
+  const wrapper=select.parentElement,parent=wrapper.parentElement;
+  wrapper.remove();await tick();parent.prepend(wrapper);await tick();trigger.click();
+  check(document.getElementById(trigger.getAttribute('aria-controls')).isConnected,'popup restored after reattachment');
+  trigger.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  check(trigger.getAttribute('aria-expanded')==='false','Escape closes popup');
+  document.querySelector('form').reset();await tick();
+  check(select.value==='a'&&trigger.textContent.includes('اول'),'form reset synchronized');
+  check(document.querySelector('.dkds-select-chevron').style.mask.includes('assets/icons/'),'internal pack chevron');
+  const checkbox=document.getElementById('checkbox');checkbox.click();
+  check(checkbox.checked&&getComputedStyle(checkbox,'::before').maskImage.includes('assets/icons/'),'checked checkbox uses internal pack');
+  checkbox.indeterminate=true;
+  check(getComputedStyle(checkbox,'::before').maskImage.includes('minus.svg'),'indeterminate checkbox uses internal pack');
+  document.getElementById('results').textContent=results.join('\n')+'\nALL PASSED';
+ }catch(error){document.getElementById('results').textContent=results.join('\n')+'\nFAIL '+error.message;}
+});
+</script>

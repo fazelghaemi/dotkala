@@ -21,7 +21,7 @@ class Dotkala_Elementor_Hero_Widget extends Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'eicon-slideshow';
+		return 'dk-eicon dk-eicon-image';
 	}
 
 	public function get_categories() {
@@ -207,7 +207,7 @@ class Dotkala_Elementor_Hero_Widget extends Widget_Base {
 				'label'     => esc_html__( 'Background color', 'dotkala' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .dk-e-hero' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .dk-e-hero' => 'background: {{VALUE}};',
 				),
 			)
 		);

@@ -24,13 +24,7 @@
 	}
 
 	function icon(name) {
-		var paths = {
-			minus: '<path d="M5 12h14"/>',
-			plus: '<path d="M12 5v14M5 12h14"/>',
-			close: '<path d="M6 6l12 12M18 6 6 18"/>'
-		};
-
-		return '<svg class="dk-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[name] || '') + '</svg>';
+		return data.icons && data.icons[name] ? data.icons[name] : '';
 	}
 
 	/* ---------------------------------------------------------------
@@ -437,14 +431,30 @@
 	/* ---------------------------------------------------------------
 	 * Drawers
 	 * --------------------------------------------------------------- */
-	var lastFocus = null;
+	var dialogStack = [];
+
+	function beginDialog(element) {
+		if (!dialogStack.some(function (frame) { return frame.element === element; })) {
+			dialogStack.push({ element: element, returnFocus: document.activeElement });
+		}
+		document.body.classList.add('dk-no-scroll');
+	}
+
+	function endDialog(element) {
+		var index = dialogStack.findIndex(function (frame) { return frame.element === element; });
+		if (index < 0) return;
+		var wasTop = index === dialogStack.length - 1;
+		var frame = dialogStack.splice(index, 1)[0];
+		if (!dialogStack.length && !qs('.dk-shop-sidebar.is-open')) document.body.classList.remove('dk-no-scroll');
+		if (wasTop && frame.returnFocus && frame.returnFocus.isConnected) frame.returnFocus.focus();
+	}
 
 	function openDrawer(drawer) {
 		if (!drawer) {
 			return;
 		}
 
-		lastFocus = document.activeElement;
+		beginDialog(drawer);
 		drawer.classList.add('is-open');
 		drawer.setAttribute('aria-hidden', 'false');
 		document.body.classList.add('dk-no-scroll');
@@ -462,24 +472,17 @@
 	}
 
 	function closeDrawer(drawer) {
-		if (!drawer) {
+		if (!drawer || !drawer.classList.contains('is-open')) {
 			return;
 		}
 
 		drawer.classList.remove('is-open');
 		drawer.setAttribute('aria-hidden', 'true');
 
-		if (!qs('.dk-drawer.is-open')) {
-			document.body.classList.remove('dk-no-scroll');
-		}
-
-		qsa('[data-dk-cart-toggle]').forEach(function (button) {
+		qsa(drawer.id === 'dk-cart-drawer' ? '[data-dk-cart-toggle]' : '[data-dk-mobile-toggle]').forEach(function (button) {
 			button.setAttribute('aria-expanded', 'false');
 		});
-
-		if (lastFocus && typeof lastFocus.focus === 'function') {
-			lastFocus.focus();
-		}
+		endDialog(drawer);
 	}
 
 	on(document, 'click', function (event) {
@@ -529,6 +532,7 @@
 			return;
 		}
 
+		beginDialog(searchOverlay);
 		searchOverlay.classList.add('is-open');
 		searchOverlay.setAttribute('aria-hidden', 'false');
 		qsa('[data-dk-search-toggle]').forEach(function (button) {
@@ -536,14 +540,14 @@
 		});
 
 		window.setTimeout(function () {
-			if (searchInput) {
+			if (searchInput && searchOverlay.classList.contains('is-open')) {
 				searchInput.focus();
 			}
 		}, 60);
 	}
 
 	function closeSearch() {
-		if (!searchOverlay) {
+		if (!searchOverlay || !searchOverlay.classList.contains('is-open')) {
 			return;
 		}
 
@@ -552,6 +556,7 @@
 		qsa('[data-dk-search-toggle]').forEach(function (button) {
 			button.setAttribute('aria-expanded', 'false');
 		});
+		endDialog(searchOverlay);
 	}
 
 	on(document, 'click', function (event) {
@@ -570,6 +575,7 @@
 		searchInput.addEventListener('input', function () {
 			var term = searchInput.value.trim();
 			window.clearTimeout(searchTimer);
+			if (searchController) searchController.abort();
 
 			if (term.length < 2) {
 				searchResults.innerHTML = '';
@@ -592,6 +598,7 @@
 						return response.json();
 					})
 					.then(function (payload) {
+						if (searchInput.value.trim() !== term) return;
 						searchResults.innerHTML = payload.html || ('<p class="dk-search-results__empty">' + (strings.noResults || 'No matches found.') + '</p>');
 					})
 					.catch(function (error) {
@@ -634,14 +641,12 @@
 		return modal;
 	}
 
-	var modalFocus = null;
-
 	function openModal(html, options) {
 		var element = ensureModal();
 		var dialog = qs('.dk-modal__dialog', element);
 		qs('.dk-modal__content', element).innerHTML = html;
 
-		modalFocus = document.activeElement;
+		beginDialog(element);
 		element.classList.add('is-open');
 		element.setAttribute('aria-hidden', 'false');
 		document.body.classList.add('dk-no-scroll');
@@ -651,52 +656,58 @@
 	}
 
 	function closeModal() {
-		if (!modal) {
+		if (!modal || !modal.classList.contains('is-open')) {
 			return;
 		}
 
 		modal.classList.remove('is-open');
 		modal.setAttribute('aria-hidden', 'true');
-		document.body.classList.remove('dk-no-scroll');
 
 		if (typeof modal.dkOnClose === 'function') {
 			modal.dkOnClose();
 			modal.dkOnClose = null;
 		}
 
-		if (modalFocus && typeof modalFocus.focus === 'function') {
-			modalFocus.focus();
-		}
+		endDialog(modal);
 	}
 
 	on(document, 'keydown', function (event) {
+		var top = dialogStack.length ? dialogStack[dialogStack.length - 1].element : null;
 		if (event.key === 'Escape') {
-			closeSearch();
-			closeModal();
-			qsa('.dk-drawer.is-open').forEach(closeDrawer);
+			if (top) {
+				event.preventDefault();
+				if (top === searchOverlay) closeSearch();
+				else if (top === modal) closeModal();
+				else closeDrawer(top);
+				return;
+			}
 			qsa('.dk-shop-sidebar.is-open').forEach(function (panel) {
 				panel.classList.remove('is-open');
 				document.body.classList.remove('dk-no-scroll');
 			});
 		}
 
-		if (event.key === 'Tab' && modal && modal.classList.contains('is-open')) {
-			var focusables = qsa('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])', modal)
+		if (event.key === 'Tab' && top) {
+			var panel = qs('[role="dialog"]', top);
+			var focusables = qsa('a[href], button, input, select, textarea, [tabindex]', panel)
 				.filter(function (el) {
-					return el.offsetParent !== null;
+					return el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
 				});
 
 			if (!focusables.length) {
+				event.preventDefault();
+				panel.focus();
 				return;
 			}
 
 			var first = focusables[0];
 			var last = focusables[focusables.length - 1];
 
-			if (event.shiftKey && document.activeElement === first) {
+			var atPanel = document.activeElement === panel || !panel.contains(document.activeElement);
+			if (event.shiftKey && (document.activeElement === first || atPanel)) {
 				event.preventDefault();
 				last.focus();
-			} else if (!event.shiftKey && document.activeElement === last) {
+			} else if (!event.shiftKey && (document.activeElement === last || atPanel)) {
 				event.preventDefault();
 				first.focus();
 			}

@@ -21,6 +21,9 @@ if (!defined('READYSMS_IP_SEND_LIMIT')) {
 /* -------------------------------------------------------------------------
  * Phone number helpers
  * ---------------------------------------------------------------------- */
+function readysms_ascii_digits( $value ) {
+    return strtr( (string) $value, array_combine( preg_split( '//u', '۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩', -1, PREG_SPLIT_NO_EMPTY ), str_split( '01234567890123456789' ) ) );
+}
 
 /**
  * Normalize a phone number to international format (+98...) for the API.
@@ -29,7 +32,7 @@ if (!defined('READYSMS_IP_SEND_LIMIT')) {
 if (!function_exists('readysms_normalize_phone_number')) {
     function readysms_normalize_phone_number($phone_input) {
         $country_code_mode = get_option('ready_sms_country_code_mode', 'iran_only');
-        $sanitized_phone   = preg_replace('/[^0-9+]/', '', (string) $phone_input);
+        $sanitized_phone   = preg_replace('/[^0-9+]/', '', readysms_ascii_digits($phone_input));
 
         if ($country_code_mode === 'iran_only') {
             if (preg_match('/^09[0-9]{9}$/', $sanitized_phone)) {
@@ -62,7 +65,7 @@ if (!function_exists('readysms_normalize_phone_number')) {
  */
 if (!function_exists('readysms_get_storable_phone_format')) {
     function readysms_get_storable_phone_format($phone_input) {
-        $sanitized = preg_replace('/[^0-9+]/', '', (string) $phone_input);
+        $sanitized = preg_replace('/[^0-9+]/', '', readysms_ascii_digits($phone_input));
 
         // Iranian mobile -> normalize to 09xxxxxxxxx
         if (preg_match('/^(?:\+?98)?0?(9[0-9]{9})$/', $sanitized, $m)) {
@@ -512,7 +515,7 @@ function ready_sms_verify_otp() {
     }
 
     $phone_input = sanitize_text_field(wp_unslash($_POST['phone_number']));
-    $otp_input   = sanitize_text_field(wp_unslash($_POST['otp_code']));
+    $otp_input   = readysms_ascii_digits(sanitize_text_field(wp_unslash($_POST['otp_code'])));
 
     $phone_storable = readysms_get_storable_phone_format($phone_input);
     if (false === $phone_storable) {

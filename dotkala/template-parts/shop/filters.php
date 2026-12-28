@@ -21,19 +21,27 @@ $dotkala_attributes = wc_get_attribute_taxonomies();
 $dotkala_max_attrs  = 3;
 $dotkala_used_attrs = 0;
 
-$dotkala_selected_cats = isset( $_GET['categories'] ) ? array_filter( array_map( 'absint', explode( ',', sanitize_text_field( wp_unslash( $_GET['categories'] ) ) ) ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$dotkala_selected_cats = isset( $_GET['dk_categories'] ) ? dotkala_rest_parse_ids( wp_unslash( $_GET['dk_categories'] ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$dotkala_selected_attrs = array();
+foreach ( isset( $_GET['attrs'] ) && is_array( $_GET['attrs'] ) ? wp_unslash( $_GET['attrs'] ) : array() as $taxonomy => $values ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$values = is_array( $values ) ? $values : explode( ',', is_scalar( $values ) ? (string) $values : '' );
+	$dotkala_selected_attrs[ sanitize_key( $taxonomy ) ] = array_map( 'sanitize_title', array_filter( $values, 'is_scalar' ) );
+}
+$dotkala_selected_prices = array();
+foreach ( array( 'min_price', 'max_price' ) as $key ) { $dotkala_selected_prices[$key] = isset( $_GET[$key] ) && is_scalar( $_GET[$key] ) && is_numeric( $_GET[$key] ) ? (string) max( 0, (float) $_GET[$key] ) : ''; } // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 $dotkala_selected_onsale = isset( $_GET['on_sale'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['on_sale'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 $dotkala_selected_instock = isset( $_GET['in_stock'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['in_stock'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 ?>
-<form class="dk-filters" data-dk-filters>
+<form class="dk-filters" data-dk-filters method="get">
+	<?php if ( is_search() && 'product' === get_query_var( 'post_type' ) ) : ?><input type="hidden" name="post_type" value="product"><input type="hidden" name="s" value="<?php echo esc_attr( get_search_query( false ) ); ?>"><?php endif; ?>
 	<div class="dk-filter">
 		<h3 class="dk-filter__title"><?php esc_html_e( 'Price', 'dotkala' ); ?></h3>
 		<div class="dk-filter__price">
 			<label class="screen-reader-text" for="dk-min-price"><?php esc_html_e( 'Minimum price', 'dotkala' ); ?></label>
-			<input type="number" id="dk-min-price" name="min_price" min="0" step="1" inputmode="numeric" placeholder="<?php esc_attr_e( 'Min', 'dotkala' ); ?>">
+			<input type="number" id="dk-min-price" name="min_price" min="0" step="1" inputmode="numeric" value="<?php echo esc_attr( $dotkala_selected_prices['min_price'] ); ?>" placeholder="<?php esc_attr_e( 'Min', 'dotkala' ); ?>">
 			<span class="dk-filter__price-sep" aria-hidden="true">—</span>
 			<label class="screen-reader-text" for="dk-max-price"><?php esc_html_e( 'Maximum price', 'dotkala' ); ?></label>
-			<input type="number" id="dk-max-price" name="max_price" min="0" step="1" inputmode="numeric" placeholder="<?php esc_attr_e( 'Max', 'dotkala' ); ?>">
+			<input type="number" id="dk-max-price" name="max_price" min="0" step="1" inputmode="numeric" value="<?php echo esc_attr( $dotkala_selected_prices['max_price'] ); ?>" placeholder="<?php esc_attr_e( 'Max', 'dotkala' ); ?>">
 		</div>
 	</div>
 
@@ -53,7 +61,7 @@ $dotkala_selected_instock = isset( $_GET['in_stock'] ) && '1' === sanitize_text_
 					?>
 					<li>
 						<label class="dk-check">
-							<input type="checkbox" name="categories[]" value="<?php echo esc_attr( $dotkala_category->term_id ); ?>" <?php checked( in_array( (int) $dotkala_category->term_id, $dotkala_selected_cats, true ) ); ?>>
+							<input type="checkbox" name="dk_categories[]" value="<?php echo esc_attr( $dotkala_category->term_id ); ?>" <?php checked( in_array( (int) $dotkala_category->term_id, $dotkala_selected_cats, true ) ); ?>>
 							<span class="dk-check__label"><?php echo esc_html( $dotkala_category->name ); ?></span>
 							<span class="dk-check__count"><?php echo esc_html( number_format_i18n( $dotkala_category->count ) ); ?></span>
 						</label>
@@ -63,7 +71,7 @@ $dotkala_selected_instock = isset( $_GET['in_stock'] ) && '1' === sanitize_text_
 								<?php foreach ( $dotkala_children as $dotkala_child ) : ?>
 									<li>
 										<label class="dk-check">
-											<input type="checkbox" name="categories[]" value="<?php echo esc_attr( $dotkala_child->term_id ); ?>" <?php checked( in_array( (int) $dotkala_child->term_id, $dotkala_selected_cats, true ) ); ?>>
+											<input type="checkbox" name="dk_categories[]" value="<?php echo esc_attr( $dotkala_child->term_id ); ?>" <?php checked( in_array( (int) $dotkala_child->term_id, $dotkala_selected_cats, true ) ); ?>>
 											<span class="dk-check__label"><?php echo esc_html( $dotkala_child->name ); ?></span>
 										</label>
 									</li>
@@ -114,7 +122,7 @@ $dotkala_selected_instock = isset( $_GET['in_stock'] ) && '1' === sanitize_text_
 						$dotkala_style = $dotkala_image ? 'background-image:url(' . esc_url( $dotkala_image ) . ')' : 'background-color:' . esc_attr( $dotkala_color ? $dotkala_color : '#cccccc' );
 						?>
 						<label class="dk-swatch-check" title="<?php echo esc_attr( $dotkala_term->name ); ?>">
-							<input type="checkbox" name="attrs[<?php echo esc_attr( $dotkala_taxonomy ); ?>][]" value="<?php echo esc_attr( $dotkala_term->slug ); ?>">
+							<input type="checkbox" name="attrs[<?php echo esc_attr( $dotkala_taxonomy ); ?>][]" value="<?php echo esc_attr( $dotkala_term->slug ); ?>" <?php checked( in_array( $dotkala_term->slug, $dotkala_selected_attrs[$dotkala_taxonomy] ?? array(), true ) ); ?>>
 							<span class="dk-swatch-check__dot" style="<?php echo esc_attr( $dotkala_style ); ?>"></span>
 							<span class="screen-reader-text"><?php echo esc_html( $dotkala_term->name ); ?></span>
 						</label>
@@ -125,7 +133,7 @@ $dotkala_selected_instock = isset( $_GET['in_stock'] ) && '1' === sanitize_text_
 					<?php foreach ( $dotkala_terms as $dotkala_term ) : ?>
 						<li>
 							<label class="dk-check">
-								<input type="checkbox" name="attrs[<?php echo esc_attr( $dotkala_taxonomy ); ?>][]" value="<?php echo esc_attr( $dotkala_term->slug ); ?>">
+								<input type="checkbox" name="attrs[<?php echo esc_attr( $dotkala_taxonomy ); ?>][]" value="<?php echo esc_attr( $dotkala_term->slug ); ?>" <?php checked( in_array( $dotkala_term->slug, $dotkala_selected_attrs[$dotkala_taxonomy] ?? array(), true ) ); ?>>
 								<span class="dk-check__label"><?php echo esc_html( $dotkala_term->name ); ?></span>
 								<span class="dk-check__count"><?php echo esc_html( number_format_i18n( $dotkala_term->count ) ); ?></span>
 							</label>

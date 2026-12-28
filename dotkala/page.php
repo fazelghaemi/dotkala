@@ -10,12 +10,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 ?>
+<?php if ( ! ( is_front_page() && 'builder' === get_post_meta( get_the_ID(), '_elementor_edit_mode', true ) ) ) : ?>
 <div class="dk-page-head">
 	<div class="container">
 		<?php dotkala_breadcrumbs(); ?>
 		<h1 class="dk-page-head__title"><?php the_title(); ?></h1>
 	</div>
 </div>
+<?php endif; ?>
 
 <div class="container dk-page-content">
 	<?php

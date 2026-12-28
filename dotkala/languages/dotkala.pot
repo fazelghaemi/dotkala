@@ -1549,3 +1549,45 @@ msgstr ""
 
 msgid "Product details"
 msgstr ""
+
+msgid "Welcome to our store"
+msgstr ""
+
+msgid "Browse, compare and order products online."
+msgstr ""
+
+
+msgid "Shipping service message"
+msgstr ""
+
+msgid "Returns service message"
+msgstr ""
+
+msgid "Checkout service message"
+msgstr ""
+
+
+msgid "Store services"
+msgstr ""
+
+msgid "Frequently asked questions"
+msgstr ""
+
+msgid "Order tracking"
+msgstr ""
+
+msgid "Customer account"
+msgstr ""
+
+msgid "Editorial content"
+msgstr ""
+
+msgid "Store contact"
+msgstr ""
+
+msgid "Question"
+msgstr ""
+
+msgid "Answer"
+msgstr ""
+

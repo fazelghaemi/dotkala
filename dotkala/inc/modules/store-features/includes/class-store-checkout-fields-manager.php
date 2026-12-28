@@ -45,9 +45,10 @@ class BebanStore_Checkout_Fields_Manager extends BebanStore_Feature {
         
         // Hook into address fields
         add_filter('woocommerce_default_address_fields', array($this, 'apply_address_fields'), 999);
+        add_filter('woocommerce_get_country_locale', array($this, 'apply_country_locale'), 999);
         
-        // Hook into checkout validation
-        add_action('woocommerce_checkout_process', array($this, 'validate_checkout_fields'));
+        // WooCommerce validates the final required flags and handles "ship to a different
+        // address" itself. A second POST validator would reject valid billing-only orders.
     }
 
     /**
@@ -82,21 +83,18 @@ class BebanStore_Checkout_Fields_Manager extends BebanStore_Feature {
 
             $setting = $settings[$field];
 
-            // Apply to billing fields
-            if (isset($fields['billing'][$field])) {
-                if ($setting === 'hidden') {
-                    unset($fields['billing'][$field]);
-                } else {
-                    $fields['billing'][$field] = $this->modify_field($fields['billing'][$field], $setting);
-                }
-            }
-
-            // Apply to shipping fields
-            if (isset($fields['shipping'][$field])) {
-                if ($setting === 'hidden') {
-                    unset($fields['shipping'][$field]);
-                } else {
-                    $fields['shipping'][$field] = $this->modify_field($fields['shipping'][$field], $setting);
+            foreach (array('billing', 'shipping') as $group) {
+                // WooCommerce billing/shipping hooks use prefixed keys. Keep support
+                // for an unprefixed map supplied by an integration as well.
+                foreach (array($group . '_' . $field, $field) as $key) {
+                    if (!isset($fields[$group][$key])) {
+                        continue;
+                    }
+                    if ($setting === 'hidden') {
+                        unset($fields[$group][$key]);
+                    } else {
+                        $fields[$group][$key] = $this->modify_field($fields[$group][$key], $setting);
+                    }
                 }
             }
         }
@@ -158,15 +156,18 @@ class BebanStore_Checkout_Fields_Manager extends BebanStore_Feature {
      * @return array
      */
     private function modify_field($field, $setting) {
+        $classes = array_diff((array) ($field['label_class'] ?? array()), array('optional', 'required'));
         switch ($setting) {
             case 'optional':
                 $field['required'] = false;
-                $field['label_class'] = array('optional');
+                $field['hidden'] = false;
+                $field['label_class'] = array_values(array_merge($classes, array('optional')));
                 return $field;
             
             case 'required':
                 $field['required'] = true;
-                $field['label_class'] = array('required');
+                $field['hidden'] = false;
+                $field['label_class'] = array_values(array_merge($classes, array('required')));
                 return $field;
             
             default:
@@ -174,51 +175,20 @@ class BebanStore_Checkout_Fields_Manager extends BebanStore_Feature {
         }
     }
 
-    /**
-     * Validate checkout fields
-     */
-    public function validate_checkout_fields() {
-        if (!function_exists('WC') || !WC()->checkout || !WC()->cart) {
-            return;
-        }
+    /** Country locale metadata is also consumed by the native Checkout Block. */
+    public function apply_country_locale($locale) {
         $settings = $this->get_settings();
-        
-        // Get checkout fields using the correct WooCommerce method
-        $checkout_fields = WC()->checkout->get_checkout_fields();
-        
-        foreach ($this->managed_fields as $field) {
-            if (!isset($settings[$field]) || $settings[$field] === 'default' || $settings[$field] !== 'required') {
-                continue;
-            }
-
-            // Check if billing fields exist and are required
-            if (isset($checkout_fields['billing']) && isset($checkout_fields['billing'][$field])) {
-                $billing_key = 'billing_' . $field;
-                $billing_value = isset($_POST[$billing_key]) ? trim((string) wp_unslash($_POST[$billing_key])) : '';
-                if ('' === $billing_value) {
-                    $field_label = $checkout_fields['billing'][$field]['label'] ?? $field;
-                    wc_add_notice(
-                        sprintf(__('لطفا فیلد %s را در بخش اطلاعات صورتحساب پر کنید.', 'readystore'), $field_label),
-                        'error'
-                    );
+        foreach (array_keys(WC()->countries->get_countries()) as $country) {
+            foreach ($this->managed_fields as $field) {
+                // The block owns the country selector because it controls shipping and tax.
+                if ('country' === $field || !isset($settings[$field]) || !in_array($settings[$field], array('hidden', 'optional', 'required'), true)) {
+                    continue;
                 }
-            }
-
-            // Check if shipping fields exist and are required
-            if (isset($checkout_fields['shipping']) && isset($checkout_fields['shipping'][$field])) {
-                // Only validate shipping if shipping is needed
-                if (WC()->cart->needs_shipping()) {
-                    $shipping_key = 'shipping_' . $field;
-                    $shipping_value = isset($_POST[$shipping_key]) ? trim((string) wp_unslash($_POST[$shipping_key])) : '';
-                    if ('' === $shipping_value) {
-                        $field_label = $checkout_fields['shipping'][$field]['label'] ?? $field;
-                        wc_add_notice(
-                            sprintf(__('لطفا فیلد %s را در بخش اطلاعات ارسال پر کنید.', 'readystore'), $field_label),
-                            'error'
-                        );
-                    }
-                }
+                $locale[$country][$field]['hidden'] = 'hidden' === $settings[$field];
+                $locale[$country][$field]['required'] = 'required' === $settings[$field];
             }
         }
+        return $locale;
     }
-} 
+
+}

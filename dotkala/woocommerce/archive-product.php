@@ -8,6 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 get_header();
+if ( dotkala_render_builder_location( 'shop' ) ) { get_footer(); return; }
 ?>
 <div class="dk-page-head">
 	<div class="container">

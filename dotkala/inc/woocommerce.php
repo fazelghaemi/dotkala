@@ -28,6 +28,49 @@ remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
  *
  * @return int
  */
+function dotkala_product_archive_context() {
+	$context = array( 'taxonomy' => '', 'term' => 0, 'search' => '' );
+	if ( is_product_taxonomy() ) {
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term ) { $context['taxonomy'] = $term->taxonomy; $context['term'] = $term->term_id; }
+	}
+	if ( is_search() && 'product' === get_query_var( 'post_type' ) ) { $context['search'] = get_search_query( false ); }
+	return $context;
+}
+function dotkala_card_style_choices() {
+	return array( 'marketplace' => __( 'فروشگاهی', 'dotkala' ), 'minimal' => __( 'مینیمال', 'dotkala' ), 'outline' => __( 'قاب‌دار', 'dotkala' ), 'editorial' => __( 'مد و پوشاک', 'dotkala' ), 'compact' => __( 'فشرده', 'dotkala' ), 'horizontal' => __( 'افقی با توضیح', 'dotkala' ) );
+}
+function dotkala_current_card_style() {
+	$style = $GLOBALS['dotkala_card_style'] ?? dotkala_option( 'product_card_style' );
+	return array_key_exists( $style, dotkala_card_style_choices() ) ? $style : 'marketplace';
+}
+
+/** Apply the theme filter URL to the native WooCommerce query on reload/no-JS visits. */
+function dotkala_apply_native_shop_filters( $query ) {
+	if ( is_admin() || ! $query->is_main_query() || ! function_exists( 'dotkala_shop_query_args' ) ) { return; }
+	$request = new WP_REST_Request( 'GET' );
+	foreach ( array( 'dk_categories', 'on_sale', 'in_stock', 'featured', 'attrs' ) as $key ) {
+		if ( ! isset( $_GET[ $key ] ) ) { continue; } // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$value = wp_unslash( $_GET[ $key ] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( 'attrs' === $key ) {
+			$value = is_array( $value ) ? array_map( static function ( $v ) { return is_array( $v ) ? implode( ',', array_map( 'sanitize_title', array_filter( $v, 'is_scalar' ) ) ) : ( is_scalar( $v ) ? sanitize_text_field( $v ) : '' ); }, $value ) : array();
+		} else { $value = is_array( $value ) ? implode( ',', dotkala_rest_parse_ids( $value ) ) : sanitize_text_field( $value ); }
+		$request->set_param( $key, $value );
+	}
+	if ( ! $request->get_params() ) { return; }
+	$request->set_param( 'search', $query->get( 's' ) );
+	$args = dotkala_shop_query_args( $request );
+	if ( is_wp_error( $args ) ) { return; }
+	$tax = $query->get( 'tax_query' );
+	$query->set( 'tax_query', $tax ? array( 'relation' => 'AND', $tax, $args['tax_query'] ) : $args['tax_query'] );
+	$meta = $query->get( 'meta_query' );
+	if ( $args['meta_query'] ) { $query->set( 'meta_query', $meta ? array( 'relation' => 'AND', $meta, $args['meta_query'] ) : $args['meta_query'] ); }
+	if ( isset( $args['post__in'] ) ) {
+		$existing = $query->get( 'post__in' );
+		$query->set( 'post__in', $existing ? ( array_values( array_intersect( $existing, $args['post__in'] ) ) ?: array( 0 ) ) : $args['post__in'] );
+	}
+}
+add_action( 'woocommerce_product_query', 'dotkala_apply_native_shop_filters', 20 );
 function dotkala_loop_columns() {
 	$columns = (int) dotkala_option( 'shop_columns' );
 
@@ -117,7 +160,7 @@ function dotkala_product_badges( $product ) {
 		}
 		$label = $percent > 0
 			/* translators: %d: discount percentage. */
-			? sprintf( __( '-%d%%', 'dotkala' ), $percent )
+			? sprintf( __( '%d%%', 'dotkala' ), $percent )
 			: __( 'Sale', 'dotkala' );
 
 		$badges[] = array( 'sale', $label );
@@ -296,15 +339,23 @@ function dotkala_render_products_loop( $query, $columns = 0 ) {
  *
  * @param int $max_pages Total pages.
  * @param int $current   Current page.
+ * @param array $context Product taxonomy/search context for navigable links.
  * @return string
  */
-function dotkala_shop_pagination_html( $max_pages, $current = 1 ) {
+function dotkala_shop_pagination_html( $max_pages, $current = 1, $context = array() ) {
 	$max_pages = max( 1, (int) $max_pages );
 	$current   = max( 1, (int) $current );
 
 	if ( $max_pages < 2 ) {
 		return '';
 	}
+	$context = $context ?: dotkala_product_archive_context();
+	$base_url = wc_get_page_permalink( 'shop' );
+	if ( ! empty( $context['taxonomy'] ) && ! empty( $context['term'] ) ) {
+		$term_url = get_term_link( (int) $context['term'], $context['taxonomy'] );
+		if ( ! is_wp_error( $term_url ) ) { $base_url = $term_url; }
+	}
+	if ( ! empty( $context['search'] ) ) { $base_url = add_query_arg( array( 'post_type' => 'product', 's' => $context['search'] ), $base_url ); }
 
 	$links = paginate_links(
 		array(
@@ -315,7 +366,7 @@ function dotkala_shop_pagination_html( $max_pages, $current = 1 ) {
 			'mid_size'  => 1,
 			'prev_text' => dotkala_icon( 'chevron-left' ) . '<span class="screen-reader-text">' . esc_html__( 'Previous page', 'dotkala' ) . '</span>',
 			'next_text' => dotkala_icon( 'chevron-right' ) . '<span class="screen-reader-text">' . esc_html__( 'Next page', 'dotkala' ) . '</span>',
-			'base'      => add_query_arg( 'paged', '%#%', wc_get_page_permalink( 'shop' ) ),
+			'base'      => add_query_arg( 'paged', '%#%', $base_url ),
 			'format'    => '',
 			'add_args'  => false,
 		)
@@ -390,13 +441,16 @@ add_action( 'woocommerce_single_product_summary', 'dotkala_single_countdown', 11
  * Service badges under the add-to-cart form.
  */
 function dotkala_trust_badges() {
+	$defaults = array();
+	foreach ( array( 'service_shipping' => 'truck', 'service_returns' => 'refresh', 'service_checkout' => 'shield' ) as $key => $icon ) {
+		$message = trim( (string) dotkala_option( $key ) );
+		if ( '' !== $message ) {
+			$defaults[] = array( $icon, $message );
+		}
+	}
 	$items = apply_filters(
 		'dotkala_trust_badges',
-		array(
-			array( 'truck', __( 'Free shipping over $75', 'dotkala' ) ),
-			array( 'refresh', __( '30-day easy returns', 'dotkala' ) ),
-			array( 'shield', __( 'Secure checkout', 'dotkala' ) ),
-		)
+		$defaults
 	);
 
 	if ( empty( $items ) ) {

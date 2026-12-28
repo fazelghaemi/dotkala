@@ -4,7 +4,7 @@
   dialog.className = 'seenav-dialog';
   dialog.dir = 'rtl';
   dialog.setAttribute('aria-labelledby', 'seenav-dialog-title');
-  dialog.innerHTML = '<div class="seenav-dialog__head"><h2 class="seenav-dialog__title" id="seenav-dialog-title"></h2><button type="button" class="seenav-dialog__close" aria-label="بستن">×</button></div><div class="seenav-dialog__body"></div>';
+  dialog.innerHTML = '<div class="seenav-dialog__head"><h2 class="seenav-dialog__title" id="seenav-dialog-title"></h2><button type="button" class="seenav-dialog__close" aria-label="بستن">' + (window.dotkalaNavigationIcons?.close || '') + '</button></div><div class="seenav-dialog__body"></div>';
   document.body.appendChild(dialog);
   const title = dialog.querySelector('.seenav-dialog__title');
   const body = dialog.querySelector('.seenav-dialog__body');

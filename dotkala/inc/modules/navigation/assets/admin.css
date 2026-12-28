@@ -20,3 +20,9 @@
 @media(max-width:600px){.sn-top{gap:10px}.sn-brand h1{font-size:17px}.sn-new{font-size:11px}.sn-heading h2{font-size:21px}.sn-fields,.sn-item-grid{grid-template-columns:1fr}.sn-preset-grid{grid-template-columns:repeat(2,1fr)}.sn-card{padding:16px}.sn-status{display:none}}
 @media(max-width:600px){.sn-icon-tools{grid-template-columns:1fr}.sn-icon-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding-inline:14px}.sn-icon-dialog-head{padding-inline:14px}.sn-icon-tools{padding-inline:14px}}
 @media(max-width:600px){.sn-heading-actions{width:100%;margin-inline-start:0}}
+/* Respond to the available module width inside Dotkala's own sidebar layout. */
+.dk-admin .sn-admin{container-type:inline-size;margin:0;padding:24px;font-family:var(--dkds-font-family);--pink:var(--dkds-accent)}
+.dk-admin .sn-icon-dialog{font-family:var(--dkds-font-family)}
+@container(max-width:1100px){.sn-columns{grid-template-columns:minmax(0,1fr)}.sn-preview-col{grid-row:1}.sn-phone{height:240px}.sn-phone-content{display:none}.sn-phone-dash{margin-bottom:5px}.sn-preview-bar{bottom:12px}.sn-preview-hint{display:none}}
+@container(max-width:800px){.sn-layout{grid-template-columns:minmax(0,1fr)}.sn-side{min-height:0}.sn-side-footer{display:none}}
+@container(max-width:500px){.sn-fields,.sn-item-grid{grid-template-columns:minmax(0,1fr)}.sn-card{padding:16px}.sn-heading{flex-wrap:wrap;gap:12px}}

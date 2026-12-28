@@ -1,0 +1,139 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "width": 1440,
+      "section": "templates",
+      "status": 200,
+      "keyboard": true,
+      "overflow": false,
+      "font": "YekanBakh, Inter, Arial, Helvetica, sans-serif",
+      "selects": 5,
+      "controls": 5
+    },
+    {
+      "width": 390,
+      "section": "templates",
+      "status": 200,
+      "keyboard": true,
+      "overflow": false,
+      "font": "YekanBakh, Inter, Arial, Helvetica, sans-serif",
+      "selects": 5,
+      "controls": 5
+    }
+  ],
+  "dashboard": "دات کالا\n\nتنظیمات و امکانات قالب\n\nجست‌وجوی تنظیمات\nCtrl K\nنمایش سایت\nآیا می‌خواهید آینده‌ی طراحی وب را شکل دهید؟\n\nBecome a super contributor by helping us understand how you use our service to enhance your experience and improve our product. بیشتر بدانید.\n\nحتما ! کمک خواهم کرد\nنه، ممنون\nتنظیمات قالب\nقالب‌های پویای المنتور\n‹\nعمومی\n‹\nطراحی و رنگ‌ها\n‹\nسربرگ\n‹\nفروشگاه\n‹\nوبلاگ\n‹\nپابرگ\n‹\nتنظیمات بیشتر\nپیامک دات کالا\n‹\nورود و فرم\n‹\nامکانات\n‹\nابزارها\n‹\nورود / خروج فایل\n‹\nتاریخچه عملیات\n‹\nتنظیمات\n‹\nپخش‌کننده ویدئو\n‹\nپیامک\n‹\nماژول‌ها\n‹\nبه دات کالا خوش آمدید\n\nفروشگاه و ابزارهای داخلی آن را از یکجا مدیریت کنید.\n\n1.3.0\nامکانات داخلی\nمدیریت دوره‌ها\n‹\nمدیریت محصولات\n‹\nمدیریت دسترسی\n‹\nورود و پیامک\n‹\nامکانات فروشگاه دات کالا\n‹\nامنیت و دامنه‌ها\n‹\nمدیریت ناوبری\n‹\nمدیریت استوری‌ها\n‹",
+  "links": [
+    {
+      "text": "نمایش سایت",
+      "href": "http://localhost/ifusion/"
+    },
+    {
+      "text": "بیشتر بدانید.",
+      "href": "https://go.elementor.com/usage-data-tracking/"
+    },
+    {
+      "text": "قالب‌های پویای المنتور‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&section=templates"
+    },
+    {
+      "text": "عمومی‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&section=general"
+    },
+    {
+      "text": "طراحی و رنگ‌ها‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&section=design"
+    },
+    {
+      "text": "سربرگ‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&section=header"
+    },
+    {
+      "text": "فروشگاه‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&section=shop"
+    },
+    {
+      "text": "وبلاگ‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&section=blog"
+    },
+    {
+      "text": "پابرگ‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&section=footer"
+    },
+    {
+      "text": "پیامک دات کالا‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-login-sms-settings"
+    },
+    {
+      "text": "ورود و فرم‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-login-sms-login-form"
+    },
+    {
+      "text": "امکانات‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-login-sms-features"
+    },
+    {
+      "text": "ابزارها‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-login-sms-tools"
+    },
+    {
+      "text": "ورود / خروج فایل‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-products-csv"
+    },
+    {
+      "text": "تاریخچه عملیات‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-products-history"
+    },
+    {
+      "text": "تنظیمات‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-products-settings"
+    },
+    {
+      "text": "پخش‌کننده ویدئو‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-course-player"
+    },
+    {
+      "text": "پیامک‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-course-sms"
+    },
+    {
+      "text": "ماژول‌ها‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-course-modules"
+    },
+    {
+      "text": "مدیریت دوره‌ها‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-course-management"
+    },
+    {
+      "text": "مدیریت محصولات‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-product-management"
+    },
+    {
+      "text": "مدیریت دسترسی‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-access-management"
+    },
+    {
+      "text": "ورود و پیامک‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-login-sms"
+    },
+    {
+      "text": "امکانات فروشگاه دات کالا‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-store-tools"
+    },
+    {
+      "text": "امنیت و دامنه‌ها‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-domain-security"
+    },
+    {
+      "text": "مدیریت ناوبری‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-navigation"
+    },
+    {
+      "text": "مدیریت استوری‌ها‹",
+      "href": "http://localhost/ifusion/wp-admin/admin.php?page=dotkala-settings&module=dotkala-stories"
+    }
+  ],
+  "selects": 0,
+  "controls": 0,
+  "reducedMotion": "1e-05s"
+}
